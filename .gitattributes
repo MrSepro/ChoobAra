@@ -1,0 +1,9 @@
+# یکدست‌سازی پایان خطوط: در مخزن LF، مستقل از سیستم‌عامل
+* text=auto eol=lf
+
+# فایل‌های باینری (تصاویر) دست نخورند
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

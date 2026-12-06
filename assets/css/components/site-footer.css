@@ -1,0 +1,25 @@
+/* ============================================================
+   چوب‌آرا | ظاهر فوتر (site-footer.css)
+   فوتر فعلاً در خودِ HTML صفحات نوشته شده است.
+   اگر بعداً مثل هدر کامپوننت شد، ساختارش جدا می‌شود و این فایل می‌ماند.
+   بعد از template.css لود شود.
+   ============================================================ */
+
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}

@@ -1,0 +1,48 @@
+/* ============================================================
+   استایل مخصوص صفحه اصلی
+   فقط چیزهایی که در این صفحه هست و در صفحات دیگر نیست.
+   ============================================================ */
+
+.hero {
+  background: linear-gradient(160deg, #ffffff 0%, #f6efe5 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-xl);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.hero__text {
+  max-width: 680px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.hero__note {
+  margin-top: var(--space-lg);
+  font-size: 0.9rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.cta h2 {
+  margin-bottom: var(--space-xs);
+}

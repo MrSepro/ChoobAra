@@ -1,0 +1,192 @@
+/* ============================================================
+   چوب‌آرا | قالب کلی (Template CSS)
+   این فایل در همه صفحات لود می‌شود.
+   فقط چیزهای مشترک بین همه صفحات اینجا باشند:
+   - متغیرهای رنگ و فاصله
+   - ریست و تایپوگرافی پایه
+   - هدر، منو، فوتر
+   - دکمه‌ها، کانتینر، کارت
+   استایل مخصوص هر صفحه فقط در css همان پوشه صفحه نوشته شود.
+   ============================================================ */
+
+/* ---------- 1) متغیرهای سراسری ---------- */
+:root {
+  /* رنگ‌ها */
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-text: #221c17;
+  --color-muted: #6b6157;
+  --color-brand: #8b5e34;
+  --color-brand-dark: #6d4826;
+  --color-accent: #c98b3c;
+  --color-border: #e4dcd1;
+
+  /* اندازه‌ها */
+  --container: 1120px;
+  --radius: 10px;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* تایپوگرافی */
+  --font-body: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --line-height: 1.85;
+
+  /* سایه */
+  --shadow-sm: 0 1px 2px rgba(34, 28, 23, 0.06);
+  --shadow-md: 0 6px 20px rgba(34, 28, 23, 0.08);
+}
+
+/* ---------- 2) ریست و پایه ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: var(--line-height);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-brand-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.4;
+  margin: 0 0 var(--space-sm);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
+ul {
+  margin: 0 0 var(--space-md);
+  padding-inline-start: 1.25rem;
+}
+
+/* ---------- 3) ابزارهای عمومی ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section--alt {
+  background-color: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.section__title {
+  margin-bottom: var(--space-lg);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0;
+  background: var(--color-brand);
+  color: #fff;
+  padding: var(--space-sm) var(--space-md);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  inset-inline-start: 0;
+}
+
+/* ---------- 4) دکمه‌ها ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: var(--color-brand);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-brand-dark);
+  color: #fff;
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand-dark);
+}
+
+/* ---------- 5) هدر و منو ----------
+   به assets/css/components/site-header.css منتقل شد.
+   ساختارش در assets/js/components/site-header.js است. */
+
+/* ---------- 6) فوتر ----------
+   به assets/css/components/site-footer.css منتقل شد. */
+
+/* ---------- 7) موبایل (عمومی) ---------- */
+@media (max-width: 720px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+}

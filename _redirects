@@ -1,0 +1,16 @@
+# قاعده ری‌رایت آدرس روت به صفحه اصلی
+# فرمت: Netlify و Cloudflare Pages (فایل _redirects در روت خروجی سایت)
+#
+# 200 یعنی «ری‌رایت» (آدرس در مرورگر همان / می‌ماند)، نه ریدایرکت.
+# صفحه اصلی در /pages/home/ است و آدرس عمومی آن باید / باشد.
+
+/    /pages/home/index.html    200
+
+# یادداشت برای هاست‌های دیگر (وقتی هاست مشخص شد، یکی از این‌ها را اضافه کنید):
+#
+# Apache (.htaccess):
+#   RewriteEngine On
+#   RewriteRule ^$ /pages/home/index.html [L]
+#
+# Nginx:
+#   location = / { try_files /pages/home/index.html =404; }
