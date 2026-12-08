@@ -1,29 +1,63 @@
 /* ============================================================
-   چوب‌آرا | کامپوننت هدر (site-header.js)
-   هدر و ظاهرش هر دو همین‌جا معرفی می‌شوند؛ صفحات فقط یک عنصر
-   <header data-component="site-header"> دارند و بس.
-   برای تغییر منو، فقط آرایه NAV_LINKS را ویرایش کنید.
+   چوب‌آرا | کامپوننت هدر سه‌لایه (site-header.js)
+   لایه ۱: نوار اطلاع‌رسانی تیره (آدرس، ساعت کاری، تماس)
+   لایه ۲: نوار اصلی سفید (لوگو، جستجو، لیست استعلام)
+   لایه ۳: نوار ناوبری کرم (گروه‌ها، لینک‌های اصلی)
+   ظاهر در assets/css/components/site-header.css است.
+   منوی موبایل و کشوی استعلام در همین کامپوننت / inquiry-drawer.js.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  /* منوی اصلی سایت — ترتیب همین آرایه، ترتیب نمایش است.
-     match: مسیرهایی که این آیتم را «صفحه فعلی» حساب می‌کنند.
-     (برای صفحات زیرمجموعه، مثل /pages/products/mdf/، کافی است
-      مسیر با match شروع شود.) */
+  /* منوی اصلی سایت — ترتیب همین آرایه، ترتیب نمایش است. */
   var NAV_LINKS = [
-    { href: '/pages/home/', label: 'خانه', match: ['/', '/pages/home/'] },
-    { href: '/pages/products/', label: 'محصولات', match: ['/pages/products/'] },
-    { href: '/pages/contact/', label: 'تماس و استعلام', match: ['/pages/contact/'] }
+    { href: '/pages/home/', label: 'صفحه اصلی', match: ['/', '/pages/home/'] },
+    { href: '/pages/products/', label: 'کاتالوگ محصولات', match: ['/pages/products/'] },
+    { href: '/pages/contact/', label: 'تماس با ما', match: ['/pages/contact/'] }
   ];
 
-  /* آیا این آیتم مربوط به صفحه‌ای است که الان باز است؟ */
+  var ICON = {
+    pin:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    clock:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    phone:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M6 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4 5.7 2 2 0 0 1 6 3.5Z"/></svg>',
+    chat:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M20.5 11.5a8 8 0 0 1-11.7 7.2L4 20l1.3-4.6A8 8 0 1 1 20.5 11.5Z"/></svg>',
+    search:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
+    grid:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/>' +
+      '<rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+    list:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    menu:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    chevron:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="m9 6 6 6-6 6"/></svg>',
+    close:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M6 6l12 12M18 6 6 18"/></svg>',
+    filter:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M4 6h16M7 12h10M10 18h4"/></svg>'
+  };
+
   function isCurrent(link, pathname) {
     var matches = link.match || [link.href];
     for (var i = 0; i < matches.length; i++) {
       var target = matches[i];
-      // ریشه («/») فقط دقیقاً خانه است، نه هر صفحه‌ای.
       if (target === '/') {
         if (pathname === '/') return true;
       } else if (pathname === target || pathname.indexOf(target) === 0) {
@@ -33,36 +67,236 @@
     return false;
   }
 
-  /* ساخت HTML هدر (کلاس‌ها در site-header.css تعریف شده‌اند) */
+  function categories() {
+    var data = window.CHOOBARA_DATA;
+    var list = (data && data.categories) || [];
+    var products = (data && data.products) || [];
+
+    /* تعداد محصولات هر گروه از همان داده‌ی مشترک محاسبه می‌شود */
+    return list.map(function (cat) {
+      var count = products.filter(function (product) {
+        return product.group === cat.id;
+      }).length;
+      return { id: cat.id, title: cat.title, note: cat.note, count: count };
+    });
+  }
+
+  function groupOptions() {
+    return (
+      '<option value="">همه ورق‌ها</option>' +
+      categories()
+        .map(function (cat) {
+          return '<option value="' + cat.id + '">' + cat.title + '</option>';
+        })
+        .join('')
+    );
+  }
+
+  function brand() {
+    return (
+      '<a class="brand" href="/pages/home/">' +
+      '<img class="brand__logo" src="/assets/img/choobara-logo.png" alt="چوب‌آرا — تأمین ورق و متریال چوبی" width="1600" height="540">' +
+      '</a>'
+    );
+  }
+
+  function searchForm(variant) {
+    var id = variant === 'mobile' ? 'search-mobile' : 'search-desktop';
+    return (
+      '<form class="search search--' +
+      variant +
+      '" action="/pages/products/" method="get" role="search" data-search-form>' +
+      (variant === 'desktop'
+        ? '<label class="search__group">' +
+          '<span class="visually-hidden">فیلتر گروه ورق</span>' +
+          '<select class="search__select" name="group" aria-label="فیلتر گروه ورق">' +
+          groupOptions() +
+          '</select></label>'
+        : '') +
+      '<label class="visually-hidden" for="' +
+      id +
+      '">جستجو در محصولات چوب‌آرا</label>' +
+      '<input class="search__input" id="' +
+      id +
+      '" type="search" name="q" placeholder="جستجو: MDF خام، هایگلاس، فانتونی…" autocomplete="off">' +
+      '<button class="search__submit" type="submit" aria-label="جستجو">' +
+      ICON.search +
+      '</button>' +
+      '</form>'
+    );
+  }
+
+  function inquiryTrigger(variant) {
+    return (
+      '<button class="inquiry-trigger inquiry-trigger--' +
+      variant +
+      '" type="button" data-inquiry-open aria-haspopup="dialog">' +
+      ICON.list +
+      '<span class="inquiry-trigger__label">لیست استعلام من</span>' +
+      '<span class="inquiry-trigger__count num" data-inquiry-count>۰</span>' +
+      '</button>'
+    );
+  }
+
+  function categoryMenu() {
+    var items = categories()
+      .map(function (cat) {
+        return (
+          '<li><a class="catmenu__link" href="/pages/products/?group=' +
+          cat.id +
+          '">' +
+          '<span class="catmenu__title">' +
+          cat.title +
+          '</span>' +
+          '<span class="catmenu__note">' +
+          cat.note +
+          '</span>' +
+          ICON.chevron +
+          '</a></li>'
+        );
+      })
+      .join('');
+
+    return (
+      '<div class="catmenu" data-cat-menu hidden>' +
+      '<div class="catmenu__head">' +
+      '<p class="catmenu__heading">گروه‌های محصول چوب‌آرا</p>' +
+      '<a class="link-arrow catmenu__all" href="/pages/products/">همه ورق‌ها ' +
+      ICON.chevron +
+      '</a>' +
+      '</div>' +
+      '<ul class="catmenu__list">' +
+      items +
+      '</ul>' +
+      '<div class="catmenu__foot">' +
+      '<span>استعلام قیمت روز و موجودی انبار خاوران</span>' +
+      '<a class="btn btn--primary btn--sm" href="/pages/contact/">ثبت استعلام</a>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function navLinks(pathname) {
+    return NAV_LINKS.map(function (link) {
+      var current = isCurrent(link, pathname) ? ' aria-current="page"' : '';
+      return '<li><a class="navlink" href="' + link.href + '"' + current + '>' + link.label + '</a></li>';
+    }).join('');
+  }
+
+  function mobileDrawer(pathname) {
+    var cats = categories()
+      .map(function (cat) {
+        return (
+          '<a class="drawer__sublink" href="/pages/products/?group=' + cat.id + '">' +
+          '<span>' + cat.title + '</span>' +
+          '<span class="drawer__count num">' + cat.count + '</span>' +
+          '</a>'
+        );
+      })
+      .join('');
+
+    return (
+      '<div class="drawer-backdrop" data-nav-backdrop hidden></div>' +
+      '<aside class="drawer" id="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="منوی کامل موبایل" hidden>' +
+      '<div class="drawer__head">' +
+      '<img class="drawer__logo" src="/assets/img/choobara-logo.png" alt="چوب‌آرا" width="1600" height="540">' +
+      '<button class="icon-btn" type="button" data-nav-close aria-label="بستن منو">' + ICON.close + '</button>' +
+      '</div>' +
+      '<nav class="drawer__nav" aria-label="منوی موبایل">' +
+      '<ul>' +
+      '<li><a class="drawer__link" href="/pages/home/">صفحه اصلی' + ICON.chevron + '</a></li>' +
+      '<li>' +
+      '<button class="drawer__link drawer__link--toggle" type="button" data-drawer-cat-toggle aria-expanded="false" aria-controls="drawer-cats">' +
+      '<span>گروه‌های ورق</span>' + ICON.grid +
+      '</button>' +
+      '<div class="drawer__panel" id="drawer-cats" hidden>' + cats + '</div>' +
+      '</li>' +
+      '<li><a class="drawer__link" href="/pages/products/">کاتالوگ کامل محصولات' + ICON.chevron + '</a></li>' +
+      '<li><a class="drawer__link" href="/pages/contact/">تماس و استعلام' + ICON.chevron + '</a></li>' +
+      '</ul>' +
+      '</nav>' +
+      '<div class="drawer__contact">' +
+      '<p class="drawer__contact-title">تهران، خاوران · شنبه تا پنجشنبه (۸ تا ۱۸)</p>' +
+      '<p class="drawer__contact-phone num" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</p>' +
+      '<div class="drawer__actions">' +
+      '<a class="btn btn--primary btn--block" href="tel:+982133900000">تماس تلفنی</a>' +
+      '<a class="btn btn--secondary btn--block" href="/pages/contact/">ثبت استعلام</a>' +
+      '</div>' +
+      '</div>' +
+      '</aside>'
+    );
+  }
+
   function render() {
     var pathname = window.location.pathname;
 
-    var items = NAV_LINKS.map(function (link) {
-      var current = isCurrent(link, pathname) ? ' aria-current="page"' : '';
-      return (
-        '          <li><a href="' + link.href + '"' + current + '>' +
-        link.label +
-        '</a></li>\n'
-      );
-    }).join('');
-
     return (
-      '    <div class="container site-header__inner">\n' +
-      '      <a class="brand" href="/pages/home/">چوب‌آرا <span>Choobara</span></a>\n' +
-      '      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">منو</button>\n' +
-      '      <nav class="site-nav" id="site-nav" data-nav aria-label="منوی اصلی">\n' +
-      '        <ul>\n' +
-      items +
-      '        </ul>\n' +
-      '      </nav>\n' +
-      '    </div>\n'
+      /* ---------- لایه ۱: نوار اطلاع‌رسانی ---------- */
+      '<div class="announce">' +
+      '<div class="container announce__inner">' +
+      '<p class="announce__location">' +
+      ICON.pin +
+      '<span>انبار و فروشگاه مرکزی: تهران، خاوران</span>' +
+      '</p>' +
+      '<div class="announce__meta">' +
+      '<span class="announce__live"><i class="dot" aria-hidden="true"></i><span class="announce__live-text">قیمت‌های امروز به‌روز است</span></span>' +
+      '<span class="announce__hours">' + ICON.clock + 'شنبه تا پنجشنبه، ۸ تا ۱۸</span>' +
+      '<div class="announce__actions">' +
+      '<a class="announce__icon-btn" href="https://wa.me/982133900000" target="_blank" rel="noopener" aria-label="ارتباط در واتساپ چوب‌آرا" title="واتساپ">' +
+      ICON.chat +
+      '</a>' +
+      '<a class="announce__icon-btn" href="tel:+982133900000" aria-label="تماس تلفنی با ۰۲۱-۳۳۹۰۰۰۰۰" title="۰۲۱-۳۳۹۰۰۰۰۰">' +
+      ICON.phone +
+      '</a>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="header-accent" aria-hidden="true"></div>' +
+
+      /* ---------- لایه ۲: نوار اصلی ---------- */
+      '<div class="header-main">' +
+      '<div class="container header-main__inner">' +
+      brand() +
+      searchForm('desktop') +
+      '<div class="header-main__actions">' +
+      inquiryTrigger('bar') +
+      '<button class="icon-btn header-main__menu" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer" aria-label="باز کردن منو">' +
+      ICON.menu +
+      '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="container header-main__mobile">' +
+      searchForm('mobile') +
+      '</div>' +
+      '</div>' +
+
+      /* ---------- لایه ۳: نوار ناوبری ---------- */
+      '<nav class="header-nav" aria-label="ناوبری اصلی">' +
+      '<div class="container header-nav__inner">' +
+      '<div class="catnav" data-catnav>' +
+      '<button class="catnav__toggle" type="button" data-cat-toggle aria-expanded="false" aria-haspopup="true">' +
+      ICON.grid +
+      '<span>دسته‌بندی ورق‌ها</span>' +
+      '</button>' +
+      categoryMenu() +
+      '</div>' +
+      '<ul class="header-nav__links">' + navLinks(pathname) + '</ul>' +
+      '<p class="header-nav__note">فروش عمده و خرده · ارسال تهران و حومه</p>' +
+      '</div>' +
+      '</nav>' +
+
+      /* ---------- نوار دسترسی سریع موبایل ---------- */
+      '<div class="quicknav">' +
+      '<a class="quicknav__item" href="/pages/products/">' + ICON.grid + 'همه ورق‌ها</a>' +
+      '<a class="quicknav__item" href="/pages/products/#filters">' + ICON.filter + 'فیلتر پیشرفته</a>' +
+      '</div>' +
+
+      mobileDrawer(pathname)
     );
   }
 
   window.ChoobaraComponents = window.ChoobaraComponents || {};
-  window.ChoobaraComponents['site-header'] = {
-    /* ظاهرش در assets/css/components/site-header.css است
-       که با assets/css/components.css در صفحه لینک شده. */
-    render: render
-  };
+  window.ChoobaraComponents['site-header'] = { render: render };
+  window.ChoobaraIcons = ICON;
 })();

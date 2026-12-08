@@ -1,0 +1,202 @@
+/* ============================================================
+   چوب‌آرا | داده‌های مشترک محصولات (data/products.js)
+   تنها منبع داده‌ی گروه‌ها، محصولات، برندها و ضخامت‌ها.
+   این داده‌ها فعلاً استاتیک‌اند؛ در پیاده‌سازی نهایی می‌توانند از
+   API یا خروجی SSR/SSG همان ساختار تغذیه شوند.
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  /* گروه‌های ورق — ترتیب نمایش همین است.
+     count در زمان رندر از روی products محاسبه می‌شود. */
+  var categories = [
+    {
+      id: 'mdf',
+      title: 'MDF خام و ملامینه',
+      note: '۳ تا ۱۸ میل · خام، سفید و رنگی',
+      alt: 'ورق MDF خام و ملامینه',
+      image: '/assets/img/mdf-raw-18.jpg'
+    },
+    {
+      id: 'gloss',
+      title: 'ورق هایگلاس',
+      note: 'براق و سوپرمات نمای کابینت',
+      alt: 'ورق هایگلاس براق',
+      image: '/assets/img/gloss-white-18.jpg'
+    },
+    {
+      id: 'fantoni',
+      title: 'ورق فانتونی',
+      note: 'روکش خارجی و طرح‌های خاص',
+      alt: 'ورق فانتونی',
+      image: '/assets/img/fantoni-concrete-18.jpg'
+    },
+    {
+      id: 'chipboard',
+      title: 'نئوپان',
+      note: 'روکش‌دار و خام برای بدنه و سازه',
+      alt: 'نئوپان خام و ملامینه',
+      image: '/assets/img/chipboard-white-16.jpg'
+    },
+    {
+      id: 'plywood',
+      title: 'تخته چندلایی',
+      note: 'مقاوم در برابر فشار و رطوبت',
+      alt: 'تخته چندلایی',
+      image: '/assets/img/plywood-18.jpg'
+    },
+    {
+      id: 'pvc',
+      title: 'PVC و پلیمری',
+      note: 'ضد آب برای فضاهای مرطوب',
+      alt: 'ورق PVC و پلیمری',
+      image: '/assets/img/pvc-foam-16.jpg'
+    }
+  ];
+
+  /* وضعیت‌های کارت — فقط همین سه حالت تعریف شده است. */
+  var STATUS = {
+    available: { label: 'موجود در انبار', tone: 'live' },
+    partner: { label: 'تأمین از همکار', tone: 'partner' },
+    unavailable: { label: 'ناموجود', tone: 'gone' }
+  };
+
+  /* محصولات — ترتیب پیش‌فرض نمایش در کاتالوگ. */
+  var products = [
+    {
+      id: 'mdf-raw-18',
+      title: 'MDF خام ۱۸ میل استاندارد',
+      desc: 'مناسب رنگ، وکیوم و برش CNC کارگاهی',
+      brand: 'پاک‌چوب',
+      group: 'mdf',
+      thickness: 18,
+      size: '۱۸۳×۳۶۶',
+      status: 'available',
+      delivery: 'تحویل فوری خاوران',
+      image: '/assets/img/mdf-raw-18.jpg',
+      alt: 'ورق MDF خام ۱۸ میل استاندارد',
+      featured: true
+    },
+    {
+      id: 'mdf-white-3',
+      title: 'فیبر MDF روکش سفید ۳ میل',
+      desc: 'مناسب پشت کابینت، کشو و کارهای سبک',
+      brand: 'ایزوفام',
+      group: 'mdf',
+      thickness: 3,
+      size: '۱۸۳×۲۴۴',
+      status: 'available',
+      delivery: 'تحویل فوری خاوران',
+      image: '/assets/img/mdf-white-3.jpg',
+      alt: 'فیبر MDF روکش سفید ۳ میل',
+      featured: false
+    },
+    {
+      id: 'gloss-white-18',
+      title: 'هایگلاس سفید براق نمای کابینت',
+      desc: 'روکش ضد خش با فیلم محافظ کارخانه‌ای',
+      brand: 'پاک‌چوب',
+      group: 'gloss',
+      thickness: 18,
+      size: '۱۲۲×۲۸۰',
+      status: 'available',
+      delivery: 'تحویل فوری خاوران',
+      image: '/assets/img/gloss-white-18.jpg',
+      alt: 'ورق هایگلاس سفید براق ۱۸ میل',
+      featured: true
+    },
+    {
+      id: 'gloss-supermat-18',
+      title: 'ورق سوپرمات طوسی آنتی‌فینگر',
+      desc: 'ضد اثر انگشت مخصوص نمای کابینت مدرن',
+      brand: 'ایزوفام',
+      group: 'gloss',
+      thickness: 18,
+      size: '۱۲۲×۲۸۰',
+      status: 'partner',
+      delivery: 'ارسال ۱ تا ۲ روزه',
+      image: '/assets/img/gloss-supermat-18.jpg',
+      alt: 'ورق سوپرمات طوسی ۱۸ میل',
+      featured: false
+    },
+    {
+      id: 'fantoni-concrete-18',
+      title: 'ورق فانتونی روکش خارجی طرح بتن',
+      desc: 'بافت برجسته و مات مخصوص دکوراسیون مدرن',
+      brand: 'فانتونی',
+      group: 'fantoni',
+      thickness: 18,
+      size: '۱۲۲×۲۸۰',
+      status: 'partner',
+      delivery: 'ارسال ۱ تا ۲ روزه',
+      image: '/assets/img/fantoni-concrete-18.jpg',
+      alt: 'ورق فانتونی طرح بتن',
+      featured: true
+    },
+    {
+      id: 'fantoni-oak-8',
+      title: 'ورق فانتونی ۸ میل دیوارکوب بلوط',
+      desc: 'مناسب دیوارکوب معماری و روکش درب داخلی',
+      brand: 'فانتونی',
+      group: 'fantoni',
+      thickness: 8,
+      size: '۱۲۲×۲۸۰',
+      status: 'available',
+      delivery: 'تحویل فوری خاوران',
+      image: '/assets/img/fantoni-oak-8.jpg',
+      alt: 'فانتونی ۸ میل طرح بلوط',
+      featured: false
+    },
+    {
+      id: 'chipboard-white-16',
+      title: 'نئوپان ملامینه سفید صابونی',
+      desc: 'انتخاب اقتصادی برای بدنه کمد و قفسه',
+      brand: 'آرتا',
+      group: 'chipboard',
+      thickness: 16,
+      size: '۱۸۳×۳۶۶',
+      status: 'available',
+      delivery: 'تحویل فوری خاوران',
+      image: '/assets/img/chipboard-white-16.jpg',
+      alt: 'نئوپان ملامینه سفید ۱۶ میل',
+      featured: true
+    },
+    {
+      id: 'plywood-18',
+      title: 'تخته چندلایی چندلایه مقاوم',
+      desc: 'استحکام بالا مناسب سازه و کف‌سازی',
+      brand: 'آرتا',
+      group: 'plywood',
+      thickness: 18,
+      size: '۱۲۲×۲۴۴',
+      status: 'unavailable',
+      delivery: 'اتمام موجودی',
+      image: '/assets/img/plywood-18.jpg',
+      alt: 'تخته چندلایی ۱۸ میل صنعتی',
+      featured: true
+    },
+    {
+      id: 'pvc-16',
+      title: 'ورق PVC فومیزه ضدآب سرویس',
+      desc: 'مقاوم در برابر رطوبت کامل و شستشو',
+      brand: 'پاک‌چوب',
+      group: 'pvc',
+      thickness: 16,
+      size: '۱۲۲×۲۴۴',
+      status: 'available',
+      delivery: 'تحویل فوری خاوران',
+      image: '/assets/img/pvc-foam-16.jpg',
+      alt: 'ورق PVC ضدآب ۱۶ میل',
+      featured: true
+    }
+  ];
+
+  window.CHOOBARA_DATA = {
+    categories: categories,
+    products: products,
+    status: STATUS,
+    brands: ['پاک‌چوب', 'ایزوفام', 'آرتا', 'فانتونی'],
+    thicknesses: [3, 8, 16, 18]
+  };
+})();

@@ -15,7 +15,7 @@
 
 .contact-grid h2 {
   font-size: 1rem;
-  color: var(--color-brand-dark);
+  color: var(--color-accent-dark);
 }
 
 .contact-grid p:last-child {
@@ -25,8 +25,8 @@
 .enquiry {
   margin-top: var(--space-lg);
   padding: var(--space-lg);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
   border-radius: var(--radius);
 }
 
@@ -43,7 +43,7 @@
 }
 
 .enquiry--pending {
-  background-color: #f3ece2;
+  background-color: var(--color-surface-notice);
   border-style: dashed;
 }
 

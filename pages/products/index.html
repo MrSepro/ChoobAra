@@ -3,29 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>محصولات | چوب‌آرا</title>
-  <meta name="description" content="گروه محصولات چوب‌آرا در تهران: MDF خام و ملامینه، هایگلاس و فانتونی، نئوپان و تخته چندلایی، PVC و ورق‌های پلیمری.">
+  <title>کاتالوگ کامل ورق‌های صنعتی | چوب‌آرا</title>
+  <meta name="description" content="کاتالوگ کامل ورق‌های صنعتی و دکوراتیو چوب‌آرا: MDF خام و ملامینه، هایگلاس، فانتونی، نئوپان، تخته چندلایی و PVC با فیلتر ضخامت، برند و موجودی.">
 
-  <!-- قالب کلی (مشترک همه صفحات) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="/assets/css/design-tokens.css">
   <link rel="stylesheet" href="/assets/css/template.css">
-  <!-- ظاهر هدر و فوتر (یک لینک برای همه کامپوننت‌ها) -->
   <link rel="stylesheet" href="/assets/css/components.css">
-  <!-- استایل مخصوص همین صفحه -->
   <link rel="stylesheet" href="/pages/products/products.css">
 </head>
 <body>
   <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
-  <!-- هدر مشترک: با assets/js/components/site-header.js تزریق می‌شود -->
   <header class="site-header" data-component="site-header">
     <noscript>
-      <div class="container site-header__inner">
+      <div class="container header-main__inner">
         <a class="brand" href="/pages/home/">چوب‌آرا</a>
-        <nav class="site-nav" aria-label="منوی اصلی">
-          <ul>
-            <li><a href="/pages/home/">خانه</a></li>
-            <li><a href="/pages/products/">محصولات</a></li>
-            <li><a href="/pages/contact/">تماس و استعلام</a></li>
+        <nav aria-label="منوی اصلی">
+          <ul class="header-nav__links">
+            <li><a class="navlink" href="/pages/home/">صفحه اصلی</a></li>
+            <li><a class="navlink" href="/pages/products/">کاتالوگ محصولات</a></li>
+            <li><a class="navlink" href="/pages/contact/">تماس با ما</a></li>
           </ul>
         </nav>
       </div>
@@ -33,70 +34,111 @@
   </header>
 
   <main id="main">
-    <section class="section">
+    <section class="catalog" aria-labelledby="catalog-title">
       <div class="container">
-        <h1>محصولات چوب‌آرا</h1>
-        <p class="page-intro">
-          چوب‌آرا چهار گروه اصلی محصولات چوبی و ورق‌های صنعتی را عرضه می‌کند.
-          بخشی از کالاها در مغازه موجود است و بخش دیگر پس از تأیید قیمت و موجودی
-          از تأمین‌کنندگان همکار تأمین می‌شود.
-        </p>
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="/pages/home/">صفحه اصلی</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">کاتالوگ محصولات</span>
+        </nav>
 
-        <div class="group-list">
-          <article class="group">
-            <h2>MDF خام و ملامینه</h2>
-            <p class="muted">ورق MDF بدون روکش برای برش و روکش‌کاری، و ورق ملامینه با روکش طرح‌دار برای کابینت و مبلمان.</p>
-            <p class="group__pending">ضخامت‌ها، ابعاد و رنگ‌های موجود پس از بازدید مغازه در همین بخش فهرست می‌شود.</p>
-          </article>
-
-          <article class="group">
-            <h2>هایگلاس و فانتونی</h2>
-            <p class="muted">ورق‌های براق و طرح‌دار برای نمای کار، کابینت و دکوراسیون داخلی.</p>
-            <p class="group__pending">فهرست طرح‌ها و کدهای رنگ پس از بازدید مغازه در همین بخش فهرست می‌شود.</p>
-          </article>
-
-          <article class="group">
-            <h2>نئوپان و تخته چندلایی</h2>
-            <p class="muted">گزینه‌های اقتصادی و مقاوم برای مصارف داخلی، سازه‌ای و صنعتی.</p>
-            <p class="group__pending">ضخامت‌ها و کاربردهای موجود پس از بازدید مغازه در همین بخش فهرست می‌شود.</p>
-          </article>
-
-          <article class="group">
-            <h2>PVC و ورق‌های پلیمری</h2>
-            <p class="muted">ورق‌های پلیمری مقاوم به رطوبت برای کاربردهای خاص.</p>
-            <p class="group__pending">انواع و ابعاد موجود پس از بازدید مغازه در همین بخش فهرست می‌شود.</p>
-          </article>
+        <div class="catalog__head">
+          <h1 id="catalog-title">کاتالوگ کامل ورق‌های صنعتی و دکوراتیو</h1>
+          <p class="catalog__lead">
+            ضخامت، گروه ورق و برند را فیلتر کنید؛ وضعیت هر محصول پیش از استعلام مشخص است.
+          </p>
         </div>
 
-        <aside class="availability-note">
-          <h2>وضعیت موجودی و قیمت</h2>
-          <p>
-            قیمت و موجودی این محصولات ثابت نیست و با بازار تغییر می‌کند؛ به همین
-            دلیل قیمت روی سایت درج نشده است. برای قیمت روز و بررسی موجودی
-            <a href="/pages/contact/">تماس بگیرید یا استعلام ثبت کنید</a>.
-          </p>
-          <p class="muted">
-            کالاهایی که در مغازه موجود نیستند، در صورت تأیید تأمین‌کننده قابل
-            سفارش‌اند و در برخی موارد مستقیم از تأمین‌کننده برای مشتری ارسال می‌شوند.
-          </p>
-        </aside>
+        <div class="catalog__layout">
+          <!-- سایدبار فیلتر (در موبایل به شکل شیت پایین‌کشو) -->
+          <aside class="filters" id="filters" data-filters aria-label="فیلتر محصولات">
+            <div class="filters__head">
+              <h2 class="filters__title">فیلتر محصولات</h2>
+              <button class="filters__close icon-btn" type="button" data-filters-close aria-label="بستن فیلترها">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+
+            <div class="filters__body">
+              <div class="field filters__field">
+                <label class="field__label" for="filter-q">جستجوی متنی</label>
+                <input class="input" id="filter-q" type="search" name="q" placeholder="نام محصول یا برند…" autocomplete="off" data-filter-q>
+              </div>
+
+              <button class="switch filters__switch" type="button" data-filter-stock aria-pressed="false">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+                فقط موجود در انبار خاوران
+              </button>
+
+              <fieldset class="filters__group">
+                <legend class="filters__legend">گروه ورق</legend>
+                <div class="filters__options" data-filter-groups></div>
+              </fieldset>
+
+              <fieldset class="filters__group">
+                <legend class="filters__legend">ضخامت</legend>
+                <div class="chip-row filters__chips" data-filter-thickness></div>
+              </fieldset>
+
+              <fieldset class="filters__group">
+                <legend class="filters__legend">برند و تولیدکننده</legend>
+                <div class="filters__options" data-filter-brands></div>
+              </fieldset>
+            </div>
+
+            <div class="filters__foot">
+              <button class="btn btn--ghost btn--sm" type="button" data-clear-filters>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 18v-5h5"/></svg>
+                پاک کردن همه
+              </button>
+              <button class="btn btn--primary btn--sm filters__apply" type="button" data-filters-close>
+                نمایش نتایج
+              </button>
+            </div>
+          </aside>
+          <div class="filters-backdrop" data-filters-backdrop hidden></div>
+
+          <div class="catalog__results">
+            <div class="catalog__toolbar">
+              <button class="btn btn--secondary btn--sm catalog__filters-open" type="button" data-filters-open>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                فیلترها
+              </button>
+              <p class="catalog__count" data-result-count aria-live="polite">نمایش ۹ محصول از ۹</p>
+              <button class="catalog__clear" type="button" data-clear-filters>پاک کردن فیلترها</button>
+            </div>
+
+            <div class="catalog__chips-bar">
+              <div class="chip-row catalog__chips" data-active-chips aria-label="فیلترهای فعال"></div>
+              <button class="catalog__chips-clear" type="button" data-clear-filters aria-label="پاک کردن همه فیلترها">حذف</button>
+            </div>
+
+            <div class="product-grid product-grid--3" data-product-grid></div>
+
+            <p class="empty-note" data-empty hidden>
+              با فیلترهای انتخابی محصولی یافت نشد. روی «پاک کردن فیلترها» بزنید.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- فوتر مشترک: با assets/js/components/site-footer.js تزریق می‌شود -->
   <footer class="site-footer" data-component="site-footer">
     <noscript>
-      <div class="container site-footer__inner">
+      <div class="container footer__bottom">
         <p>© چوب‌آرا — تمام حقوق محفوظ است.</p>
-        <p class="muted">تهران، خاوران</p>
+        <p class="footer__tagline">تهران، خاوران</p>
       </div>
     </noscript>
   </footer>
 
-  <!-- کامپوننت‌ها، بعد اسکریپت مشترک، بعد اسکریپت همین صفحه -->
+  <script src="/assets/js/data/products.js"></script>
   <script src="/assets/js/components/site-header.js"></script>
   <script src="/assets/js/components/site-footer.js"></script>
+  <script src="/assets/js/components/product-card.js"></script>
+  <script src="/assets/js/components/inquiry-store.js"></script>
+  <script src="/assets/js/components/inquiry-drawer.js"></script>
   <script src="/assets/js/components/mount.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/pages/products/products.js"></script>

@@ -3,46 +3,269 @@
    فقط چیزهایی که در این صفحه هست و در صفحات دیگر نیست.
    ============================================================ */
 
-.hero {
-  background: linear-gradient(160deg, #ffffff 0%, #f6efe5 100%);
-  border-bottom: 1px solid var(--color-border);
-  padding-block: var(--space-xl);
+.eyebrow {
+  margin-bottom: var(--space-scale-1);
+  color: var(--color-accent-dark);
+  font-size: var(--type-size-label-sm);
+  font-weight: var(--type-weight-semibold);
 }
 
-.hero__inner {
+/* ---------- گروه‌های تخصصی ورق ---------- */
+.category-grid {
   display: grid;
-  gap: var(--space-lg);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-scale-6);
 }
 
-.hero__text {
-  max-width: 680px;
+.category-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-scale-lg);
+  background-color: var(--color-media-bg);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.hero__actions {
+.category-card:hover {
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.category-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.category-card:hover .category-card__img {
+  transform: scale(1.04);
+}
+
+.category-card__scrim {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to top,
+    var(--color-scrim-strong) 0%,
+    var(--color-scrim-soft) 55%,
+    transparent 100%
+  );
+}
+
+.category-card__body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-scale-4);
+  color: var(--color-on-forest-deep);
 }
 
-.hero__note {
-  margin-top: var(--space-lg);
-  font-size: 0.9rem;
+.category-card__title {
+  font-size: var(--type-size-title-lg);
+  font-weight: var(--type-weight-bold);
 }
 
-.cta {
+.category-card__note {
+  font-size: var(--type-size-label-sm);
+  color: var(--color-on-forest-muted);
+}
+
+.category-card__arrow {
+  position: absolute;
+  top: var(--space-scale-3);
+  inset-inline-start: var(--space-scale-3);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-brand);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.category-card:hover .category-card__arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.category-card__arrow .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- فیلترهای سریع صفحه اصلی ---------- */
+.home-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-lg);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-md);
+  gap: var(--space-scale-3);
+  margin-bottom: var(--space-scale-6);
+}
+/* ---------- بخش انبار و برش ---------- */
+.warehouse__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--space-scale-10);
+  align-items: center;
 }
 
-.cta h2 {
-  margin-bottom: var(--space-xs);
+.warehouse__text .section__lead {
+  margin-bottom: var(--space-scale-4);
+}
+
+.warehouse__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-scale-3);
+  margin-bottom: var(--space-scale-6);
+}
+
+.warehouse__features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-scale-3);
+}
+
+.warehouse__features b {
+  display: block;
+  font-size: var(--type-size-label-lg);
+}
+
+.warehouse__features small {
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--radius-scale-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-brand);
+}
+
+.warehouse__media {
+  margin: 0;
+}
+
+.warehouse__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-scale-lg);
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- نوار مزایا ---------- */
+.trust {
+  border-top: 1px solid var(--color-border);
+}
+
+.trust__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-scale-6);
+}
+
+.trust__grid li {
+  padding-inline-start: var(--space-scale-4);
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.trust__grid li:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.trust__icon {
+  display: inline-flex;
+  color: var(--color-brand);
+  margin-bottom: var(--space-scale-2);
+}
+
+.trust__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.trust__title {
+  font-size: var(--type-size-title-md);
+  margin-bottom: var(--space-scale-1);
+}
+
+.trust__text {
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
+  line-height: var(--type-line-body);
+}
+
+/* ---------- ریسپانسیو ---------- */
+@media (max-width: 1023px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-scale-4);
+  }
+
+  .warehouse__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-scale-6);
+  }
+
+  .warehouse__media {
+    order: -1;
+  }
+
+  .trust__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-scale-5);
+  }
+
+  .trust__grid li:nth-child(3) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .section__head {
+    margin-bottom: var(--space-scale-4);
+  }
+
+  .home-filters {
+    gap: var(--space-scale-2);
+  }
+
+  .category-card__title {
+    font-size: var(--type-size-label-lg);
+  }
+
+  .category-card__note {
+    display: none;
+  }
+
+  .category-card__body {
+    padding: var(--space-scale-2);
+  }
 }

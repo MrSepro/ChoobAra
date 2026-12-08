@@ -1,37 +1,254 @@
 /* ============================================================
    چوب‌آرا | اسکریپت مشترک (main.js)
-   این فایل در همه صفحات لود می‌شود.
-   فقط رفتارهای عمومی سایت اینجا باشند (منو، فوتر، ابزارها).
-   کد مخصوص هر صفحه فقط در js همان پوشه صفحه نوشته شود.
+   این فایل در همه صفحات لود می‌شود و فقط رفتارهای عمومی سایت را
+   وصل می‌کند: منوی موبایل، منوی گروه‌ها، هدر چسبان، لیست استعلام
+   و سال فوتر. کد مخصوص هر صفحه در js همان پوشه صفحه است.
 
-   توجه: هدر با JS تزریق می‌شود، پس رفتارها باید بعد از تزریق
-   وصل شوند و دوباره‌وصل‌شدنشان مشکلی ایجاد نکند (bind-idempotent).
+   توجه: هدر با JS تزریق می‌شود، پس همه‌ی binderها بعد از رویداد
+   components:ready دوباره صدا زده می‌شوند و idempotent هستند.
    ============================================================ */
 
-/* باز و بسته کردن منو در موبایل */
-function bindNavToggle() {
-  var toggle = document.querySelector('[data-nav-toggle]');
-  var nav = document.querySelector('[data-nav]');
+/* تبدیل ارقام لاتین به فارسی برای شمارنده‌ها */
+window.ChoobaraToFa = function (value) {
+  return String(value).replace(/[0-9]/g, function (digit) {
+    return '۰۱۲۳۴۵۶۷۸۹'[Number(digit)];
+  });
+};
 
-  if (!toggle || !nav) return;
+/* ---------- منوی کامل موبایل ---------- */
+function bindMobileNav() {
+  var toggle = document.querySelector('[data-nav-toggle]');
+  var drawer = document.querySelector('[data-nav-drawer]');
+  var backdrop = document.querySelector('[data-nav-backdrop]');
+
+  if (!toggle || !drawer || !backdrop) return;
   if (toggle.dataset.bound === 'true') return;
   toggle.dataset.bound = 'true';
 
-  toggle.addEventListener('click', function () {
-    var isOpen = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  /* پایین هدر چسبان؛ کشو و بک‌دراپ دقیقاً از همین نقطه شروع می‌شوند
+     تا هدر (لوگو، نوار بالا و دکمه بستن) همیشه آزاد بماند. */
+  function headerBottom() {
+    var header = document.querySelector('.site-header');
+    return header ? Math.round(header.getBoundingClientRect().bottom) : 0;
+  }
+
+  function applyOffset() {
+    var top = headerBottom() + 'px';
+    backdrop.style.top = top;
+    drawer.style.top = top;
+  }
+
+  function open() {
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    applyOffset();
+    /* بازخوانی اجباری چیدمان تا ترنزیشن از حالت بسته اجرا شود
+       (requestAnimationFrame در تب‌های پنهان متوقف می‌ماند) */
+    void drawer.offsetWidth;
+    backdrop.classList.add('is-visible');
+    drawer.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('is-locked');
+    var close = drawer.querySelector('[data-nav-close]');
+    if (close) close.focus();
+  }
+
+  function close() {
+    drawer.classList.remove('is-open');
+    backdrop.classList.remove('is-visible');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('is-locked');
+    window.setTimeout(function () {
+      drawer.hidden = true;
+      backdrop.hidden = true;
+    }, 250);
+    toggle.focus();
+  }
+
+  toggle.addEventListener('click', open);
+  backdrop.addEventListener('click', close);
+
+  var closeBtn = drawer.querySelector('[data-nav-close]');
+  if (closeBtn) closeBtn.addEventListener('click', close);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && drawer.classList.contains('is-open')) close();
+  });
+
+  window.addEventListener('resize', function () {
+    if (drawer.classList.contains('is-open')) applyOffset();
+  });
+
+  /* آکاردئون گروه‌ها داخل منو */
+  var catToggle = drawer.querySelector('[data-drawer-cat-toggle]');
+  var catPanel = drawer.querySelector('#drawer-cats');
+  if (catToggle && catPanel) {
+    catToggle.addEventListener('click', function () {
+      var isOpen = catToggle.getAttribute('aria-expanded') === 'true';
+      catToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      catPanel.hidden = isOpen;
+    });
+  }
+}
+
+/* ---------- منوی گروه‌های ورق در هدر دسکتاپ ---------- */
+function bindCategoryMenu() {
+  var toggle = document.querySelector('[data-cat-toggle]');
+  var menu = document.querySelector('[data-cat-menu]');
+
+  if (!toggle || !menu) return;
+  if (toggle.dataset.bound === 'true') return;
+  toggle.dataset.bound = 'true';
+
+  function close() {
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle.addEventListener('click', function (event) {
+    event.stopPropagation();
+    var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    if (isOpen) {
+      close();
+      return;
+    }
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!menu.hidden && !event.target.closest('[data-catnav]')) close();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !menu.hidden) {
+      close();
+      toggle.focus();
+    }
   });
 }
 
-/* درج سال جاری در فوتر */
+/* ---------- هدر چسبان (بدون پرش) ----------
+   جمع‌شدن ارتفاع هدر با هیسترزیس انجام می‌شود، نه یک آستانه:
+     - فقط وقتی scrollY > 180 می‌شود هدر جمع می‌شود.
+     - فقط وقتی کاربر به بالای صفحه برگردد (scrollY < 12) دوباره باز می‌شود.
+     - بعد از هر تغییر ارتفاع، ۳۶۰ میلی‌ثانیه قفل زمانی است تا انیمیشن
+       تغییر ارتفاع تمام شود و اسکرول در میانه‌ی آن وضعیت را عوض نکند.
+     - تا وقتی منوی کشویی (منوی موبایل، لیست استعلام یا شیت فیلتر)
+       باز است، ارتفاع هدر اصلاً تغییر نمی‌کند. */
+function bindStickyHeader() {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  if (header.dataset.scrollBound === 'true') return;
+  header.dataset.scrollBound = 'true';
+
+  var COLLAPSE_AT = 180; /* اسکرول بیشتر از این مقدار → جمع شدن */
+  var EXPAND_AT = 12; /* برگشت به بالای صفحه → باز شدن */
+  var LOCK_MS = 360; /* قفل زمانی هم‌اندازه‌ی انیمیشن ارتفاع */
+
+  var condensed = false;
+  var lockedUntil = 0;
+  var ticking = false;
+  var unlockTimer = null;
+
+  /* آیا یکی از پنل‌های کشویی باز است؟ */
+  function panelOpen() {
+    return Boolean(
+      document.querySelector(
+        '.drawer.is-open, .inquiry-drawer.is-open, .filters.is-open'
+      )
+    );
+  }
+
+  function setCondensed(next) {
+    condensed = next;
+    header.classList.toggle('is-condensed', condensed);
+    lockedUntil = window.performance.now() + LOCK_MS;
+
+    /* بعد از پایان قفل، یک بار دیگر وضعیت را با موقعیت فعلی اسکرول بسنج،
+       وگرنه ممکن است در همین فاصله کاربر به بالای صفحه برگردد و
+       رویداد اسکرولی برای بازکردن دوباره نیاید. */
+    window.clearTimeout(unlockTimer);
+    unlockTimer = window.setTimeout(update, LOCK_MS + 20);
+  }
+
+  function update() {
+    ticking = false;
+
+    var y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 4);
+
+    if (window.performance.now() < lockedUntil) return;
+    if (panelOpen()) return;
+
+    if (!condensed && y > COLLAPSE_AT) setCondensed(true);
+    else if (condensed && y < EXPAND_AT) setCondensed(false);
+  }
+
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    window.setTimeout(update, 16);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+
+  /* با بسته‌شدن هر پنل، وضعیت هدر با موقعیت فعلی اسکرول هماهنگ می‌شود */
+  document.addEventListener('click', function (event) {
+    if (
+      event.target.closest(
+        '[data-nav-toggle], [data-nav-close], [data-inquiry-open], [data-inquiry-close], [data-filters-open], [data-filters-close]'
+      )
+    ) {
+      window.setTimeout(function () {
+        lockedUntil = 0;
+        schedule();
+      }, LOCK_MS);
+    }
+  });
+
+  update();
+}
+
+/* ---------- لیست استعلام: دکمه‌های کارت محصول ---------- */
+function bindInquiryButtons() {
+  if (document.body.dataset.inquiryBound === 'true') return;
+  document.body.dataset.inquiryBound = 'true';
+
+  function paint() {
+    document.querySelectorAll('[data-add-to-inquiry]').forEach(function (button) {
+      var id = button.getAttribute('data-add-to-inquiry');
+      var added = window.ChoobaraInquiry && window.ChoobaraInquiry.has(id);
+      var label = button.querySelector('.pcard__add-label');
+      button.classList.toggle('is-added', Boolean(added));
+      if (label) label.textContent = added ? 'در لیست استعلام است' : 'افزودن به استعلام';
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-add-to-inquiry]');
+    if (!button || !window.ChoobaraInquiry) return;
+    window.ChoobaraInquiry.toggle(button.getAttribute('data-add-to-inquiry'));
+  });
+
+  document.addEventListener('inquiry:change', paint);
+  document.addEventListener('components:ready', paint);
+  paint();
+}
+
+/* ---------- سال جاری در فوتر ---------- */
 function bindYear() {
   document.querySelectorAll('[data-year]').forEach(function (el) {
-    el.textContent = String(new Date().getFullYear());
+    el.textContent = window.ChoobaraToFa(new Date().getFullYear());
   });
 }
 
 function init() {
-  bindNavToggle();
+  bindMobileNav();
+  bindCategoryMenu();
+  bindStickyHeader();
+  bindInquiryButtons();
   bindYear();
 }
 

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="کتابخانه توسعه‌ای هویت بصری و کامپوننت‌های چوب‌آرا؛ مرجع طراحی و پیاده‌سازی سایت.">
+  <title>کتابخانه سیستم طراحی | چوب‌آرا</title>
+  <link rel="stylesheet" href="/assets/css/design-tokens.css">
+  <link rel="stylesheet" href="/assets/css/template.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/dev/preview.css">
+</head>
+<body class="ds-body">
+  <a class="skip-link" href="#ds-main">رفتن به محتوای اصلی</a>
+
+  <div class="ds-toolbar" role="region" aria-label="ابزارهای پیش‌نمایش سیستم طراحی">
+    <div class="ds-toolbar__inner">
+      <div class="ds-toolbar__identity">
+        <span class="ds-brand-mark" aria-hidden="true">چ</span>
+        <div>
+          <p class="ds-toolbar__title">کتابخانه سیستم طراحی چوب‌آرا</p>
+          <p class="ds-toolbar__subtitle">مرجع داخلی طراحی و توسعه · Dev only</p>
+        </div>
+      </div>
+      <div class="ds-toolbar__controls">
+        <div class="ds-palette-switch" role="group" aria-label="انتخاب پالت رنگ">
+          <button type="button" class="ds-palette-switch__button" data-palette-set="a" aria-pressed="true">A <span>چوب‌آرا</span></button>
+          <button type="button" class="ds-palette-switch__button" data-palette-set="b" aria-pressed="false">B <span>گرافیتی</span></button>
+          <button type="button" class="ds-palette-switch__button" data-palette-set="c" aria-pressed="false">C <span>گرم</span></button>
+        </div>
+        <p class="ds-viewport" aria-live="polite">اندازه پنجره: <b data-viewport-w>—</b><span data-viewport-hint></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- هدر واقعی پروژه، نه نسخه کپی‌شده -->
+  <header class="site-header" data-component="site-header">
+    <noscript>
+      <div class="container site-header__inner">
+        <a class="brand" href="/pages/home/">چوب‌آرا</a>
+        <nav class="site-nav" aria-label="منوی اصلی"><ul>
+          <li><a href="/pages/home/">خانه</a></li>
+          <li><a href="/pages/products/">محصولات</a></li>
+          <li><a href="/pages/contact/">تماس و استعلام</a></li>
+        </ul></nav>
+      </div>
+    </noscript>
+  </header>
+
+  <main id="ds-main">
+    <section class="ds-hero-intro">
+      <div class="container ds-hero-intro__grid">
+        <div class="ds-hero-intro__copy">
+          <span class="ds-eyebrow">CHOOBARA · DESIGN SYSTEM 1.0</span>
+          <h1>زبان طراحی چوب‌آرا</h1>
+          <p class="ds-lead">مرجع واحد برای ظاهر، رفتار و ساختار رابط کاربری چوب‌آرا. هر بخش سایت باید از همین اصول، توکن‌ها و کامپوننت‌های مستند استفاده کند تا تجربه‌ای منسجم، قابل اعتماد و قابل توسعه بسازیم.</p>
+          <div class="ds-hero-intro__actions">
+            <a class="btn btn--primary" href="#ds-foundations">مشاهده اصول طراحی</a>
+            <a class="btn btn--ghost" href="#ds-components">کتابخانه کامپوننت‌ها</a>
+          </div>
+          <p class="ds-meta-line">نسخه ۱.۰ · پالت پیش‌فرض A · مناسب بررسی دسکتاپ، تبلت و موبایل</p>
+        </div>
+        <aside class="ds-hero-intro__aside" aria-label="خلاصه اصول برند">
+          <div class="ds-brand-statement">
+            <span class="ds-brand-statement__mark">چ</span>
+            <p class="ds-brand-statement__latin">CHOOBARA</p>
+            <h2>متریال درست، انتخاب مطمئن.</h2>
+            <p>هویت بصری تخصصی، آرام و دقیق؛ با تمرکز بر خود محصول و تصمیم آگاهانه مشتری.</p>
+          </div>
+          <div class="ds-principle-list">
+            <span>تخصص‌گرا</span><span>شفاف</span><span>منظم</span><span>قابل اتکا</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ds-layout container">
+      <aside class="ds-sidebar" aria-label="فهرست سیستم طراحی">
+        <div class="ds-sidebar__sticky">
+          <p class="ds-sidebar__title">راهنمای این صفحه</p>
+          <nav class="ds-sidebar__nav">
+            <a href="#ds-foundations">۱. اصول طراحی</a>
+            <a href="#ds-color">رنگ</a>
+            <a href="#ds-type">تایپوگرافی</a>
+            <a href="#ds-spacing">فاصله و چیدمان</a>
+            <a href="#ds-shape">شکل و عمق</a>
+            <a href="#ds-components">۲. کامپوننت‌ها</a>
+            <a href="#ds-navigation">هدر و ناوبری</a>
+            <a href="#ds-actions">دکمه‌ها</a>
+            <a href="#ds-fields">فرم و جست‌وجو</a>
+            <a href="#ds-product-card">کارت محصول</a>
+            <a href="#ds-product-detail">جزئیات محصول</a>
+            <a href="#ds-data">جدول و داده</a>
+            <a href="#ds-feedback">پیام‌ها و وضعیت‌ها</a>
+            <a href="#ds-overlays">تب، آکاردئون و پنجره</a>
+            <a href="#ds-patterns">۳. الگوهای صفحه</a>
+            <a href="#ds-page-home">صفحه اصلی</a>
+            <a href="#ds-page-listing">فهرست محصولات</a>
+            <a href="#ds-page-inquiry">استعلام و تماس</a>
+            <a href="#ds-footer">فوتر</a>
+          </nav>
+          <div class="ds-sidebar__note"><strong>قانون استفاده</strong><span>این صفحه مرجع طراحی است؛ کلاس‌های ds-* فقط برای نمایش نمونه‌اند و نباید مستقیماً وارد صفحات اصلی شوند.</span></div>
+        </div>
+      </aside>
+
+      <div class="ds-content">
+        <!-- FOUNDATIONS -->
+        <section class="ds-section" id="ds-foundations">
+          <header class="ds-section__heading">
+            <div><span class="ds-section__eyebrow">FOUNDATIONS</span><h2>اصول و پایه‌های طراحی</h2></div>
+            <p>قواعدی که قبل از ساخت هر کامپوننت یا صفحه باید رعایت شوند.</p>
+          </header>
+
+          <section class="ds-subsection" id="ds-color">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">01 / COLOR</span><h3>سیستم رنگ</h3></div><p>پالت A مبنای فعلی برند است. پالت‌های B و C فقط برای آزمایش در همین محیط باقی می‌مانند.</p></div>
+            <div class="ds-color-grid">
+              <article class="ds-color-card"><div class="ds-color-card__swatch ds-color-card__swatch--brand"></div><div><b>Brand Forest</b><code>#344C40</code><span>رنگ اصلی، اقدام مهم و نقاط هویتی</span><button class="ds-copy-button" type="button" data-copy-value="#344C40">کپی کد</button></div></article>
+              <article class="ds-color-card"><div class="ds-color-card__swatch ds-color-card__swatch--accent"></div><div><b>Brand Clay</b><code>#8C6239</code><span>تأکید محدود، جزئیات و نشانه‌های ثانویه</span><button class="ds-copy-button" type="button" data-copy-value="#8C6239">کپی کد</button></div></article>
+              <article class="ds-color-card"><div class="ds-color-card__swatch ds-color-card__swatch--ink"></div><div><b>Neutral Ink</b><code>#252B28</code><span>متن اصلی و تیترها</span><button class="ds-copy-button" type="button" data-copy-value="#252B28">کپی کد</button></div></article>
+              <article class="ds-color-card"><div class="ds-color-card__swatch ds-color-card__swatch--warm"></div><div><b>Neutral Warm</b><code>#F7F6F0</code><span>پس‌زمینه اصلی صفحات</span><button class="ds-copy-button" type="button" data-copy-value="#F7F6F0">کپی کد</button></div></article>
+              <article class="ds-color-card"><div class="ds-color-card__swatch ds-color-card__swatch--sage"></div><div><b>Neutral Sage</b><code>#E5E9E3</code><span>سطوح فرعی و جداکننده بصری</span><button class="ds-copy-button" type="button" data-copy-value="#E5E9E3">کپی کد</button></div></article>
+            </div>
+            <div class="ds-callout ds-callout--info"><strong>قاعده رنگ:</strong><span>رنگ‌ها را با نام نقش مصرف کنید، نه با نام ظاهری‌شان. برای مثال در کامپوننت از <code>--color-brand</code> یا <code>--interaction-primary-bg</code> استفاده کنید؛ نه مقدار HEX مستقیم.</span></div>
+            <div class="ds-token-table-wrap">
+              <table class="ds-token-table"><caption>توکن‌های معنایی اصلی</caption><thead><tr><th>توکن</th><th>کاربرد</th><th>وضعیت</th></tr></thead><tbody>
+                <tr><td><code>--color-bg</code></td><td>پس‌زمینه کلی صفحه</td><td>اصلی</td></tr>
+                <tr><td><code>--color-surface</code></td><td>سطوح سفید و کارت‌ها</td><td>اصلی</td></tr>
+                <tr><td><code>--color-text</code></td><td>متن اصلی</td><td>اصلی</td></tr>
+                <tr><td><code>--color-muted</code></td><td>متن ثانویه</td><td>اصلی</td></tr>
+                <tr><td><code>--color-brand</code></td><td>رنگ برند و اقدام اصلی</td><td>اصلی</td></tr>
+                <tr><td><code>--color-accent</code></td><td>تأکید محدود</td><td>اصلی</td></tr>
+                <tr><td><code>--color-border</code></td><td>مرزهای کم‌تأکید</td><td>اصلی</td></tr>
+                <tr><td><code>--color-focus-ring</code></td><td>نمایش فوکوس صفحه‌کلید</td><td>دسترس‌پذیری</td></tr>
+              </tbody></table>
+            </div>
+          </section>
+
+          <section class="ds-subsection" id="ds-type">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">02 / TYPOGRAPHY</span><h3>تایپوگرافی</h3></div><p>متن فارسی باید خوانا و خوش‌ریتم باشد؛ اعداد، واحدها و اصطلاحات لاتین نیز باید منظم و قابل مقایسه بمانند.</p></div>
+            <div class="ds-type-specimen">
+              <div class="ds-type-row ds-type-row--display"><span class="ds-type-label">Display / 40–48</span><div><h1>تأمین تخصصی متریال برای انتخاب مطمئن</h1><p>تیتر شاخص صفحه اصلی یا بنر اصلی؛ فقط یک بار در هر صفحه.</p></div></div>
+              <div class="ds-type-row ds-type-row--h1"><span class="ds-type-label">H1 / 32–40</span><div><h2>دنیای ورق‌های چوبی و دکوراسیون</h2><p>عنوان اصلی صفحه و موضوعی که کاربر در آن قرار دارد.</p></div></div>
+              <div class="ds-type-row ds-type-row--h2"><span class="ds-type-label">H2 / 24–30</span><div><h3>محصولات منتخب چوب‌آرا</h3><p>عنوان بخش‌های اصلی و بلوک‌های محتوایی.</p></div></div>
+              <div class="ds-type-row ds-type-row--h3"><span class="ds-type-label">H3 / 18–22</span><div><h4>ملامینه سفید مات ۱۶ میل</h4><p>عنوان کارت، زیر‌بخش یا مشخصات محصول.</p></div></div>
+              <div class="ds-type-row ds-type-row--body"><span class="ds-type-label">Body / 15–17</span><div><p>چوب‌آرا انواع ورق‌های MDF خام و ملامینه، هایگلاس، نئوپان، تخته چندلایی و PVC را برای خرید عمده و تکی تأمین می‌کند.</p></div></div>
+              <div class="ds-type-row ds-type-row--small"><span class="ds-type-label">Caption / 12–14</span><div><p>قیمت و موجودی نهایی پیش از ثبت سفارش توسط واحد فروش تأیید می‌شود.</p></div></div>
+            </div>
+            <div class="ds-type-numbers"><div><span>قیمت نمونه</span><strong>۲٬۴۵۰٬۰۰۰ <small>تومان / ورق</small></strong></div><div><span>ابعاد</span><strong dir="ltr">183 × 366 cm</strong></div><div><span>کد محصول</span><strong dir="ltr">MDF-MEL-16-WH</strong></div></div>
+            <p class="ds-footnote">فونت از تنظیمات سراسری پروژه به ارث می‌رسد. این کتابخانه فونت جدید یا فونت آنلاین اضافه نمی‌کند. اگر فایل فونت محلی تأییدشده وجود دارد، همان فونت باید در کل پروژه استفاده شود.</p>
+          </section>
+
+          <section class="ds-subsection" id="ds-spacing">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">03 / SPACING & LAYOUT</span><h3>فاصله‌گذاری و چیدمان</h3></div><p>فاصله‌ها باید بر اساس مقیاس مشخص انتخاب شوند؛ نه با عددهای تصادفی برای هر کامپوننت.</p></div>
+            <div class="ds-spacing-scale">
+              <div class="ds-spacing-item"><span>4 px</span><i class="ds-space-1"></i><code>space-1</code></div>
+              <div class="ds-spacing-item"><span>8 px</span><i class="ds-space-2"></i><code>space-2</code></div>
+              <div class="ds-spacing-item"><span>12 px</span><i class="ds-space-3"></i><code>space-3</code></div>
+              <div class="ds-spacing-item"><span>16 px</span><i class="ds-space-4"></i><code>space-4</code></div>
+              <div class="ds-spacing-item"><span>24 px</span><i class="ds-space-6"></i><code>space-6</code></div>
+              <div class="ds-spacing-item"><span>32 px</span><i class="ds-space-8"></i><code>space-8</code></div>
+              <div class="ds-spacing-item"><span>48 px</span><i class="ds-space-12"></i><code>space-12</code></div>
+              <div class="ds-spacing-item"><span>64 px</span><i class="ds-space-16"></i><code>space-16</code></div>
+            </div>
+            <div class="ds-layout-demo">
+              <div class="ds-layout-demo__header">Container · عرض محتوا با حاشیه امن ثابت</div>
+              <div class="ds-layout-demo__grid"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span></div>
+              <p>گرید ۱۲ ستونه برای چیدمان‌های دسکتاپ؛ در تبلت و موبایل تعداد ستون‌ها و فاصله‌ها کاهش می‌یابد.</p>
+            </div>
+          </section>
+
+          <section class="ds-subsection" id="ds-shape">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">04 / SHAPE & ELEVATION</span><h3>گوشه، مرز و عمق</h3></div><p>سطح‌ها باید لایه‌بندی آرام داشته باشند؛ سایه فقط برای ایجاد سلسله‌مراتب استفاده می‌شود، نه تزئین همه‌چیز.</p></div>
+            <div class="ds-shape-grid">
+              <div class="ds-shape-sample ds-radius-sm"><b>Small</b><span>گوشه کنترل‌ها</span></div>
+              <div class="ds-shape-sample ds-radius-md"><b>Medium</b><span>کارت و پنل</span></div>
+              <div class="ds-shape-sample ds-radius-lg"><b>Large</b><span>بنر و پنجره</span></div>
+              <div class="ds-shape-sample ds-radius-pill"><b>Pill</b><span>برچسب و چیپ</span></div>
+            </div>
+            <div class="ds-elevation-grid"><div class="ds-elevation ds-elevation--1">Elevation 1 <span>کارت عادی</span></div><div class="ds-elevation ds-elevation--2">Elevation 2 <span>منوی باز و پنل</span></div><div class="ds-elevation ds-elevation--3">Elevation 3 <span>دیالوگ و لایه شناور</span></div></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-media-guidelines">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">05 / MEDIA</span><h3>تصویر و رسانه</h3></div><p>در فروش متریال، تصویر محصول بخشی از اطلاعات فنی و تصمیم خرید است؛ تصویر تزئینی جای عکس واقعی را نمی‌گیرد.</p></div>
+            <div class="ds-media-rules">
+              <div class="ds-media-rule"><div class="ds-media-placeholder ds-media-placeholder--product"><span>4:3</span></div><b>کارت محصول</b><p>نمای واضح سطح و رنگ ورق، نور یکنواخت و پس‌زمینه بدون شلوغی.</p></div>
+              <div class="ds-media-rule"><div class="ds-media-placeholder ds-media-placeholder--detail"><span>1:1</span></div><b>گالری محصول</b><p>نمای نزدیک بافت، لبه ورق، پشت و روی محصول و جزئیات قابل مقایسه.</p></div>
+              <div class="ds-media-rule"><div class="ds-media-placeholder ds-media-placeholder--banner"><span>16:9</span></div><b>بنر و تصویر شاخص</b><p>فضای کافی برای متن، ترکیب‌بندی ساده و کنتراست مناسب تیتر.</p></div>
+            </div>
+            <div class="ds-callout ds-callout--warning"><strong>قاعده تصویر محصول:</strong><span>رنگ دقیق روکش را با عکس دست‌کاری‌شده یا گرادیان شبیه‌سازی نکنید. تصاویر واقعی باید با نور ثابت، نام فایل و متن جایگزین توصیفی در دارایی‌های محلی پروژه نگهداری شوند.</span></div>
+          </section>
+        </section>
+
+        <!-- COMPONENTS -->
+        <section class="ds-section" id="ds-components">
+          <header class="ds-section__heading"><div><span class="ds-section__eyebrow">COMPONENT LIBRARY</span><h2>کتابخانه کامپوننت‌ها</h2></div><p>نمونه‌ها قرارداد بصری و رفتاری اجزا را نشان می‌دهند. فقط کلاس‌ها و مسیرهایی که در مستندات تولیدی معرفی شده‌اند قابل استفاده در صفحات اصلی هستند.</p></header>
+
+          <section class="ds-subsection" id="ds-navigation">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">01 / NAVIGATION</span><h3>هدر و ناوبری</h3></div><p>هدر بالای صفحه، کامپوننت واقعی سایت است. نمونه‌های زیر حالت‌های لینک و منوی موبایل را نشان می‌دهند.</p></div>
+            <div class="ds-specimen">
+              <div class="ds-specimen__meta"><b>ناوبری دسکتاپ</b><code>.site-header / .site-nav</code></div>
+              <div class="ds-nav-demo"><a class="brand" href="/pages/home/">چوب‌آرا <span>Choobara</span></a><nav class="site-nav" aria-label="نمونه منوی اصلی"><ul><li><a href="#ds-navigation" aria-current="page">خانه</a></li><li><a href="#ds-product-card">محصولات</a></li><li><a href="#ds-page-inquiry">تماس و استعلام</a></li></ul></nav><a class="btn btn--primary" href="#ds-page-inquiry">درخواست مشاوره</a></div>
+              <div class="ds-state-strip"><div><nav class="site-nav"><ul><li><a href="#ds-navigation">عادی</a></li></ul></nav><small>Default</small></div><div><nav class="site-nav"><ul><li><a class="is-hover" href="#ds-navigation">هاور</a></li></ul></nav><small>Hover</small></div><div><nav class="site-nav"><ul><li><a aria-current="page" href="#ds-navigation">صفحه فعال</a></li></ul></nav><small>Current</small></div><div><nav class="site-nav"><ul><li><a class="is-focus" href="#ds-navigation">فوکوس</a></li></ul></nav><small>Focus</small></div></div>
+            </div>
+            <div class="ds-specimen ds-mobile-header-sample"><div class="ds-specimen__meta"><b>منوی موبایل باز</b><code>Responsive navigation</code></div><div class="ds-mobile-nav"><div class="ds-mobile-nav__top"><b>چوب‌آرا</b><button class="btn btn--secondary" type="button" data-mobile-demo-toggle aria-expanded="true" aria-controls="ds-mobile-demo-panel">بستن منو</button></div><nav id="ds-mobile-demo-panel" data-mobile-demo-panel aria-label="منوی موبایل نمونه"><a href="#ds-page-home">خانه</a><a href="#ds-page-listing" aria-current="page">محصولات</a><a href="#ds-page-inquiry">تماس و استعلام</a></nav></div></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-actions">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">02 / ACTIONS</span><h3>دکمه‌ها و لینک‌ها</h3></div><p>یک اقدام اصلی در هر بلوک کافی است. دکمه اصلی برای استعلام، مشاهده یا اقدام مهم استفاده می‌شود؛ نه برای همه لینک‌ها.</p></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>گونه‌های دکمه</b><code>.btn--primary / --secondary / --ghost</code></div><div class="ds-button-showcase"><div><button class="btn btn--primary" type="button">استعلام قیمت</button><small>Primary · اقدام اصلی</small></div><div><button class="btn btn--secondary" type="button">مشاهده مشخصات</button><small>Secondary · اقدام پشتیبان</small></div><div><button class="btn btn--ghost" type="button">بازگشت به محصولات</button><small>Ghost · اقدام کم‌تأکید</small></div><div><button class="btn btn--primary" type="button" disabled>در حال ارسال</button><small>Disabled</small></div></div></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>اندازه‌ها و وضعیت‌های نمایشی</b><code>Small / Medium / Large</code></div><div class="ds-button-showcase"><div><button class="btn btn--primary ds-btn--sm" type="button">کوچک</button><small>32–36px height</small></div><div><button class="btn btn--primary" type="button">استاندارد</button><small>40–44px height</small></div><div><button class="btn btn--primary ds-btn--lg" type="button">بزرگ و شاخص</button><small>48–52px height</small></div><div><button class="btn btn--primary is-hover" type="button">Hover</button><small>حالت هاور</small></div><div><button class="btn btn--primary is-focus" type="button">Focus</button><small>فوکوس صفحه‌کلید</small></div><div><button class="btn btn--primary is-down" type="button">Pressed</button><small>حالت فشرده</small></div></div></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-fields">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">03 / FORMS</span><h3>جست‌وجو و فرم‌ها</h3></div><p>برچسب باید همیشه قابل مشاهده باشد. Placeholder جایگزین Label نیست. خطا باید متن راهنما داشته باشد.</p></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>جست‌وجوی متریال</b><code>Search pattern</code></div><form class="ds-search-form" data-demo-form><label class="ds-field"><span class="ds-field__label">جستجو در محصولات</span><input class="ds-input" type="search" placeholder="مثلاً MDF ملامینه سفید ۱۶ میل"></label><button class="btn btn--primary" type="submit">جستجو</button></form></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>فیلدهای فرم</b><code>Input / Select / Textarea / Checkbox</code></div><form class="ds-form-grid" data-demo-form>
+              <label class="ds-field"><span class="ds-field__label">نام و نام خانوادگی</span><input class="ds-input" type="text" placeholder="نام شما"></label>
+              <label class="ds-field"><span class="ds-field__label">شماره تماس</span><input class="ds-input" type="tel" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx"></label>
+              <label class="ds-field"><span class="ds-field__label">نوع متریال</span><select class="ds-select"><option>انتخاب کنید</option><option>MDF خام</option><option>ملامینه</option><option>هایگلاس</option><option>PVC</option><option>تخته چندلایی</option></select></label>
+              <label class="ds-field"><span class="ds-field__label">تعداد ورق</span><input class="ds-input" type="number" min="1" value="2"></label>
+              <label class="ds-field ds-field--wide"><span class="ds-field__label">توضیحات سفارش</span><textarea class="ds-textarea" rows="3" placeholder="ابعاد، ضخامت، طرح یا زمان تحویل موردنظر..."></textarea><span class="ds-field__hint">این فرم صرفاً نمونه نمایشی است و اطلاعاتی ارسال نمی‌کند.</span></label>
+              <label class="ds-check ds-field--wide"><input type="checkbox"><span>برای سفارش عمده با من تماس گرفته شود.</span></label>
+              <div class="ds-form-actions ds-field--wide"><button class="btn btn--primary" type="submit">ثبت نمونه فرم</button><span class="ds-form-feedback" aria-live="polite">ارسال واقعی غیرفعال است.</span></div>
+            </form></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>حالت‌های فیلد</b><code>Default / Focus / Error / Disabled</code></div><div class="ds-fields-four"><label class="ds-field"><span class="ds-field__label">حالت عادی</span><input class="ds-input" placeholder="متن نمونه"></label><label class="ds-field"><span class="ds-field__label">حالت فوکوس</span><input class="ds-input is-focus" value="ملامینه سفید" readonly></label><label class="ds-field"><span class="ds-field__label">حالت خطا</span><input class="ds-input is-error" value="شماره ناقص" aria-invalid="true"><span class="ds-field__error">شماره تماس را کامل وارد کنید.</span></label><label class="ds-field"><span class="ds-field__label">غیرفعال</span><input class="ds-input" value="غیرفعال" disabled></label></div></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-product-card">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">04 / PRODUCT CARD</span><h3>کارت محصول</h3></div><p>کارت باید نام، تصویر، ویژگی‌های قابل مقایسه، وضعیت تأمین و اقدام بعدی را سریع و شفاف نشان دهد.</p></div>
+            <div class="ds-product-grid">
+              <article class="card ds-product-card"><div class="ds-product-media ds-product-media--mdf"><span class="ds-badge ds-badge--success">موجود در فروشگاه</span><small>تصویر نمونه · جایگزین با عکس واقعی MDF</small></div><div class="ds-product-card__body"><div class="ds-product-card__eyebrow">MDF خام</div><h4>ورق MDF خام ۱۸ میل</h4><p>مناسب برش، روکش‌کاری و ساخت قطعات داخلی.</p><ul class="ds-product-facts"><li><span>ضخامت</span><b>۱۸ میلی‌متر</b></li><li><span>ابعاد</span><b>۱۸۳ × ۳۶۶</b></li><li><span>تأمین</span><b>موجود در فروشگاه</b></li></ul><div class="ds-product-card__footer"><div class="ds-product-price"><strong>استعلام قیمت</strong><small>قیمت روز پس از تأیید موجودی</small></div><a class="btn btn--primary" href="#ds-page-inquiry">استعلام</a></div></div></article>
+              <article class="card ds-product-card"><div class="ds-product-media ds-product-media--melamine"><span class="ds-badge ds-badge--warning">موجودی محدود</span><small>تصویر نمونه · جایگزین با عکس روکش</small></div><div class="ds-product-card__body"><div class="ds-product-card__eyebrow">ملامینه</div><h4>ملامینه سفید مات ۱۶ میل</h4><p>برای بدنه کابینت، قفسه و مصارف دکوراسیون.</p><ul class="ds-product-facts"><li><span>ضخامت</span><b>۱۶ میلی‌متر</b></li><li><span>ابعاد</span><b>۱۸۳ × ۳۶۶</b></li><li><span>تأمین</span><b>موجودی محدود</b></li></ul><div class="ds-product-card__footer"><div class="ds-product-price"><strong>استعلام قیمت</strong><small>پیش از سفارش تأیید شود</small></div><a class="btn btn--primary" href="#ds-page-inquiry">استعلام</a></div></div></article>
+              <article class="card ds-product-card"><div class="ds-product-media ds-product-media--gloss"><span class="ds-badge ds-badge--info">تأمین از همکار</span><small>تصویر نمونه · جایگزین با عکس واقعی هایگلاس</small></div><div class="ds-product-card__body"><div class="ds-product-card__eyebrow">هایگلاس</div><h4>ورق هایگلاس ۱۸ میل</h4><p>سطح براق برای نما و اجزای دکوراتیو.</p><ul class="ds-product-facts"><li><span>ضخامت</span><b>۱۸ میلی‌متر</b></li><li><span>ابعاد</span><b>۱۸۳ × ۳۶۶</b></li><li><span>تأمین</span><b>از تأمین‌کننده</b></li></ul><div class="ds-product-card__footer"><div class="ds-product-price"><strong>استعلام قیمت</strong><small>بسته به برند و طرح</small></div><a class="btn btn--primary" href="#ds-page-inquiry">استعلام</a></div></div></article>
+            </div>
+            <div class="ds-callout ds-callout--warning"><strong>داده نمونه:</strong><span>نام، وضعیت و جزئیات این کارت‌ها صرفاً نمونه طراحی هستند. در صفحات اصلی باید از داده واقعی و تأییدشده محصول استفاده شود.</span></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-product-detail">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">05 / PRODUCT DETAIL</span><h3>جزئیات محصول و گالری</h3></div><p>صفحه جزئیات باید عدم قطعیت درباره ابعاد، روکش، وضعیت تأمین و قیمت را کاهش دهد.</p></div>
+            <div class="ds-specimen"><div class="ds-product-detail">
+              <div class="ds-gallery"><div class="ds-gallery__main ds-product-media ds-product-media--melamine" data-gallery-main><span>پیش‌نمایش سطح ملامینه</span></div><div class="ds-gallery__thumbs" role="group" aria-label="انتخاب نمای محصول"><button type="button" class="ds-gallery-thumb is-selected" data-gallery-target="melamine" aria-pressed="true">سطح</button><button type="button" class="ds-gallery-thumb" data-gallery-target="mdf" aria-pressed="false">MDF خام</button><button type="button" class="ds-gallery-thumb" data-gallery-target="gloss" aria-pressed="false">براق</button><button type="button" class="ds-gallery-thumb" data-gallery-target="edge" aria-pressed="false">لبه ورق</button></div></div>
+              <div class="ds-product-detail__info"><ol class="ds-breadcrumb"><li><a href="#ds-product-card">محصولات</a></li><li><a href="#ds-product-card">MDF و ملامینه</a></li><li aria-current="page">ملامینه سفید مات</li></ol><span class="ds-product-card__eyebrow">کد نمونه: MLM-16-WH</span><h4>ملامینه سفید مات ۱۶ میل</h4><p>ورق روکش‌شده برای کاربردهای عمومی کابینت و دکوراسیون داخلی.</p><dl class="ds-spec-list"><dt>ضخامت</dt><dd>۱۶ میلی‌متر</dd><dt>ابعاد</dt><dd>۱۸۳ × ۳۶۶ سانتی‌متر</dd><dt>روکش</dt><dd>ملامینه مات، دو طرف</dd><dt>تأمین</dt><dd><span class="ds-badge ds-badge--warning">نیازمند تأیید موجودی</span></dd></dl><div class="ds-inquiry-panel"><span>قیمت و موجودی</span><strong>استعلام قیمت</strong><small>قیمت قطعی پس از بررسی موجودی و شرایط سفارش اعلام می‌شود.</small></div><div class="ds-detail-actions"><a class="btn btn--primary" href="#ds-page-inquiry">درخواست استعلام</a><a class="btn btn--secondary" href="#ds-page-inquiry">تماس با فروش</a></div></div>
+            </div></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-data">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">06 / DATA DISPLAY</span><h3>جدول قیمت و موجودی</h3></div><p>اطلاعات باید قابل اسکن، قابل مقایسه و روی موبایل قابل پیمایش باشد. قیمت نمونه نباید با قیمت واقعی اشتباه گرفته شود.</p></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>جدول نمونه تأمین</b><code>Scrollable table</code></div><div class="ds-table-wrap" tabindex="0" role="region" aria-label="جدول نمونه قیمت و موجودی، قابل پیمایش افقی"><table class="ds-table"><caption>نمونه نمایشی · قیمت و موجودی واقعی نیست</caption><thead><tr><th scope="col">محصول</th><th scope="col">ضخامت</th><th scope="col">ابعاد</th><th scope="col">قیمت نمونه</th><th scope="col">تأمین</th><th scope="col">اقدام</th></tr></thead><tbody><tr><th scope="row">MDF خام</th><td>۱۸ میل</td><td dir="ltr">183 × 366</td><td>استعلام</td><td><span class="ds-badge ds-badge--success">فروشگاه</span></td><td><a href="#ds-page-inquiry">استعلام</a></td></tr><tr><th scope="row">ملامینه سفید</th><td>۱۶ میل</td><td dir="ltr">183 × 366</td><td>استعلام</td><td><span class="ds-badge ds-badge--warning">محدود</span></td><td><a href="#ds-page-inquiry">استعلام</a></td></tr><tr><th scope="row">هایگلاس</th><td>۱۸ میل</td><td dir="ltr">183 × 366</td><td>استعلام</td><td><span class="ds-badge ds-badge--info">همکار</span></td><td><a href="#ds-page-inquiry">استعلام</a></td></tr></tbody></table></div><p class="ds-footnote">در موبایل جدول می‌تواند در قاب مستقل اسکرول شود؛ ستون‌های حیاتی باید در اولویت بمانند و اسکرول افقی به کاربر اعلام شود.</p></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-feedback">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">07 / FEEDBACK</span><h3>پیام‌ها و وضعیت‌ها</h3></div><p>هر وضعیت با رنگ، عنوان متنی و آیکون یا نشانه مستقل نمایش داده می‌شود؛ رنگ به‌تنهایی حامل معنی نیست.</p></div>
+            <div class="ds-alert-list"><div class="ds-alert ds-alert--success" role="status"><span aria-hidden="true">✓</span><div><b>درخواست ثبت شد</b><p>این فقط نمونه پیام موفقیت است و هیچ درخواستی ارسال نشده است.</p></div></div><div class="ds-alert ds-alert--warning" role="status"><span aria-hidden="true">!</span><div><b>نیازمند بررسی موجودی</b><p>پیش از مراجعه یا ثبت سفارش، موجودی نهایی را تأیید کنید.</p></div></div><div class="ds-alert ds-alert--error" role="alert"><span aria-hidden="true">×</span><div><b>اطلاعات ناقص است</b><p>شماره تماس یا مشخصات موردنیاز را بررسی کنید.</p></div></div><div class="ds-alert ds-alert--info" role="status"><span aria-hidden="true">i</span><div><b>تأمین از همکار</b><p>این وضعیت به معنی نیاز به هماهنگی با تأمین‌کننده است.</p></div></div></div>
+          </section>
+
+          <section class="ds-subsection" id="ds-overlays">
+            <div class="ds-subsection__heading"><div><span class="ds-kicker">08 / INTERACTIVE PATTERNS</span><h3>تب، آکاردئون و پنجره</h3></div><p>این نمونه‌ها رفتارهای پایه تعاملی را نشان می‌دهند؛ در محصول واقعی باید با وضعیت و محتوای واقعی متصل شوند.</p></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>تب‌های مشخصات</b><code>Accessible tabs</code></div><div class="ds-tabs" data-tabs><div class="ds-tabs__list" role="tablist" aria-label="اطلاعات محصول"><button type="button" role="tab" id="ds-tab-spec" aria-controls="ds-panel-spec" aria-selected="true" data-tab-button="spec">مشخصات فنی</button><button type="button" role="tab" id="ds-tab-delivery" aria-controls="ds-panel-delivery" aria-selected="false" tabindex="-1" data-tab-button="delivery">شرایط تأمین</button><button type="button" role="tab" id="ds-tab-care" aria-controls="ds-panel-care" aria-selected="false" tabindex="-1" data-tab-button="care">نکات نگهداری</button></div><div class="ds-tabs__panel" role="tabpanel" id="ds-panel-spec" aria-labelledby="ds-tab-spec" data-tab-panel="spec">ضخامت، ابعاد، نوع روکش و مشخصات سازنده باید در این بخش به‌صورت دقیق و قابل مقایسه ارائه شوند.</div><div class="ds-tabs__panel" role="tabpanel" id="ds-panel-delivery" aria-labelledby="ds-tab-delivery" data-tab-panel="delivery" hidden>شرایط ارسال، محل تحویل، زمان تأمین و هزینه حمل باید فقط بر اساس اطلاعات واقعی سفارش ثبت شوند.</div><div class="ds-tabs__panel" role="tabpanel" id="ds-panel-care" aria-labelledby="ds-tab-care" data-tab-panel="care" hidden>توصیه نگهداری و کاربرد باید از اطلاعات تأییدشده تولیدکننده یا تأمین‌کننده تهیه شود.</div></div></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>آکاردئون پرسش‌های متداول</b><code>Native disclosure</code></div><div class="ds-accordion"><details><summary>آیا امکان خرید تکی و عمده وجود دارد؟</summary><p>نوع فروش و حداقل سفارش باید برای هر محصول به‌صورت جداگانه مشخص شود.</p></details><details><summary>قیمت‌ها چه زمانی به‌روزرسانی می‌شوند؟</summary><p>زمان آخرین به‌روزرسانی قیمت باید در کنار قیمت یا وضعیت استعلام نمایش داده شود.</p></details><details><summary>آیا امکان تأمین مستقیم از همکار وجود دارد؟</summary><p>در مواردی که محصول در فروشگاه موجود نیست، امکان تأمین از همکار پس از تأیید باید شفاف اعلام شود.</p></details></div></div>
+            <div class="ds-specimen"><div class="ds-specimen__meta"><b>دیالوگ نمونه</b><code>Native dialog</code></div><button class="btn btn--secondary" type="button" data-dialog-open="ds-demo-dialog">مشاهده پنجره نمونه</button><dialog class="ds-dialog" id="ds-demo-dialog"><div class="ds-dialog__head"><h4>توضیح نمونه</h4><button class="ds-icon-button" type="button" data-dialog-close aria-label="بستن">×</button></div><p>این پنجره فقط برای نمایش الگوی دیالوگ است. در سایت واقعی، محتوا و اقدام آن باید متناسب با کاربر و وظیفه مشخص باشد.</p><div class="ds-dialog__actions"><button class="btn btn--primary" type="button" data-dialog-close>متوجه شدم</button></div></dialog></div>
+          </section>
+        </section>
+
+        <!-- PAGE PATTERNS -->
+        <section class="ds-section" id="ds-patterns">
+          <header class="ds-section__heading"><div><span class="ds-section__eyebrow">PAGE PATTERNS</span><h2>الگوهای صفحات سایت</h2></div><p>این‌ها نقشه‌های بصری و ترتیب محتوای صفحات‌اند؛ داده‌های نمایشی‌اند و نباید با قابلیت‌های پیاده‌سازی‌شده اشتباه گرفته شوند.</p></header>
+
+          <section class="ds-subsection" id="ds-page-home"><div class="ds-subsection__heading"><div><span class="ds-kicker">01 / HOMEPAGE</span><h3>الگوی صفحه اصلی</h3></div><p>معرفی سریع کسب‌وکار، هدایت به دسته‌بندی و ایجاد مسیر کوتاه برای استعلام.</p></div><div class="ds-page-pattern"><div class="ds-pattern-bar"><b>چوب‌آرا</b><span>محصولات　 درباره ما　 تماس</span><small>نمونه ساختار</small></div><div class="ds-pattern-hero"><div><span class="ds-kicker">تأمین تخصصی متریال</span><h4>ورق مناسب پروژه‌ات را مطمئن‌تر انتخاب کن.</h4><p>مشخصات محصول را بررسی کن و برای قیمت و موجودی روز استعلام بگیر.</p><a class="btn btn--primary" href="#ds-page-inquiry">شروع استعلام</a></div><div class="ds-pattern-image ds-product-media ds-product-media--melamine"><span>تصویر شاخص محصولات</span></div></div><div class="ds-pattern-categories"><div><b>MDF خام</b><small>انواع ضخامت و ابعاد</small></div><div><b>ملامینه</b><small>طرح‌ها و رنگ‌های متنوع</small></div><div><b>هایگلاس</b><small>سطح براق و دکوراتیو</small></div><div><b>PVC و پلیمری</b><small>ورق‌های پلیمری</small></div></div><div class="ds-pattern-bottom"><div><b>محصولات منتخب</b><span>کارت‌های محصول استاندارد</span></div><div><b>چرا چوب‌آرا؟</b><span>اطلاعات روشن، تأمین و پیگیری</span></div><div><b>دعوت به استعلام</b><span>مسیر تماس و درخواست قیمت</span></div></div></div></section>
+
+          <section class="ds-subsection" id="ds-page-listing"><div class="ds-subsection__heading"><div><span class="ds-kicker">02 / PRODUCT LISTING</span><h3>الگوی فهرست محصولات</h3></div><p>پیدا کردن محصول باید از طریق دسته‌بندی، فیلترهای مشخص و کارت‌های قابل مقایسه انجام شود.</p></div><div class="ds-page-pattern"><div class="ds-pattern-page-head"><div><span class="ds-kicker">خانه / محصولات / MDF</span><h4>ورق‌های MDF و ملامینه</h4><p>محصولات را بر اساس ضخامت، روکش، ابعاد و وضعیت تأمین بررسی کنید.</p></div><div class="ds-sort-demo"><label for="ds-sort">مرتب‌سازی</label><select class="ds-select" id="ds-sort"><option>پیشنهادی</option><option>نام محصول</option><option>آخرین به‌روزرسانی</option></select></div></div><div class="ds-listing-layout"><aside class="ds-filter-demo"><b>فیلترها</b><label><input type="checkbox"> MDF خام</label><label><input type="checkbox"> ملامینه</label><label><input type="checkbox"> هایگلاس</label><hr><b>ضخامت</b><label><input type="checkbox"> ۱۶ میل</label><label><input type="checkbox"> ۱۸ میل</label></aside><div class="ds-listing-results"><div class="ds-result-toolbar"><span>نمایش نمونه محصولات</span><span>۳ مورد نمایشی</span></div><div class="ds-mini-products"><article><div class="ds-product-media ds-product-media--mdf"><span>MDF</span></div><b>MDF خام ۱۸ میل</b><small>استعلام قیمت</small></article><article><div class="ds-product-media ds-product-media--melamine"><span>Melamine</span></div><b>ملامینه سفید ۱۶ میل</b><small>استعلام قیمت</small></article><article><div class="ds-product-media ds-product-media--gloss"><span>High Gloss</span></div><b>هایگلاس ۱۸ میل</b><small>استعلام قیمت</small></article></div></div></div></div></section>
+
+          <section class="ds-subsection" id="ds-page-inquiry"><div class="ds-subsection__heading"><div><span class="ds-kicker">03 / INQUIRY & CONTACT</span><h3>الگوی استعلام و تماس</h3></div><p>درخواست مشتری باید اطلاعات کافی برای پاسخ‌گویی فروش فراهم کند، اما فرم نباید بی‌دلیل طولانی شود.</p></div><div class="ds-page-pattern ds-inquiry-pattern"><div><span class="ds-kicker">درخواست قیمت و موجودی</span><h4>برای محصول موردنظرت استعلام بگیر.</h4><p>نوع متریال، ضخامت و مقدار موردنیاز را مشخص کن تا امکان پیگیری فراهم باشد.</p><ul><li>درخواست عمده یا تکی</li><li>بررسی موجودی فروشگاه یا تأمین‌کننده</li><li>هماهنگی اطلاعات تحویل</li></ul></div><form class="ds-inquiry-form" data-demo-form><label class="ds-field"><span class="ds-field__label">نام</span><input class="ds-input" placeholder="نام شما"></label><label class="ds-field"><span class="ds-field__label">شماره تماس</span><input class="ds-input" type="tel" dir="ltr" placeholder="09xxxxxxxxx"></label><label class="ds-field"><span class="ds-field__label">محصول موردنظر</span><select class="ds-select"><option>انتخاب محصول</option><option>MDF</option><option>ملامینه</option><option>هایگلاس</option><option>PVC</option></select></label><button class="btn btn--primary" type="submit">ثبت نمونه درخواست</button><p class="ds-form-feedback" aria-live="polite">این فرم به سامانه فروش متصل نیست.</p></form></div></section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <section class="ds-footer-reference" id="ds-footer"><div class="container"><div class="ds-section__heading"><div><span class="ds-section__eyebrow">FOOTER</span><h2>فوتر و اطلاعات پایانی</h2></div><p>فوتر واقعی سایت در پایین صفحه بارگذاری می‌شود. این بخش صرفاً الگوی محتوایی پیشنهادی برای تکمیل آن است.</p></div><div class="ds-footer-pattern"><div><b>چوب‌آرا</b><p>تأمین و فروش تخصصی ورق و متریال دکوراسیون داخلی.</p></div><div><b>دسترسی سریع</b><a href="#ds-page-home">صفحه اصلی</a><a href="#ds-page-listing">محصولات</a><a href="#ds-page-inquiry">تماس و استعلام</a></div><div><b>دسته‌بندی‌ها</b><a href="#ds-product-card">MDF و ملامینه</a><a href="#ds-product-card">هایگلاس</a><a href="#ds-product-card">PVC و ورق پلیمری</a></div><div><b>ارتباط با ما</b><p>اطلاعات تماس و نشانی واقعی باید از داده تأییدشده کسب‌وکار وارد شود.</p></div></div></div></section>
+
+  <footer class="site-footer" data-component="site-footer"><noscript><div class="container site-footer__inner"><p>© چوب‌آرا — تمام حقوق محفوظ است.</p><p class="muted">اطلاعات تماس باید از منبع تأییدشده وارد شود.</p></div></noscript></footer>
+  <p class="ds-bottom-note container">این محیط فقط مرجع طراحی و توسعه است؛ هیچ قیمت، موجودی، سفارش یا عملکرد فروش واقعی را نمایش نمی‌دهد.</p>
+
+  <script src="/assets/js/components/site-header.js"></script>
+  <script src="/assets/js/components/site-footer.js"></script>
+  <script src="/assets/js/components/mount.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/dev/preview.js"></script>
+</body>
+</html>

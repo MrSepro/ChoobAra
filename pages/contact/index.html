@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تماس و استعلام قیمت | چوب‌آرا</title>
-  <meta name="description" content="راه‌های تماس با چوب‌آرا در تهران، خاوران؛ استعلام قیمت و موجودی محصولات چوبی و MDF.">
+  <meta name="description" content="راه‌های تماس با چوب‌آرا در تهران، خاوران؛ استعلام قیمت و موجودی ورق‌های MDF، هایگلاس، فانتونی، نئوپان، چندلایی و PVC.">
 
-  <!-- قالب کلی (مشترک همه صفحات) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="/assets/css/design-tokens.css">
   <link rel="stylesheet" href="/assets/css/template.css">
-  <!-- ظاهر هدر و فوتر (یک لینک برای همه کامپوننت‌ها) -->
   <link rel="stylesheet" href="/assets/css/components.css">
-  <!-- استایل مخصوص همین صفحه -->
   <link rel="stylesheet" href="/pages/contact/contact.css">
 </head>
 <body>
@@ -19,13 +21,13 @@
   <!-- هدر مشترک: با assets/js/components/site-header.js تزریق می‌شود -->
   <header class="site-header" data-component="site-header">
     <noscript>
-      <div class="container site-header__inner">
+      <div class="container header-main__inner">
         <a class="brand" href="/pages/home/">چوب‌آرا</a>
-        <nav class="site-nav" aria-label="منوی اصلی">
-          <ul>
-            <li><a href="/pages/home/">خانه</a></li>
-            <li><a href="/pages/products/">محصولات</a></li>
-            <li><a href="/pages/contact/">تماس و استعلام</a></li>
+        <nav aria-label="منوی اصلی">
+          <ul class="header-nav__links">
+            <li><a class="navlink" href="/pages/home/">صفحه اصلی</a></li>
+            <li><a class="navlink" href="/pages/products/">کاتالوگ محصولات</a></li>
+            <li><a class="navlink" href="/pages/contact/">تماس با ما</a></li>
           </ul>
         </nav>
       </div>
@@ -35,6 +37,12 @@
   <main id="main">
     <section class="section">
       <div class="container contact">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="/pages/home/">صفحه اصلی</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">تماس و استعلام</span>
+        </nav>
+
         <h1>تماس و استعلام قیمت</h1>
         <p class="page-intro">
           برای گرفتن قیمت روز، بررسی موجودی یا سفارش خرده و عمده با ما در تماس
@@ -44,18 +52,20 @@
         <div class="contact-grid">
           <div class="card">
             <h2>نشانی</h2>
-            <p>تهران، خاوران</p>
-            <p class="muted">نشانی دقیق و نقشه پس از ثبت اطلاعات مغازه اضافه می‌شود.</p>
+            <p>تهران، خاوران — انبار و فروشگاه مرکزی</p>
+            <p class="muted">ارسال مستقیم به تهران و حومه.</p>
           </div>
 
           <div class="card">
-            <h2>تلفن</h2>
-            <p class="muted">شماره تماس هنوز ثبت نشده است.</p>
+            <h2>تلفن و واتساپ</h2>
+            <p><a class="num" href="tel:+982133900000" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</a></p>
+            <p class="muted"><a href="https://wa.me/982133900000" target="_blank" rel="noopener">ارتباط در واتساپ چوب‌آرا</a></p>
           </div>
 
           <div class="card">
             <h2>ساعت کاری</h2>
-            <p class="muted">پس از دریافت اطلاعات واقعی مغازه تکمیل می‌شود.</p>
+            <p>شنبه تا پنجشنبه، ۸ تا ۱۸</p>
+            <p class="muted">پیش از مراجعه، موجودی را تلفنی تأیید کنید.</p>
           </div>
         </div>
 
@@ -77,10 +87,11 @@
         </div>
 
         <div class="enquiry enquiry--pending">
-          <h2>فرم استعلام آنلاین</h2>
+          <h2>لیست استعلام من</h2>
           <p>
-            فرم آنلاین در نسخه بعدی سایت اضافه می‌شود؛ چون قبل از آن باید روش
-            دریافت درخواست، پاسخ‌گویی و پیگیری سفارش مشخص و مستند شود.
+            ورق‌های مورد نظر را از کاتالوگ به لیست استعلام اضافه کنید؛ سپس با دکمه
+            «لیست استعلام من» در هدر، فهرست را ببینید و برای تأیید قیمت روز با
+            شماره واتساپ بالا ارسال کنید.
           </p>
         </div>
       </div>
@@ -90,16 +101,19 @@
   <!-- فوتر مشترک: با assets/js/components/site-footer.js تزریق می‌شود -->
   <footer class="site-footer" data-component="site-footer">
     <noscript>
-      <div class="container site-footer__inner">
+      <div class="container footer__bottom">
         <p>© چوب‌آرا — تمام حقوق محفوظ است.</p>
-        <p class="muted">تهران، خاوران</p>
+        <p class="footer__tagline">تهران، خاوران</p>
       </div>
     </noscript>
   </footer>
 
-  <!-- کامپوننت‌ها، بعد اسکریپت مشترک، بعد اسکریپت همین صفحه -->
+  <!-- داده، کامپوننت‌ها، تزریق، اسکریپت مشترک، اسکریپت همین صفحه -->
+  <script src="/assets/js/data/products.js"></script>
   <script src="/assets/js/components/site-header.js"></script>
   <script src="/assets/js/components/site-footer.js"></script>
+  <script src="/assets/js/components/inquiry-store.js"></script>
+  <script src="/assets/js/components/inquiry-drawer.js"></script>
   <script src="/assets/js/components/mount.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/pages/contact/contact.js"></script>
