@@ -55,7 +55,7 @@
         '<span class="inquiry-empty__icon">' + ICON_EMPTY + '</span>' +
         '<p class="inquiry-empty__title">هنوز ورقی به لیست استعلام اضافه نکرده‌اید.</p>' +
         '<p class="inquiry-empty__text">از کاتالوگ محصولات، ورق‌های مورد نظر را انتخاب کنید تا اینجا جمع شوند.</p>' +
-        '<a class="btn btn--secondary btn--sm" href="/pages/products/">رفتن به کاتالوگ محصولات</a>' +
+        '<a class="btn btn--secondary btn--sm" href="' + window.ChoobaraUrl('/pages/products/') + '">رفتن به کاتالوگ محصولات</a>' +
         '</div>';
     } else {
       list.innerHTML = '<ul class="inquiry-list">' + items.map(itemHtml).join('') + '</ul>';
@@ -139,7 +139,7 @@
       '<div class="inquiry-drawer__body" data-inquiry-list></div>' +
       '<footer class="inquiry-drawer__foot">' +
       '<div class="inquiry-drawer__total"><span>تعداد کل ورق انتخابی:</span> <b class="num" data-inquiry-total>۰ ورق</b></div>' +
-      '<a class="btn btn--primary btn--block" data-inquiry-submit href="/pages/contact/">ارسال لیست برای استعلام قیمت روز</a>' +
+      '<a class="btn btn--primary btn--block" data-inquiry-submit href="' + window.ChoobaraUrl('/pages/contact/') + '">ارسال لیست برای استعلام قیمت روز</a>' +
       '<p class="inquiry-drawer__hint">قیمت و موجودی پس از بررسی انبار خاوران اعلام می‌شود.</p>' +
       '<button class="inquiry-drawer__clear" type="button" data-inquiry-clear>پاک کردن لیست</button>' +
       '</footer>' +

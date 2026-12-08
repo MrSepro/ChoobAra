@@ -21,7 +21,7 @@
 
   function categoryCard(cat) {
     return (
-      '<a class="category-card" href="/pages/products/?group=' + cat.id + '">' +
+      '<a class="category-card" href="' + window.ChoobaraUrl('/pages/products/?group=' + cat.id) + '">' +
       '<img class="category-card__img" src="' + cat.image + '" alt="' + cat.alt + '" width="1184" height="880" loading="lazy" decoding="async">' +
       '<span class="category-card__scrim" aria-hidden="true"></span>' +
       '<span class="category-card__body">' +

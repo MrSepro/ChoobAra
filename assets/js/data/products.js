@@ -8,6 +8,15 @@
 (function () {
   'use strict';
 
+  var githubPagesMarker = '/ChoobAra/';
+  var base = window.location.pathname.indexOf(githubPagesMarker) === 0
+    ? githubPagesMarker
+    : '/';
+
+  window.ChoobaraUrl = function (path) {
+    return base + String(path || '').replace(/^\/+/, '');
+  };
+
   /* گروه‌های ورق — ترتیب نمایش همین است.
      count در زمان رندر از روی products محاسبه می‌شود. */
   var categories = [
@@ -16,42 +25,42 @@
       title: 'MDF خام و ملامینه',
       note: '۳ تا ۱۸ میل · خام، سفید و رنگی',
       alt: 'ورق MDF خام و ملامینه',
-      image: '/assets/img/mdf-raw-18.jpg'
+      image: window.ChoobaraUrl('/assets/img/mdf-raw-18.jpg')
     },
     {
       id: 'gloss',
       title: 'ورق هایگلاس',
       note: 'براق و سوپرمات نمای کابینت',
       alt: 'ورق هایگلاس براق',
-      image: '/assets/img/gloss-white-18.jpg'
+      image: window.ChoobaraUrl('/assets/img/gloss-white-18.jpg')
     },
     {
       id: 'fantoni',
       title: 'ورق فانتونی',
       note: 'روکش خارجی و طرح‌های خاص',
       alt: 'ورق فانتونی',
-      image: '/assets/img/fantoni-concrete-18.jpg'
+      image: window.ChoobaraUrl('/assets/img/fantoni-concrete-18.jpg')
     },
     {
       id: 'chipboard',
       title: 'نئوپان',
       note: 'روکش‌دار و خام برای بدنه و سازه',
       alt: 'نئوپان خام و ملامینه',
-      image: '/assets/img/chipboard-white-16.jpg'
+      image: window.ChoobaraUrl('/assets/img/chipboard-white-16.jpg')
     },
     {
       id: 'plywood',
       title: 'تخته چندلایی',
       note: 'مقاوم در برابر فشار و رطوبت',
       alt: 'تخته چندلایی',
-      image: '/assets/img/plywood-18.jpg'
+      image: window.ChoobaraUrl('/assets/img/plywood-18.jpg')
     },
     {
       id: 'pvc',
       title: 'PVC و پلیمری',
       note: 'ضد آب برای فضاهای مرطوب',
       alt: 'ورق PVC و پلیمری',
-      image: '/assets/img/pvc-foam-16.jpg'
+      image: window.ChoobaraUrl('/assets/img/pvc-foam-16.jpg')
     }
   ];
 
@@ -74,7 +83,7 @@
       size: '۱۸۳×۳۶۶',
       status: 'available',
       delivery: 'تحویل فوری خاوران',
-      image: '/assets/img/mdf-raw-18.jpg',
+      image: window.ChoobaraUrl('/assets/img/mdf-raw-18.jpg'),
       alt: 'ورق MDF خام ۱۸ میل استاندارد',
       featured: true
     },
@@ -88,7 +97,7 @@
       size: '۱۸۳×۲۴۴',
       status: 'available',
       delivery: 'تحویل فوری خاوران',
-      image: '/assets/img/mdf-white-3.jpg',
+      image: window.ChoobaraUrl('/assets/img/mdf-white-3.jpg'),
       alt: 'فیبر MDF روکش سفید ۳ میل',
       featured: false
     },
@@ -102,7 +111,7 @@
       size: '۱۲۲×۲۸۰',
       status: 'available',
       delivery: 'تحویل فوری خاوران',
-      image: '/assets/img/gloss-white-18.jpg',
+      image: window.ChoobaraUrl('/assets/img/gloss-white-18.jpg'),
       alt: 'ورق هایگلاس سفید براق ۱۸ میل',
       featured: true
     },
@@ -116,7 +125,7 @@
       size: '۱۲۲×۲۸۰',
       status: 'partner',
       delivery: 'ارسال ۱ تا ۲ روزه',
-      image: '/assets/img/gloss-supermat-18.jpg',
+      image: window.ChoobaraUrl('/assets/img/gloss-supermat-18.jpg'),
       alt: 'ورق سوپرمات طوسی ۱۸ میل',
       featured: false
     },
@@ -130,7 +139,7 @@
       size: '۱۲۲×۲۸۰',
       status: 'partner',
       delivery: 'ارسال ۱ تا ۲ روزه',
-      image: '/assets/img/fantoni-concrete-18.jpg',
+      image: window.ChoobaraUrl('/assets/img/fantoni-concrete-18.jpg'),
       alt: 'ورق فانتونی طرح بتن',
       featured: true
     },
@@ -144,7 +153,7 @@
       size: '۱۲۲×۲۸۰',
       status: 'available',
       delivery: 'تحویل فوری خاوران',
-      image: '/assets/img/fantoni-oak-8.jpg',
+      image: window.ChoobaraUrl('/assets/img/fantoni-oak-8.jpg'),
       alt: 'فانتونی ۸ میل طرح بلوط',
       featured: false
     },
@@ -158,7 +167,7 @@
       size: '۱۸۳×۳۶۶',
       status: 'available',
       delivery: 'تحویل فوری خاوران',
-      image: '/assets/img/chipboard-white-16.jpg',
+      image: window.ChoobaraUrl('/assets/img/chipboard-white-16.jpg'),
       alt: 'نئوپان ملامینه سفید ۱۶ میل',
       featured: true
     },
@@ -172,7 +181,7 @@
       size: '۱۲۲×۲۴۴',
       status: 'unavailable',
       delivery: 'اتمام موجودی',
-      image: '/assets/img/plywood-18.jpg',
+      image: window.ChoobaraUrl('/assets/img/plywood-18.jpg'),
       alt: 'تخته چندلایی ۱۸ میل صنعتی',
       featured: true
     },
@@ -186,7 +195,7 @@
       size: '۱۲۲×۲۴۴',
       status: 'available',
       delivery: 'تحویل فوری خاوران',
-      image: '/assets/img/pvc-foam-16.jpg',
+      image: window.ChoobaraUrl('/assets/img/pvc-foam-16.jpg'),
       alt: 'ورق PVC ضدآب ۱۶ میل',
       featured: true
     }

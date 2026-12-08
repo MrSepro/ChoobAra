@@ -25,7 +25,7 @@
     return categories
       .map(function (cat) {
         return (
-          '<li><a class="footer__link" href="/pages/products/?group=' + cat.id + '">' + cat.title + '</a></li>'
+          '<li><a class="footer__link" href="' + window.ChoobaraUrl('/pages/products/?group=' + cat.id) + '">' + cat.title + '</a></li>'
         );
       })
       .join('');
@@ -37,7 +37,7 @@
       '<div class="footer__grid">' +
       '<div class="footer__brand">' +
       '<span class="footer__logo-plate">' +
-      '<img src="/assets/img/choobara-logo.png" alt="چوب‌آرا" width="1600" height="540">' +
+      '<img src="' + window.ChoobaraUrl('/assets/img/choobara-logo.png') + '" alt="چوب‌آرا" width="1600" height="540">' +
       '</span>' +
       '<p class="footer__about">چوب‌آرا؛ مرجع تخصصی تأمین ورق‌های MDF خام و ملامینه، هایگلاس، فانتونی، نئوپان، تخته چندلایی و PVC در خاوران تهران.</p>' +
       '</div>' +
@@ -45,7 +45,7 @@
       '<nav class="footer__col" aria-label="گروه‌های محصول">' +
       '<h2 class="footer__title">گروه‌های محصول</h2>' +
       '<ul class="footer__list">' + categoryLinks() +
-      '<li><a class="footer__link" href="/pages/products/">کاتالوگ کامل محصولات</a></li>' +
+      '<li><a class="footer__link" href="' + window.ChoobaraUrl('/pages/products/') + '">کاتالوگ کامل محصولات</a></li>' +
       '</ul>' +
       '</nav>' +
 
@@ -56,7 +56,7 @@
       '<li>' + ICON.clock + '<span>شنبه تا پنجشنبه، ۸ تا ۱۸</span></li>' +
       '<li>' + ICON.phone + '<a class="footer__link num" href="tel:+982133900000" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</a></li>' +
       '</ul>' +
-      '<a class="btn btn--secondary btn--sm footer__cta" href="/pages/contact/">ثبت استعلام قیمت</a>' +
+      '<a class="btn btn--secondary btn--sm footer__cta" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام قیمت</a>' +
       '</div>' +
       '</div>' +
 

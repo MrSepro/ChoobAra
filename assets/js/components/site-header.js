@@ -12,9 +12,9 @@
 
   /* منوی اصلی سایت — ترتیب همین آرایه، ترتیب نمایش است. */
   var NAV_LINKS = [
-    { href: '/pages/home/', label: 'صفحه اصلی', match: ['/', '/pages/home/'] },
-    { href: '/pages/products/', label: 'کاتالوگ محصولات', match: ['/pages/products/'] },
-    { href: '/pages/contact/', label: 'تماس با ما', match: ['/pages/contact/'] }
+    { href: window.ChoobaraUrl('/pages/home/'), label: 'صفحه اصلی', match: ['/', '/pages/home/'] },
+    { href: window.ChoobaraUrl('/pages/products/'), label: 'کاتالوگ محصولات', match: ['/pages/products/'] },
+    { href: window.ChoobaraUrl('/pages/contact/'), label: 'تماس با ما', match: ['/pages/contact/'] }
   ];
 
   var ICON = {
@@ -94,8 +94,8 @@
 
   function brand() {
     return (
-      '<a class="brand" href="/pages/home/">' +
-      '<img class="brand__logo" src="/assets/img/choobara-logo.png" alt="چوب‌آرا — تأمین ورق و متریال چوبی" width="1600" height="540">' +
+      '<a class="brand" href="' + window.ChoobaraUrl('/pages/home/') + '">' +
+      '<img class="brand__logo" src="' + window.ChoobaraUrl('/assets/img/choobara-logo.png') + '" alt="چوب‌آرا — تأمین ورق و متریال چوبی" width="1600" height="540">' +
       '</a>'
     );
   }
@@ -105,7 +105,7 @@
     return (
       '<form class="search search--' +
       variant +
-      '" action="/pages/products/" method="get" role="search" data-search-form>' +
+      '" action="' + window.ChoobaraUrl('/pages/products/') + '" method="get" role="search" data-search-form>' +
       (variant === 'desktop'
         ? '<label class="search__group">' +
           '<span class="visually-hidden">فیلتر گروه ورق</span>' +
@@ -142,9 +142,9 @@
     var items = categories()
       .map(function (cat) {
         return (
-          '<li><a class="catmenu__link" href="/pages/products/?group=' +
+          '<li><a class="catmenu__link" href="' + window.ChoobaraUrl('/pages/products/?group=' +
           cat.id +
-          '">' +
+          '') + '">' +
           '<span class="catmenu__title">' +
           cat.title +
           '</span>' +
@@ -161,7 +161,7 @@
       '<div class="catmenu" data-cat-menu hidden>' +
       '<div class="catmenu__head">' +
       '<p class="catmenu__heading">گروه‌های محصول چوب‌آرا</p>' +
-      '<a class="link-arrow catmenu__all" href="/pages/products/">همه ورق‌ها ' +
+      '<a class="link-arrow catmenu__all" href="' + window.ChoobaraUrl('/pages/products/') + '">همه ورق‌ها ' +
       ICON.chevron +
       '</a>' +
       '</div>' +
@@ -170,7 +170,7 @@
       '</ul>' +
       '<div class="catmenu__foot">' +
       '<span>استعلام قیمت روز و موجودی انبار خاوران</span>' +
-      '<a class="btn btn--primary btn--sm" href="/pages/contact/">ثبت استعلام</a>' +
+      '<a class="btn btn--primary btn--sm" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام</a>' +
       '</div>' +
       '</div>'
     );
@@ -187,7 +187,7 @@
     var cats = categories()
       .map(function (cat) {
         return (
-          '<a class="drawer__sublink" href="/pages/products/?group=' + cat.id + '">' +
+          '<a class="drawer__sublink" href="' + window.ChoobaraUrl('/pages/products/?group=' + cat.id) + '">' +
           '<span>' + cat.title + '</span>' +
           '<span class="drawer__count num">' + cat.count + '</span>' +
           '</a>'
@@ -199,20 +199,20 @@
       '<div class="drawer-backdrop" data-nav-backdrop hidden></div>' +
       '<aside class="drawer" id="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="منوی کامل موبایل" hidden>' +
       '<div class="drawer__head">' +
-      '<img class="drawer__logo" src="/assets/img/choobara-logo.png" alt="چوب‌آرا" width="1600" height="540">' +
+      '<img class="drawer__logo" src="' + window.ChoobaraUrl('/assets/img/choobara-logo.png') + '" alt="چوب‌آرا" width="1600" height="540">' +
       '<button class="icon-btn" type="button" data-nav-close aria-label="بستن منو">' + ICON.close + '</button>' +
       '</div>' +
       '<nav class="drawer__nav" aria-label="منوی موبایل">' +
       '<ul>' +
-      '<li><a class="drawer__link" href="/pages/home/">صفحه اصلی' + ICON.chevron + '</a></li>' +
+      '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/home/') + '">صفحه اصلی' + ICON.chevron + '</a></li>' +
       '<li>' +
       '<button class="drawer__link drawer__link--toggle" type="button" data-drawer-cat-toggle aria-expanded="false" aria-controls="drawer-cats">' +
       '<span>گروه‌های ورق</span>' + ICON.grid +
       '</button>' +
       '<div class="drawer__panel" id="drawer-cats" hidden>' + cats + '</div>' +
       '</li>' +
-      '<li><a class="drawer__link" href="/pages/products/">کاتالوگ کامل محصولات' + ICON.chevron + '</a></li>' +
-      '<li><a class="drawer__link" href="/pages/contact/">تماس و استعلام' + ICON.chevron + '</a></li>' +
+      '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/products/') + '">کاتالوگ کامل محصولات' + ICON.chevron + '</a></li>' +
+      '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/contact/') + '">تماس و استعلام' + ICON.chevron + '</a></li>' +
       '</ul>' +
       '</nav>' +
       '<div class="drawer__contact">' +
@@ -220,7 +220,7 @@
       '<p class="drawer__contact-phone num" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</p>' +
       '<div class="drawer__actions">' +
       '<a class="btn btn--primary btn--block" href="tel:+982133900000">تماس تلفنی</a>' +
-      '<a class="btn btn--secondary btn--block" href="/pages/contact/">ثبت استعلام</a>' +
+      '<a class="btn btn--secondary btn--block" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام</a>' +
       '</div>' +
       '</div>' +
       '</aside>'
@@ -288,8 +288,8 @@
 
       /* ---------- نوار دسترسی سریع موبایل ---------- */
       '<div class="quicknav">' +
-      '<a class="quicknav__item" href="/pages/products/">' + ICON.grid + 'همه ورق‌ها</a>' +
-      '<a class="quicknav__item" href="/pages/products/#filters">' + ICON.filter + 'فیلتر پیشرفته</a>' +
+      '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/') + '">' + ICON.grid + 'همه ورق‌ها</a>' +
+      '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/#filters') + '">' + ICON.filter + 'فیلتر پیشرفته</a>' +
       '</div>' +
 
       mobileDrawer(pathname)
