@@ -13,11 +13,16 @@
     روی هاست واقعی، قاعده _redirects آدرس / را بدون تغییر آدرس نشان می‌دهد
     و این فایل استفاده نمی‌شود.
   -->
-  <meta http-equiv="refresh" content="0; url=./pages/home/">
-  <link rel="canonical" href="./pages/home/">
-  <script>window.location.replace('./pages/home/');</script>
+  <link rel="canonical" href="https://mrsepro.github.io/ChoobAra/pages/home/">
+  <script>
+    window.location.replace(
+      window.location.hostname === 'mrsepro.github.io'
+        ? '/ChoobAra/pages/home/'
+        : './pages/home/'
+    );
+  </script>
 </head>
 <body>
-  <p><a href="./pages/home/">رفتن به صفحه اصلی چوب‌آرا</a></p>
+  <p><a href="pages/home/">رفتن به صفحه اصلی چوب‌آرا</a></p>
 </body>
 </html>
