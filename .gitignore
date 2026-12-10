@@ -11,6 +11,7 @@
 .freebuff/
 .vscode/
 .idea/
+dist/
 
 # فایل‌های سیستم‌عامل
 Thumbs.db
