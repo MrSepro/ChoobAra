@@ -54,6 +54,7 @@
 | `index.html`, `_redirects`, `manifest.webmanifest` | ورودی ریشه، تنظیمات نصب روی موبایل و نام/آیکن اپ؛ صفحه اصلی در `pages/home/` است. `_redirects` برای هاست‌های پشتیبان، ریشه را به همان صفحه rewrite می‌کند. |
 | `pages/home/` | HTML، CSS و JS مخصوص صفحه خانه؛ دسته‌ها و محصولات منتخب را از داده مشترک می‌سازد. |
 | `pages/products/` | HTML، CSS و JS کاتالوگ؛ جستجو و فیلترها را با query string هماهنگ می‌کند. |
+| `pages/product-detail/` | HTML، CSS و JS صفحه جزئیات ورق MDF؛ دادهٔ variant و گزینه‌های قابل استعلام در `assets/js/data/products.js` تعریف می‌شوند. |
 | `pages/contact/` | صفحه تماس و استعلام؛ `contact.js` فعلاً منطق اختصاصی ندارد. |
 | `assets/js/data/products.js` | مرجع دسته‌ها، محصولات، وضعیت‌ها، برندها و ضخامت‌ها؛ `ChoobaraUrl` نیز مسیر پایه سایت را می‌سازد. |
 | `assets/js/components/` | اجزای مشترک: هدر، فوتر، کارت محصول، فهرست استعلام و mount کردن اجزا. |
@@ -79,9 +80,10 @@
 | منوی موبایل، ناوبری و هدر چسبان | `assets/js/components/site-header.js` و `assets/js/main.js`؛ استایل در `assets/css/components/site-header.css` |
 | کارت و نشان وضعیت محصول | `assets/js/components/product-card.js`، داده وضعیت در `assets/js/data/products.js` و `assets/css/components/product-card.css` |
 | کاتالوگ موبایل، فیلتر سریع و کارت افقی | `pages/products/index.html`، `products.js` و `products.css`؛ کارت مشترک را فقط با گزینهٔ `catalog` تغییر بده تا ویترین خانه ثابت بماند |
+| جزئیات محصول، گالری و انتخاب variant | `pages/product-detail/product-detail.js` و `product-detail.css`؛ variantهای قابل استعلام در `assets/js/data/products.js` و ذخیره‌سازی مشترک در `inquiry-store.js` |
 | افزودن/حذف/تعداد ورق در فهرست استعلام | `assets/js/components/inquiry-store.js`؛ برای نمایش کشو هم `inquiry-drawer.js`، `main.js` و CSS کشو را بررسی کن |
 | فوتر یا سال جاری | `assets/js/components/site-footer.js` و `assets/js/main.js`؛ استایل در `assets/css/components/site-footer.css` |
-| رنگ، تایپوگرافی یا فاصله سراسری | `assets/css/design-tokens.css`؛ رنگ خام را در فایل‌های دیگر وارد نکن |
+| رنگ، تایپوگرافی، فاصله یا تم روشن/تاریک | `assets/css/design-tokens.css` (بلوک `[data-theme="dark"]`)؛ رنگ خام را در فایل‌های دیگر وارد نکن. رفتار تم در `assets/js/theme-init.js` و دکمه آن در هدر است |
 | سرریز، لایه‌بندی یا رفتار ریسپانسیو | CSS همان صفحه/کامپوننت و قواعد breakpoint در آن؛ برای رفتار قابل مشاهده از روش اندازه‌گیری DOM در بخش روش بررسی استفاده کن |
 
 ### روش استفاده از نقشه
@@ -114,6 +116,7 @@
 - دکمه منوی موبایل سطح لمس `44×44px` داشته باشد. اندازه آیکون داخل دکمه گرد به خود دکمه وصل است (`.icon-btn` روی `1.5rem`، دکمه منو روی `1.7rem`) و خط‌های SVG باید تا نزدیک لبه‌های کادر `viewBox 0 0 24 24` کشیده شوند (محدوده تقریبی ۳ تا ۲۱)؛ آیکونی که وسط کادر جا می‌ماند در دکمه ۴۴ پیکسلی ریز دیده می‌شود. سایز درصدی (`width: 60%`) روی SVG با ارتفاع خودکار جواب نمی‌دهد؛ از rem استفاده کن.
 - حرکت‌ها فقط با توکن‌های motion؛ برای تعامل از opacity/transform و برای بازشدن محتوا از الگوی disclosure موجود استفاده کن. در disclosureهای grid، wrapper داخلی باید محتوای ذاتی یا padding داشته باشد تا پنل بازشده صفرارتفاع نشود. از `transition: all` پرهیز و `prefers-reduced-motion` را رعایت کن؛ تغییر چیدمان با CSS و media query است، نه شنونده `resize` در JS (resize فقط برای موقعیت کشو مجاز است).
 - بریک‌پوینت مهم: گرید دوستونه از `900px` شروع می‌شود؛ قواعد فشرده کارت هم در همان `900px` باشد.
+- تم روشن/تاریک: `theme-init.js` پیش از CSS در `<head>` هر صفحه لود می‌شود و `data-theme` را روی `<html>` می‌گذارد؛ بدون انتخاب کاربر، تم دستگاه اعمال می‌شود. دکمه تغییر تم در `header-main__actions` است (کلاس `theme-toggle`) و در `main.js` وصل می‌شود. در حالت تاریک فقط نقش‌های لایه ۲/۳ توکن بازنویسی می‌شوند؛ لوگو با `filter: brightness(0) invert(1)` روشن می‌شود چون PNG تیره است.
 
 ## هویت بصری که ثابت شده
 

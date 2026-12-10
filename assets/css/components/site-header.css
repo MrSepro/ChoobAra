@@ -334,6 +334,49 @@
   height: 1.5rem;
 }
 
+/* دکمه تغییر تم: خورشید و ماه روی هم با چرخش نرم عوض می‌شوند */
+.theme-toggle {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.theme-toggle__icon .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.theme-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.55);
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="dark"] .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.55);
+}
+
+/* لوگوی تیره روی هدر تیره دیده نمی‌شود؛ در حالت تاریک روشن می‌شود */
+[data-theme="dark"] .brand__logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+}
+
 .header-main__menu,
 .header-main__mobile,
 .quicknav {
@@ -786,6 +829,16 @@ html.is-locked body {
     height: 2.75rem;
   }
 
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .theme-toggle__icon .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
   .header-main__mobile {
     display: flex;
     flex-direction: column;
@@ -832,7 +885,7 @@ html.is-locked body {
 
   .inquiry-trigger__count {
     background-color: var(--color-accent);
-    color: var(--color-on-brand);
+    color: var(--color-on-accent);
   }
 
   .inquiry-trigger .icon {
@@ -881,7 +934,9 @@ html.is-locked body {
   }
 }
 
-@media (max-width: 370px) {
+/* جا برای دکمه تغییر تم: زیر ۴۳۰ پیکسل متن «لیست استعلام» حذف می‌شود
+   تا هدر بدون سرریز و یک‌خطی بماند. */
+@media (max-width: 430px) {
   .inquiry-trigger__label {
     display: none;
   }

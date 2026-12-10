@@ -11,7 +11,8 @@
 
   function catalog() {
     var data = window.CHOOBARA_DATA;
-    return (data && data.products) || [];
+    if (!data) return [];
+    return (data.products || []).concat(data.inquiryProducts || []);
   }
 
   function findProduct(id) {
@@ -120,10 +121,15 @@
       return currentQuantities[id] || 0;
     },
 
-    add: function (id) {
+    add: function (id, quantity) {
       if (!findProduct(id)) return;
+      var amount = quantity === undefined ? 1 : quantity;
+      if (!Number.isInteger(amount) || amount < 1) {
+        console.error('Invalid inquiry quantity: ' + amount);
+        return;
+      }
       var quantities = Object.assign(emptyQuantities(), currentQuantities);
-      quantities[id] = (quantities[id] || 0) + 1;
+      quantities[id] = (quantities[id] || 0) + amount;
       write(quantities);
     },
 

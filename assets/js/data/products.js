@@ -213,9 +213,74 @@
     }
   ];
 
+  var productDetail = {
+    id: 'mdf-raw-18',
+    description: 'مغزی متراکم و یکنواخت مناسب برای تولید کابینت، بدنه و پروژه‌های دکوراسیون داخلی.',
+    manufacturer: 'پاک‌چوب ایران',
+    availability: 'موجود در انبار خاوران',
+    deliveryNote: 'امکان تحویل حضوری یا هماهنگی ارسال با نیسان و خاور به تهران و حومه پس از تأیید استعلام.',
+    gallery: [
+      {
+        src: window.ChoobaraUrl('/assets/img/mdf-raw-18.jpg'),
+        alt: 'ورق MDF خام ۱۸ میل استاندارد'
+      },
+      {
+        src: window.ChoobaraUrl('/assets/img/warehouse-stock.jpg'),
+        alt: 'موجودی ورق در انبار خاوران'
+      },
+      {
+        src: window.ChoobaraUrl('/assets/img/mdf-white-3.jpg'),
+        alt: 'نمونه سطح سفید MDF'
+      }
+    ],
+    thicknesses: [
+      { value: 3, label: '۳', sku: 'PK-MDF-03', size: '۱۸۳×۲۴۴' },
+      { value: 8, label: '۸', sku: 'PK-MDF-08', size: '۱۲۲×۲۸۰' },
+      { value: 16, label: '۱۶', sku: 'PK-MDF-16', size: '۱۸۳×۳۶۶' },
+      { value: 18, label: '۱۸', sku: 'PK-MDF-18', size: '۱۸۳×۳۶۶' }
+    ],
+    finishes: [
+      { id: 'raw', label: 'خام استاندارد' },
+      { id: 'soap-white', label: 'سفید صابونی' },
+      { id: 'oak-veneer', label: 'روکش بلوط' }
+    ],
+    relatedIds: ['mdf-white-3', 'gloss-white-18']
+  };
+
+  var detailProduct = products.find(function (product) {
+    return product.id === productDetail.id;
+  });
+  if (!detailProduct) throw new Error('Missing product detail source: ' + productDetail.id);
+
+  var inquiryProducts = [];
+  productDetail.thicknesses.forEach(function (thickness) {
+    productDetail.finishes.forEach(function (finish) {
+      inquiryProducts.push({
+        id: 'detail-' + productDetail.id + '-' + thickness.value + '-' + finish.id,
+        variantOf: productDetail.id,
+        finishId: finish.id,
+        finish: finish.label,
+        sku: thickness.sku,
+        title: 'MDF خام ' + thickness.label + ' میل استاندارد',
+        desc: productDetail.description,
+        brand: detailProduct.brand,
+        group: detailProduct.group,
+        thickness: thickness.value,
+        size: thickness.size,
+        status: detailProduct.status,
+        delivery: detailProduct.delivery,
+        image: detailProduct.image,
+        alt: detailProduct.alt,
+        featured: false
+      });
+    });
+  });
+
   window.CHOOBARA_DATA = {
     categories: categories,
     products: products,
+    productDetail: productDetail,
+    inquiryProducts: inquiryProducts,
     status: STATUS,
     brands: ['پاک‌چوب', 'ایزوفام', 'آرتا', 'فانتونی'],
     thicknesses: [3, 8, 16, 18]

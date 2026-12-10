@@ -301,6 +301,8 @@
    لایه ۴ | Typography · Spacing · Layout · Radius · Motion
    ============================================================ */
 :root {
+  color-scheme: light;
+
   /* ---- تایپوگرافی ---- */
   --type-font-ui: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
   --type-font-display: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -364,4 +366,136 @@
   --motion-easing-standard: ease-out;
   --motion-easing-enter: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ============================================================
+   حالت تاریک | با data-theme="dark" روی <html>
+   انتخاب کاربر در theme-init.js ذخیره می‌شود؛ بدون انتخاب،
+   تنظیم دستگاه (prefers-color-scheme) اعمال می‌شود.
+   فقط نقش‌های لایه ۲ و ۳ بازنویسی می‌شوند؛ ساختار پالت دست نمی‌خورد.
+   ============================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---- بستر و متن ---- */
+  --color-bg: #131814;
+  --color-surface: #1b221e;
+  --color-surface-alt: #232b26;
+  --color-surface-cream: #1f2722;
+  --color-surface-notice: #232b26;
+  --color-text: #edf1ec;
+  --color-muted: #a6b3ab;
+
+  /* ---- برند ---- */
+  --color-brand: #3c6b54;
+  --color-brand-dark: #a9d3bd;
+  --color-brand-darker: #2c5240;
+  --color-forest-deep: #0e1411;
+  --color-on-forest-deep: #edf1ec;
+  --color-on-forest-muted: #a9c4b5;
+  --color-accent: #d3a878;
+  --color-accent-dark: #e0b98c;
+  --color-accent-soft: #2e2318;
+  --color-on-accent: #1b221e;
+
+  /* ---- مرزها ---- */
+  --color-border: #39443d;
+  --color-border-strong: #6f7d74;
+  --color-border-control: #77857b;
+
+  /* ---- لینک ---- */
+  --color-link: #a9d3bd;
+  --color-link-hover: #d3a878;
+
+  /* ---- هدر و ناوبری ---- */
+  --color-header-bg: #1b221e;
+  --color-header-border: #39443d;
+  --color-nav-bg: #1f2722;
+  --color-nav-hover: #a9d3bd;
+  --color-nav-toggle-border: #77857b;
+
+  /* ---- هیرو ---- */
+  --color-hero-from: #1b221e;
+  --color-hero-to: #131814;
+  --color-hero-border: #39443d;
+
+  /* ---- کارت، محصول و جدول ---- */
+  --color-card-bg: #1b221e;
+  --color-card-subtle-bg: #131814;
+  --color-card-border: #39443d;
+  --color-media-bg: #1f2722;
+  --color-table-border: #39443d;
+  --color-table-head-bg: #232b26;
+  --color-table-row-hover: #232b26;
+
+  /* ---- فوتر ---- */
+  --color-footer-bg: #1f2722;
+  --color-footer-text: #edf1ec;
+  --color-footer-muted: #a6b3ab;
+  --color-footer-border: #39443d;
+
+  /* ---- لایه‌های شفاف ---- */
+  --color-overlay: color-mix(in srgb, #0e1411 72%, transparent);
+  --color-scrim-strong: color-mix(in srgb, #0e1411 96%, transparent);
+  --color-scrim-soft: color-mix(in srgb, #0e1411 70%, transparent);
+
+  /* ---- تمرکز ---- */
+  --color-focus-ring: #a9d3bd;
+  --color-focus-ring-soft: rgba(169, 211, 189, 0.35);
+
+  /* ---- سایه‌ها ---- */
+  --color-shadow-soft: rgba(0, 0, 0, 0.35);
+  --color-shadow-strong: rgba(0, 0, 0, 0.5);
+
+  /* ---- پیام‌های وضعیت ---- */
+  --color-success-text: #8fd0ac;
+  --color-success-surface: #16281f;
+  --color-success-border: #2f5b44;
+
+  --color-warning-text: #e6c078;
+  --color-warning-surface: #2a2113;
+  --color-warning-border: #6b5730;
+
+  --color-error-text: #e9a09a;
+  --color-error-surface: #2c1917;
+  --color-error-border: #6e3a35;
+
+  --color-info-text: #9cc4dc;
+  --color-info-surface: #16242e;
+  --color-info-border: #36586f;
+
+  /* ---- تعامل ---- */
+  --interaction-primary-bg: #3c6b54;
+  --interaction-primary-bg-hover: #4a7d61;
+  --interaction-primary-bg-active: #2c5240;
+  --interaction-primary-border: #3c6b54;
+
+  --interaction-secondary-bg: #1b221e;
+  --interaction-secondary-bg-hover: #232b26;
+  --interaction-secondary-text-hover: #a9d3bd;
+  --interaction-secondary-border-hover: #a9d3bd;
+
+  --interaction-soft-bg: #1f2722;
+  --interaction-soft-bg-hover: #232b26;
+  --interaction-soft-text: #a9d3bd;
+
+  --interaction-ghost-text-hover: #a9d3bd;
+  --interaction-ghost-border-hover: #a9d3bd;
+
+  --interaction-field-bg: #1b221e;
+  --interaction-field-border: #77857b;
+  --interaction-field-border-hover: #edf1ec;
+  --interaction-field-border-focus: #a9d3bd;
+
+  --interaction-focus-ring: #a9d3bd;
+  --interaction-focus-ring-soft: rgba(169, 211, 189, 0.35);
+  --interaction-focus-offset: #131814;
+
+  --interaction-disabled-bg: #232b26;
+  --interaction-disabled-text: #a6b3ab;
+  --interaction-disabled-border: #39443d;
+
+  --interaction-link: #a9d3bd;
+  --interaction-link-hover: #d3a878;
+  --interaction-link-active: #e0b98c;
 }

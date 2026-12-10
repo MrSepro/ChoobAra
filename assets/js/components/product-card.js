@@ -71,6 +71,9 @@
     var catalog = opts.catalog === true;
     var heading = opts.heading || 'h3';
     var disabled = product.status === 'unavailable';
+    var title = opts.detailsHref
+      ? '<a class="pcard__title-link" href="' + opts.detailsHref + '">' + product.title + '</a>'
+      : product.title;
 
     return (
       '<article class="pcard' +
@@ -106,7 +109,7 @@
       '<' +
       heading +
       ' class="pcard__title">' +
-      product.title +
+      title +
       '</' +
       heading +
       '>' +

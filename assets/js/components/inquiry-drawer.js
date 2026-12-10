@@ -29,13 +29,21 @@
   var closeTimer = null;
 
   function itemHtml(product) {
+    var meta = [
+      product.brand,
+      toFa(product.thickness) + ' میل',
+      product.finish,
+      product.size,
+      product.sku ? 'کد ' + product.sku : '',
+      toFa(product.quantity) + ' ورق'
+    ].filter(Boolean).join(' · ');
+
     return (
       '<li class="inquiry-item">' +
       '<img class="inquiry-item__thumb" src="' + product.image + '" alt="" width="1184" height="880" loading="lazy">' +
       '<div class="inquiry-item__body">' +
       '<p class="inquiry-item__title">' + product.title + '</p>' +
-      '<p class="inquiry-item__meta num">' + product.brand + ' · ' + toFa(product.thickness) + ' میل · ' +
-      product.size + ' · ' + toFa(product.quantity) + ' ورق</p>' +
+      '<p class="inquiry-item__meta num">' + meta + '</p>' +
       '</div>' +
       '<button class="inquiry-item__remove" type="button" data-inquiry-remove="' + product.id + '" ' +
       'aria-label="حذف ' + product.title + ' از لیست استعلام">' + ICON_TRASH + '</button>' +

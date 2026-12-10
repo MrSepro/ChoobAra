@@ -63,6 +63,28 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ---------- گذار نرم هنگام تغییر تم ----------
+   main.js این کلاس را فقط ۳۰۰ میلی‌ثانیه روی <html> می‌گذارد. */
+html.is-theme-switching,
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+  transition:
+    background-color var(--motion-duration-normal) var(--motion-easing-standard),
+    border-color var(--motion-duration-normal) var(--motion-easing-standard),
+    color var(--motion-duration-normal) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-normal) var(--motion-easing-standard) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-theme-switching,
+  html.is-theme-switching *,
+  html.is-theme-switching *::before,
+  html.is-theme-switching *::after {
+    transition: none !important;
+  }
+}
+
 img,
 svg {
   max-width: 100%;

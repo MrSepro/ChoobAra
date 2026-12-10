@@ -302,6 +302,43 @@ function bindInquiryButtons() {
   paint();
 }
 
+/* ---------- دکمه تغییر تم روشن/تاریک ---------- */
+function bindThemeToggle() {
+  if (!window.ChoobaraTheme) return;
+
+  function paint() {
+    var dark = window.ChoobaraTheme.current() === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+      button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      button.setAttribute('aria-label', dark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک');
+    });
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+    if (button.dataset.themeBound === 'true') return;
+    button.dataset.themeBound = 'true';
+    button.addEventListener('click', function () {
+      var next = window.ChoobaraTheme.current() === 'dark' ? 'light' : 'dark';
+      var reduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var root = document.documentElement;
+
+      /* یک گذار کوتاه رنگ روی کل صفحه؛ با prefers-reduced-motion خاموش می‌ماند */
+      if (!reduced) {
+        root.classList.add('is-theme-switching');
+        window.setTimeout(function () {
+          root.classList.remove('is-theme-switching');
+        }, 300);
+      }
+
+      window.ChoobaraTheme.set(next);
+      paint();
+    });
+  });
+
+  paint();
+}
+
 /* ---------- سال جاری در فوتر ---------- */
 function bindYear() {
   document.querySelectorAll('[data-year]').forEach(function (el) {
@@ -314,6 +351,7 @@ function init() {
   bindCategoryMenu();
   bindStickyHeader();
   bindInquiryButtons();
+  bindThemeToggle();
   bindYear();
 }
 

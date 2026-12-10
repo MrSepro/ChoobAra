@@ -51,7 +51,14 @@
       '<path d="M5 5l14 14M19 5 5 19"/></svg>',
     filter:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M4 6h16M7 12h10M10 18h4"/></svg>'
+      '<path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+    sun:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="12" r="4.5"/>' +
+      '<path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>',
+    moon:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M20.5 14.8A8.8 8.8 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>'
   };
 
   function isCurrent(link, pathname) {
@@ -123,6 +130,15 @@
       ICON.search +
       '</button>' +
       '</form>'
+    );
+  }
+
+  function themeToggle() {
+    return (
+      '<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="تغییر حالت روشن و تاریک">' +
+      '<span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">' + ICON.sun + '</span>' +
+      '<span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">' + ICON.moon + '</span>' +
+      '</button>'
     );
   }
 
@@ -262,6 +278,7 @@
       brand() +
       searchForm('desktop') +
       '<div class="header-main__actions">' +
+      themeToggle() +
       inquiryTrigger('bar') +
       '<button class="icon-btn header-main__menu" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer" aria-label="باز کردن منو">' +
       '<span class="header-main__menu-icon header-main__menu-icon--open" aria-hidden="true">' + ICON.menu + '</span>' +

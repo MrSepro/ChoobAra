@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../../">
+  <title>جزئیات محصول | چوب‌آرا</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="چوب‌آرا">
+  <meta name="description" content="مشخصات و انتخاب ورق MDF خام پاک‌چوب؛ مشاهده ضخامت‌ها و ثبت استعلام ورق کامل.">
+
+  <!-- تم روشن/تاریک: پیش از CSS اجرا شود تا پرش رنگ نباشد -->
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="assets/css/design-tokens.css">
+  <link rel="stylesheet" href="assets/css/template.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="pages/product-detail/product-detail.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <header class="site-header" data-component="site-header">
+    <noscript>
+      <div class="container header-main__inner">
+        <a class="brand" href="pages/home/">چوب‌آرا</a>
+        <nav aria-label="منوی اصلی">
+          <ul class="header-nav__links">
+            <li><a class="navlink" href="pages/home/">صفحه اصلی</a></li>
+            <li><a class="navlink" href="pages/products/">کاتالوگ محصولات</a></li>
+            <li><a class="navlink" href="pages/contact/">تماس با ما</a></li>
+          </ul>
+        </nav>
+      </div>
+    </noscript>
+  </header>
+
+  <main id="main" class="product-detail">
+    <div class="product-detail__topline">
+      <a class="product-detail__back" href="pages/products/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        <span>بازگشت به کاتالوگ</span>
+      </a>
+      <p class="product-detail__sku">کد: <b data-detail-sku dir="ltr">PK-MDF-18</b></p>
+    </div>
+
+    <section class="product-detail__gallery" aria-label="تصاویر محصول">
+      <div class="product-detail__hero">
+        <img
+          data-detail-main-image
+          src="assets/img/mdf-raw-18.jpg"
+          alt="ورق MDF خام ۱۸ میل استاندارد"
+          width="1184"
+          height="880"
+          fetchpriority="high">
+        <span class="product-detail__availability">
+          <span class="product-detail__availability-dot" aria-hidden="true"></span>
+          <span data-detail-availability>موجود در انبار خاوران</span>
+        </span>
+      </div>
+      <div class="product-detail__thumbnails" data-detail-thumbnails role="group" aria-label="انتخاب تصویر محصول"></div>
+    </section>
+
+    <section class="product-detail__intro" aria-labelledby="product-detail-title">
+      <div class="product-detail__eyebrow">
+        <div class="product-detail__category">
+          <span data-detail-brand>پاک‌چوب</span>
+          <span aria-hidden="true">·</span>
+          <span data-detail-category>MDF خام و ملامینه</span>
+        </div>
+        <span class="product-detail__full-sheet">فروش ورق کامل</span>
+      </div>
+      <h1 id="product-detail-title" data-detail-title>MDF خام ۱۸ میل استاندارد</h1>
+      <p class="product-detail__description" data-detail-description>
+        مغزی متراکم و یکنواخت مناسب برای تولید کابینت، بدنه و پروژه‌های دکوراسیون داخلی.
+      </p>
+    </section>
+
+    <section class="product-detail__options" aria-label="انتخاب مشخصات ورق">
+      <div class="product-detail__option-group">
+        <div class="product-detail__option-heading">
+          <h2>ضخامت ورق</h2>
+          <span class="product-detail__selected" data-detail-size-label aria-live="polite">۱۸ میل (۱۸۳×۳۶۶)</span>
+        </div>
+        <div class="product-detail__thickness-options" data-detail-thicknesses role="group" aria-label="ضخامت ورق"></div>
+      </div>
+
+      <div class="product-detail__option-group">
+        <div class="product-detail__option-heading">
+          <h2>روکش و ظاهر سطح</h2>
+          <span class="product-detail__selected" data-detail-finish-label aria-live="polite">خام استاندارد</span>
+        </div>
+        <div class="product-detail__finish-options" data-detail-finishes role="group" aria-label="روکش و ظاهر سطح"></div>
+      </div>
+    </section>
+
+    <section class="product-detail__specs" aria-label="مشخصات فنی ورق">
+      <button
+        class="product-detail__specs-toggle"
+        type="button"
+        data-detail-specs-toggle
+        aria-expanded="true"
+        aria-controls="product-detail-specs">
+        <span class="product-detail__specs-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 5-1 10-10a2.1 2.1 0 0 0-3-3L6 16l-2 4Z"/><path d="m14.5 7.5 3 3"/></svg>
+          <span>مشخصات فنی ورق</span>
+        </span>
+        <svg class="icon product-detail__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="product-detail__specs-panel is-open" id="product-detail-specs" data-detail-specs-panel>
+        <div class="product-detail__specs-inner">
+          <dl class="product-detail__spec-list">
+            <div class="product-detail__spec-row">
+              <dt>ابعاد استاندارد</dt>
+              <dd data-detail-spec-size>۱۸۳×۳۶۶ سانتی‌متر</dd>
+            </div>
+            <div class="product-detail__spec-row">
+              <dt>ضخامت</dt>
+              <dd data-detail-spec-thickness>۱۸ میلی‌متر</dd>
+            </div>
+            <div class="product-detail__spec-row">
+              <dt>تولیدکننده</dt>
+              <dd data-detail-manufacturer>پاک‌چوب ایران</dd>
+            </div>
+            <div class="product-detail__spec-row">
+              <dt>تحویل و ارسال</dt>
+              <dd class="product-detail__spec-delivery">تحویل فوری انبار خاوران</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-detail__delivery" aria-label="شرایط تحویل">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
+      <div>
+        <h2>بارگیری فوری از انبار خاوران</h2>
+        <p data-detail-delivery-note>
+          امکان تحویل حضوری یا هماهنگی ارسال با نیسان و خاور به تهران و حومه پس از تأیید استعلام.
+        </p>
+      </div>
+    </section>
+
+    <section class="product-detail__related" aria-labelledby="product-detail-related-title">
+      <h2 id="product-detail-related-title">ورق‌های مکمل پرکاربرد</h2>
+      <div class="product-detail__related-list" data-detail-related></div>
+    </section>
+  </main>
+
+  <div class="product-detail__action-bar">
+    <div class="product-detail__action-inner">
+      <div class="product-detail__quantity" role="group" aria-label="تعداد ورق">
+        <button type="button" data-detail-quantity-increment aria-label="افزایش تعداد ورق">+</button>
+        <output data-detail-quantity aria-live="polite">۱ ورق</output>
+        <button type="button" data-detail-quantity-decrement aria-label="کاهش تعداد ورق" disabled>−</button>
+      </div>
+      <button class="product-detail__add" type="button" data-detail-add>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>افزودن به لیست استعلام</span>
+      </button>
+    </div>
+  </div>
+
+  <footer class="site-footer" data-component="site-footer">
+    <noscript>
+      <div class="container footer__bottom">
+        <p>© چوب‌آرا — تمام حقوق محفوظ است.</p>
+        <p class="footer__tagline">تهران، خاوران</p>
+      </div>
+    </noscript>
+  </footer>
+
+  <script src="assets/js/data/products.js"></script>
+  <script src="assets/js/components/site-header.js"></script>
+  <script src="assets/js/components/site-footer.js"></script>
+  <script src="assets/js/components/product-card.js"></script>
+  <script src="assets/js/components/inquiry-store.js"></script>
+  <script src="assets/js/components/inquiry-drawer.js"></script>
+  <script src="assets/js/components/mount.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="pages/product-detail/product-detail.js"></script>
+</body>
+</html>

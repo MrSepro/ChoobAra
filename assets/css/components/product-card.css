@@ -128,6 +128,11 @@
   transition: color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
+.pcard__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .pcard:hover .pcard__title {
   color: var(--color-brand);
 }
