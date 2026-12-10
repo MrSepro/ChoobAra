@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "چوب‌آرا",
+  "short_name": "چوب‌آرا",
+  "description": "تأمین ورق‌های صنعتی و محصولات چوبی",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "./pages/home/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f0",
+  "theme_color": "#1e352a",
+  "icons": [
+    {
+      "src": "assets/img/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
