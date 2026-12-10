@@ -42,13 +42,13 @@
       '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
     menu:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+      '<path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h11"/></svg>',
     chevron:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="m9 6 6 6-6 6"/></svg>',
     close:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M6 6l12 12M18 6 6 18"/></svg>',
+      '<path d="M5 5l14 14M19 5 5 19"/></svg>',
     filter:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="M4 6h16M7 12h10M10 18h4"/></svg>'

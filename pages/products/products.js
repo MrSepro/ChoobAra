@@ -241,7 +241,7 @@
           escapeHtml(chip.value) +
           '" aria-label="حذف فیلتر ' + escapeHtml(chip.label) + '">' +
           escapeHtml(chip.label) +
-          '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+          '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>' +
           '</button>'
         );
       })
