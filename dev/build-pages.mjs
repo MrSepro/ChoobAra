@@ -14,7 +14,7 @@ const TEXT_EXTENSIONS = new Set([
   '.svg',
   '.webmanifest'
 ]);
-const RESOURCE_URL = /(?<![\w/:])((?:(?:\.\.?\/)|\/)*(?:[\w.-]+\/)*[\w.-]+\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|webmanifest|json))(?:\?([^'"`\s)>#]*))?(#[^'"`\s)>]*)?/gi;
+const RESOURCE_URL = /(?<![\w/:])((?:(?:\.\.?\/)|\/)*(?:[\w.-]+\/)*[\w.-]+\.(?:webmanifest|woff2?|jpe?g|mjs|json|css|js|png|webp|gif|svg|ico|ttf))(?=$|[?#\s'"`)>),;])(?:\?([^'"`\s)>#]*))?(#[^'"`\s)>]*)?/gi;
 
 function versionResources(content, buildId) {
   return content.replace(RESOURCE_URL, (match, path, query, fragment) => {
@@ -24,6 +24,16 @@ function versionResources(content, buildId) {
     parameters.push('v=' + buildId);
     return path + '?' + parameters.join('&') + (fragment || '');
   });
+}
+
+function addBuildCheck(content, buildId) {
+  const headEnd = content.indexOf('</head>');
+  if (headEnd === -1) throw new Error('Cannot add build check: HTML has no </head>.');
+
+  const checkTags =
+    '  <meta name="choobara-build" content="' + buildId + '">\n' +
+    '  <script src="assets/js/build-check.js?v=' + buildId + '" defer></script>\n';
+  return content.slice(0, headEnd) + checkTags + content.slice(headEnd);
 }
 
 function trackedFiles() {
@@ -52,12 +62,23 @@ async function build() {
 
     if (TEXT_EXTENSIONS.has(extname(relativePath).toLowerCase())) {
       const source = await readFile(sourcePath, 'utf8');
-      await writeFile(outputPath, versionResources(source, buildId), 'utf8');
+      let output = versionResources(source, buildId);
+      if (relativePath.startsWith('pages/') && extname(relativePath).toLowerCase() === '.html') {
+        output = addBuildCheck(output, buildId);
+      }
+      await writeFile(outputPath, output, 'utf8');
     } else {
       await copyFile(sourcePath, outputPath);
     }
     copiedFiles += 1;
   }
+
+  await writeFile(
+    join(OUTPUT, 'build-version.json'),
+    JSON.stringify({ version: buildId }) + '\n',
+    'utf8'
+  );
+  copiedFiles += 1;
 
   console.log('Built ' + copiedFiles + ' files with asset version ' + buildId.slice(0, 12) + '.');
 }

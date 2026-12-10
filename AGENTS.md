@@ -97,7 +97,7 @@
 - داده محصولات در `assets/js/data/products.js`؛ لیست استعلام در `assets/js/components/inquiry-store.js` (localStorage + رویداد `inquiry:change`).
 - متن `note` دسته‌ها برای منوی دسکتاپ است؛ کارت ویترین خانه متن مستقل `showcaseNote` و نشان ضخامت `thicknessLabel` را از همان داده دسته می‌گیرد.
 - برای افکت‌های ضروری مثل گرادیانت خوانایی متن، fallback بدون `color-mix()` تعریف کن؛ پشتیبانی آن در دستگاه‌های قدیمی‌تر یکسان نیست.
-- GitHub Pages با `.github/workflows/deploy-pages.yml` منتشر می‌شود؛ در تنظیم Pages، منبع انتشار باید `GitHub Actions` باشد. `dev/build-pages.mjs` به URL منابع ثابت شناسهٔ commit اضافه می‌کند تا کش نسخه‌های قبلی استفاده نشود. نسخه‌ها را دستی تغییر نده.
+- GitHub Pages با `.github/workflows/deploy-pages.yml` منتشر می‌شود؛ در تنظیم Pages، منبع انتشار باید `GitHub Actions` باشد. `dev/build-pages.mjs` به URL منابع ثابت شناسهٔ commit اضافه می‌کند و صفحهٔ قدیمی هنگام بازشدن با `build-version.json` تطبیق داده می‌شود. نسخه‌ها را دستی تغییر نده.
 - استایل هر صفحه فقط در CSS همان پوشه صفحه.
 - برچسب‌های کوتاه وضعیت از فیلد `short` در `STATUS` می‌آیند؛ متن بلند/کوتاه با دو span و CSS عوض می‌شود، نه با منطق JS.
 
