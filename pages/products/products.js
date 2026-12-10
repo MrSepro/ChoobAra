@@ -15,6 +15,7 @@
   var countEl = document.querySelector('[data-result-count]');
   var emptyEl = document.querySelector('[data-empty]');
   var chipsEl = document.querySelector('[data-active-chips]');
+  var mobileCountEl = document.querySelector('[data-result-count-mobile]');
   var qInput = document.querySelector('[data-filter-q]');
   var stockButtons = document.querySelectorAll('[data-filter-stock]');
   var groupsEl = document.querySelector('[data-filter-groups]');
@@ -287,6 +288,7 @@
       state.brands.length + (state.inStock ? 1 : 0);
     document.querySelectorAll('[data-active-filter-count]').forEach(function (el) {
       el.textContent = toFa(activeFilterCount);
+      el.classList.toggle('is-empty', activeFilterCount === 0);
     });
 
     var resultsButton = document.querySelector('[data-filter-results]');
@@ -296,6 +298,7 @@
       countEl.textContent =
         'نمایش ' + toFa(items.length) + ' محصول از ' + toFa(data.products.length);
     }
+    if (mobileCountEl) mobileCountEl.textContent = toFa(items.length) + ' محصول';
 
     if (emptyEl) emptyEl.hidden = items.length > 0;
 

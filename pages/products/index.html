@@ -49,7 +49,13 @@
               <span aria-hidden="true">/</span>
               <span aria-current="page">کاتالوگ محصولات</span>
             </nav>
-            <h1 id="catalog-title">کاتالوگ کامل ورق‌های صنعتی و دکوراتیو</h1>
+            <div class="catalog__heading-row">
+              <h1 id="catalog-title">
+                <span class="catalog__title-desktop">کاتالوگ کامل ورق‌های صنعتی و دکوراتیو</span>
+                <span class="catalog__title-mobile">کاتالوگ ورق‌های چوبی</span>
+              </h1>
+              <p class="catalog__count catalog__count--mobile" data-result-count-mobile aria-live="polite">۹ محصول</p>
+            </div>
             <p class="catalog__lead">
               ضخامت، گروه ورق و برند را فیلتر کنید؛ وضعیت هر محصول پیش از استعلام مشخص است.
             </p>
@@ -60,7 +66,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
               فیلترهای پیشرفته
             </button>
-            <p class="catalog__count" data-result-count aria-live="polite">نمایش ۹ محصول از ۹</p>
+            <p class="catalog__count catalog__count--desktop" data-result-count aria-live="polite">نمایش ۹ محصول از ۹</p>
             <button class="catalog__clear" type="button" data-clear-filters>پاک کردن فیلترها</button>
           </div>
         </div>
@@ -138,13 +144,19 @@
               <button class="catalog__quick-btn catalog__quick-btn--filters" type="button" data-filters-open aria-label="باز کردن فیلترهای پیشرفته">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
                 <span>فیلترها</span>
-                <span class="catalog__quick-count num" data-active-filter-count>۰</span>
+                <span class="catalog__quick-count num is-empty" data-active-filter-count>۰</span>
               </button>
               <span class="catalog__quick-divider" aria-hidden="true"></span>
-              <button class="catalog__quick-btn" type="button" data-filter-stock aria-pressed="false">فقط موجود</button>
+              <button class="catalog__quick-btn" type="button" data-filter-stock aria-pressed="false">
+                <span class="catalog__quick-dot" aria-hidden="true"></span>
+                <span>فقط موجود</span>
+              </button>
               <button class="catalog__quick-btn" type="button" data-thickness-option="18" data-quick-thickness="18" aria-pressed="false">۱۸ میل</button>
               <button class="catalog__quick-btn" type="button" data-thickness-option="16" data-quick-thickness="16" aria-pressed="false">۱۶ میل</button>
-              <button class="catalog__quick-btn" type="button" data-filters-open="brands">برند</button>
+              <button class="catalog__quick-btn" type="button" data-filters-open="brands">
+                <span>برند</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
             </div>
 
             <div class="catalog__chips-bar">

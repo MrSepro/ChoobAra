@@ -377,9 +377,9 @@
   }
 
   .pcard--catalog .pcard__media {
-    flex: 0 0 5.25rem;
-    width: 5.25rem;
-    height: 5.25rem;
+    flex: 0 0 6rem;
+    width: 6rem;
+    height: 6rem;
     align-self: center;
     aspect-ratio: 1;
   }
@@ -472,8 +472,17 @@
 
   .pcard--catalog .pcard__add {
     width: auto;
-    min-height: 2rem;
-    padding: 0.25rem 0.55rem;
+    min-height: 1.75rem;
+    padding: 0.2rem 0.55rem;
     border-radius: var(--radius-scale-pill);
+    border-color: var(--color-brand);
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  .pcard--catalog .pcard__add:hover {
+    border-color: var(--color-brand-dark);
+    background-color: var(--color-brand-dark);
+    color: var(--color-on-brand);
   }
 }
