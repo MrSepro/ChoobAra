@@ -34,7 +34,8 @@
       '<img class="inquiry-item__thumb" src="' + product.image + '" alt="" width="1184" height="880" loading="lazy">' +
       '<div class="inquiry-item__body">' +
       '<p class="inquiry-item__title">' + product.title + '</p>' +
-      '<p class="inquiry-item__meta num">' + product.brand + ' · ' + product.thickness + ' میل · ' + product.size + '</p>' +
+      '<p class="inquiry-item__meta num">' + product.brand + ' · ' + toFa(product.thickness) + ' میل · ' +
+      product.size + ' · ' + toFa(product.quantity) + ' ورق</p>' +
       '</div>' +
       '<button class="inquiry-item__remove" type="button" data-inquiry-remove="' + product.id + '" ' +
       'aria-label="حذف ' + product.title + ' از لیست استعلام">' + ICON_TRASH + '</button>' +
@@ -63,13 +64,14 @@
       list.innerHTML = '<ul class="inquiry-list">' + items.map(itemHtml).join('') + '</ul>';
     }
 
+    var totalCount = window.ChoobaraInquiry.count();
     if (total) {
       total.textContent =
-        items.length === 0 ? '۰ ورق' : toFa(items.length) + ' ورق';
+        totalCount === 0 ? '۰ ورق' : toFa(totalCount) + ' ورق';
     }
 
     if (submit) {
-      var disabled = items.length === 0;
+      var disabled = totalCount === 0;
       submit.setAttribute('aria-disabled', disabled ? 'true' : 'false');
       submit.classList.toggle('btn--disabled', disabled);
       if (disabled) submit.setAttribute('tabindex', '-1');

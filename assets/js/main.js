@@ -255,6 +255,7 @@ function bindInquiryButtons() {
 
   function paint() {
     document.querySelectorAll('[data-add-to-inquiry]').forEach(function (button) {
+      if (button.hasAttribute('data-inquiry-quantity-action')) return;
       var id = button.getAttribute('data-add-to-inquiry');
       var added = window.ChoobaraInquiry && window.ChoobaraInquiry.has(id);
       var label = button.querySelector('.pcard__add-label');
@@ -263,12 +264,37 @@ function bindInquiryButtons() {
       if (label) label.textContent = added ? 'در لیست استعلام است' : 'افزودن به استعلام';
       if (shortLabel) shortLabel.textContent = added ? 'در لیست' : 'استعلام';
     });
+
+    document.querySelectorAll('[data-inquiry-quantity-control]').forEach(function (control) {
+      var id = control.getAttribute('data-inquiry-quantity-control');
+      var quantity = window.ChoobaraInquiry ? window.ChoobaraInquiry.quantity(id) : 0;
+      var addButton = control.querySelector('[data-inquiry-quantity-action]');
+      var stepper = control.querySelector('[data-inquiry-stepper]');
+      var value = control.querySelector('[data-inquiry-quantity-value]');
+      if (addButton) addButton.hidden = quantity > 0;
+      if (stepper) stepper.hidden = quantity === 0;
+      if (value) value.textContent = window.ChoobaraToFa(quantity);
+    });
   }
 
   document.addEventListener('click', function (event) {
+    var increment = event.target.closest('[data-inquiry-increment]');
+    if (increment && window.ChoobaraInquiry) {
+      window.ChoobaraInquiry.add(increment.getAttribute('data-inquiry-increment'));
+      return;
+    }
+
+    var decrement = event.target.closest('[data-inquiry-decrement]');
+    if (decrement && window.ChoobaraInquiry) {
+      window.ChoobaraInquiry.decrement(decrement.getAttribute('data-inquiry-decrement'));
+      return;
+    }
+
     var button = event.target.closest('[data-add-to-inquiry]');
     if (!button || !window.ChoobaraInquiry) return;
-    window.ChoobaraInquiry.toggle(button.getAttribute('data-add-to-inquiry'));
+    var id = button.getAttribute('data-add-to-inquiry');
+    if (button.hasAttribute('data-inquiry-quantity-action')) window.ChoobaraInquiry.add(id);
+    else window.ChoobaraInquiry.toggle(id);
   });
 
   document.addEventListener('inquiry:change', paint);

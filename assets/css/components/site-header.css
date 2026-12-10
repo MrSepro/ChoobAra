@@ -17,22 +17,40 @@
   box-shadow: var(--shadow-md);
 }
 
+/* لایه‌های بالایی و دسترسی سریع با grid جمع می‌شوند تا ارتفاع هدر نپرد. */
+.header-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--motion-duration-normal) var(--motion-easing-enter),
+    opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.header-collapse__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.site-header.is-condensed .header-collapse--announce,
+.site-header.is-condensed .header-collapse--quicknav {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header.is-nav-open .header-collapse--announce,
+.site-header.is-nav-open .header-collapse--quicknav {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
 /* ---------- لایه ۱ | نوار اطلاع‌رسانی ---------- */
 .announce {
   background-color: var(--color-utility-bg);
   color: var(--color-utility-text);
-  overflow: hidden;
-  max-height: 3rem;
-  transition: max-height var(--motion-duration-normal) var(--motion-easing-enter);
-}
-
-.site-header.is-condensed .announce {
-  max-height: 0;
-}
-
-.site-header.is-nav-open .announce {
-  max-height: 3rem;
-  transition: none;
 }
 
 .announce__inner {
@@ -663,22 +681,24 @@ html[dir="rtl"] .drawer.is-open {
 }
 
 .drawer__contact {
-  padding: var(--space-scale-3);
-  padding-bottom: calc(var(--space-scale-3) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-scale-2);
+  padding-bottom: calc(var(--space-scale-2) + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-surface-cream);
   border-top: 1px solid var(--color-border);
 }
 
 .drawer__contact-title {
   font-size: var(--type-size-label-sm);
+  line-height: var(--type-line-label);
   color: var(--color-muted);
   margin-bottom: var(--space-scale-1);
 }
 
 .drawer__contact-phone {
-  font-size: var(--type-size-title-md);
+  font-size: var(--type-size-label-lg);
+  line-height: var(--type-line-label);
   font-weight: var(--type-weight-bold);
-  margin-bottom: var(--space-scale-2);
+  margin-bottom: var(--space-scale-1);
 }
 
 .drawer__actions {

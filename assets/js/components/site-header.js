@@ -230,6 +230,8 @@
 
     return (
       /* ---------- لایه ۱: نوار اطلاع‌رسانی ---------- */
+      '<div class="header-collapse header-collapse--announce">' +
+      '<div class="header-collapse__inner">' +
       '<div class="announce">' +
       '<div class="container announce__inner">' +
       '<p class="announce__location">' +
@@ -246,6 +248,8 @@
       '<a class="announce__icon-btn" href="tel:+982133900000" aria-label="تماس تلفنی با ۰۲۱-۳۳۹۰۰۰۰۰" title="۰۲۱-۳۳۹۰۰۰۰۰">' +
       ICON.phone +
       '</a>' +
+      '</div>' +
+      '</div>' +
       '</div>' +
       '</div>' +
       '</div>' +
@@ -286,9 +290,13 @@
       '</nav>' +
 
       /* ---------- نوار دسترسی سریع موبایل ---------- */
+      '<div class="header-collapse header-collapse--quicknav">' +
+      '<div class="header-collapse__inner">' +
       '<div class="quicknav">' +
       '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/') + '">' + ICON.grid + 'همه ورق‌ها</a>' +
       '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/#filters') + '">' + ICON.filter + 'فیلتر پیشرفته</a>' +
+      '</div>' +
+      '</div>' +
       '</div>' +
 
       mobileDrawer(pathname)

@@ -16,7 +16,7 @@
   var emptyEl = document.querySelector('[data-empty]');
   var chipsEl = document.querySelector('[data-active-chips]');
   var qInput = document.querySelector('[data-filter-q]');
-  var stockBtn = document.querySelector('[data-filter-stock]');
+  var stockButtons = document.querySelectorAll('[data-filter-stock]');
   var groupsEl = document.querySelector('[data-filter-groups]');
   var thicknessEl = document.querySelector('[data-filter-thickness]');
   var brandsEl = document.querySelector('[data-filter-brands]');
@@ -25,6 +25,7 @@
   var catChipsEl = document.querySelector('[data-cat-chips]');
   var filtersOpenButton = document.querySelector('[data-filters-open]');
   var filtersCloseTimer = null;
+  var lastFiltersTrigger = null;
 
   var state = {
     q: '',
@@ -177,21 +178,37 @@
       brandsEl.innerHTML = data.brands
         .map(function (brandName) {
           var active = state.brands.indexOf(brandName) !== -1;
+          var count = data.products.filter(function (product) {
+            return product.brand === brandName && matches(product, {
+              q: state.q,
+              groups: state.groups,
+              thickness: state.thickness,
+              brands: [],
+              inStock: state.inStock
+            });
+          }).length;
           return (
             '<label class="filter-option"><input type="checkbox" value="' + brandName + '"' +
             (active ? ' checked' : '') +
-            ' data-brand-option><span>' + brandName + '</span></label>'
+            ' data-brand-option><span>' + brandName + '</span>' +
+            '<span class="filter-option__count num">' + toFa(count) + '</span></label>'
           );
         })
         .join('');
     }
 
+    document.querySelectorAll('[data-quick-thickness]').forEach(function (button) {
+      var active = state.thickness.indexOf(Number(button.getAttribute('data-quick-thickness'))) !== -1;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
     if (qInput) qInput.value = state.q;
 
-    if (stockBtn) {
-      stockBtn.setAttribute('aria-pressed', state.inStock ? 'true' : 'false');
-      stockBtn.classList.toggle('is-active', state.inStock);
-    }
+    stockButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', state.inStock ? 'true' : 'false');
+      button.classList.toggle('is-active', state.inStock);
+    });
   }
 
   /* ---------- برچسب فیلترهای فعال ---------- */
@@ -246,7 +263,7 @@
           ? state.groups.length === 0
           : state.groups.indexOf(item.id) !== -1;
         return (
-          '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-cat-chip="' +
+          '<button class="catalog__cat-tab' + (active ? ' is-active' : '') + '" type="button" data-cat-chip="' +
           item.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + item.title + '</button>'
         );
       })
@@ -261,10 +278,19 @@
     if (gridEl) {
       gridEl.innerHTML = items
         .map(function (product) {
-          return card.render(product);
+          return card.render(product, { catalog: true });
         })
         .join('');
     }
+
+    var activeFilterCount = (state.q ? 1 : 0) + state.thickness.length +
+      state.brands.length + (state.inStock ? 1 : 0);
+    document.querySelectorAll('[data-active-filter-count]').forEach(function (el) {
+      el.textContent = toFa(activeFilterCount);
+    });
+
+    var resultsButton = document.querySelector('[data-filter-results]');
+    if (resultsButton) resultsButton.textContent = 'مشاهده ' + toFa(items.length) + ' محصول';
 
     if (countEl) {
       countEl.textContent =
@@ -324,12 +350,12 @@
       });
     }
 
-    if (stockBtn) {
-      stockBtn.addEventListener('click', function () {
+    stockButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
         state.inStock = !state.inStock;
         update();
       });
-    }
+    });
 
     if (groupsEl) {
       groupsEl.addEventListener('change', function (event) {
@@ -362,23 +388,21 @@
       });
     }
 
-    if (thicknessEl) {
-      thicknessEl.addEventListener('click', function (event) {
-        var button = event.target.closest('[data-thickness-option]');
-        if (!button) return;
-        var option = button.getAttribute('data-thickness-option');
-        if (option === 'all') {
-          state.thickness = [];
-          update();
-          return;
-        }
-        var value = Number(option);
-        var index = state.thickness.indexOf(value);
-        if (index === -1) state.thickness.push(value);
-        else state.thickness.splice(index, 1);
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-thickness-option]');
+      if (!button) return;
+      var option = button.getAttribute('data-thickness-option');
+      if (option === 'all') {
+        state.thickness = [];
         update();
-      });
-    }
+        return;
+      }
+      var value = Number(option);
+      var index = state.thickness.indexOf(value);
+      if (index === -1) state.thickness.push(value);
+      else state.thickness.splice(index, 1);
+      update();
+    });
 
     if (brandsEl) {
       brandsEl.addEventListener('change', function (event) {
@@ -453,15 +477,21 @@
       filtersPanel.style.setProperty('--filters-top', top + 'px');
     }
 
-    function openFilters() {
+    function openFilters(event) {
       window.clearTimeout(filtersCloseTimer);
       filtersCloseTimer = null;
+      lastFiltersTrigger = event.currentTarget;
       positionFiltersPanel();
       filtersBackdrop.hidden = false;
       void filtersPanel.offsetWidth;
       filtersPanel.classList.add('is-open');
       filtersBackdrop.classList.add('is-visible');
       document.documentElement.classList.add('is-locked');
+      var section = lastFiltersTrigger.getAttribute('data-filters-open');
+      if (section) {
+        var sectionToggle = filtersPanel.querySelector('[data-filter-toggle="' + section + '"]');
+        if (sectionToggle && sectionToggle.getAttribute('aria-expanded') !== 'true') sectionToggle.click();
+      }
       var closeBtn = filtersPanel.querySelector('[data-filters-close]');
       if (closeBtn) closeBtn.focus();
     }
@@ -471,7 +501,8 @@
       filtersPanel.classList.remove('is-open');
       filtersBackdrop.classList.remove('is-visible');
       document.documentElement.classList.remove('is-locked');
-      if (filtersOpenButton) filtersOpenButton.focus();
+      if (lastFiltersTrigger) lastFiltersTrigger.focus();
+      else if (filtersOpenButton) filtersOpenButton.focus();
       window.clearTimeout(filtersCloseTimer);
       filtersCloseTimer = window.setTimeout(function () {
         if (!filtersPanel.classList.contains('is-open')) {
@@ -486,7 +517,9 @@
     });
 
     document.querySelectorAll('[data-filters-open]').forEach(function (button) {
-      button.addEventListener('click', openFilters);
+      button.addEventListener('click', function (event) {
+        openFilters(event);
+      });
     });
 
     document.querySelectorAll('[data-filters-close]').forEach(function (button) {

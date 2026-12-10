@@ -1,17 +1,8 @@
 /* ============================================================
-   چوب‌آرا | State سراسری «لیست استعلام» (inquiry-store.js)
-   تنها منبع حقیقت لیست استعلام در کل سایت.
-   همه‌ی صفحات، هدر، کارت‌ها و کشو فقط از همین API استفاده می‌کنند
-   تا لیست بین همه صفحات همگام بماند (ذخیره در localStorage).
-
-   API:
-     ChoobaraInquiry.ids()        → شناسه‌های ذخیره‌شده
-     ChoobaraInquiry.items()      → محصولات کامل از CHOOBARA_DATA
-     ChoobaraInquiry.count()      → تعداد
-     ChoobaraInquiry.has(id)
-     ChoobaraInquiry.add(id) / remove(id) / toggle(id) / clear()
-   رویداد: document → "inquiry:change" با detail: { ids, count }
-   ============================================================ */
+ چوب‌آرا | State سراسری «لیست استعلام» (inquiry-store.js)
+ ids() فهرست شناسه‌ها و items() محصولات همراه quantity را می‌دهد؛
+ count() مجموع ورق‌هاست. شناسه‌های نسخه قدیمی با تعداد ۱ خوانده می‌شوند.
+ ============================================================ */
 
 (function () {
   'use strict';
@@ -31,74 +22,124 @@
     return null;
   }
 
-  function read() {
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter(function (id) {
-        return typeof id === 'string' && findProduct(id);
+  function emptyQuantities() {
+    return Object.create(null);
+  }
+
+  function normalize(parsed) {
+    var quantities = emptyQuantities();
+
+    if (Array.isArray(parsed)) {
+      parsed.forEach(function (id) {
+        if (typeof id === 'string' && findProduct(id)) quantities[id] = 1;
       });
+      return quantities;
+    }
+
+    if (!parsed || typeof parsed !== 'object') return quantities;
+
+    Object.keys(parsed).forEach(function (id) {
+      var quantity = parsed[id];
+      if (findProduct(id) && Number.isInteger(quantity) && quantity > 0) {
+        quantities[id] = quantity;
+      }
+    });
+    return quantities;
+  }
+
+  function read() {
+    var raw;
+    try {
+      raw = window.localStorage.getItem(STORAGE_KEY);
     } catch (error) {
-      return [];
+      console.warn('Could not read the inquiry list from local storage.', error);
+      return emptyQuantities();
+    }
+
+    if (!raw) return emptyQuantities();
+
+    try {
+      return normalize(JSON.parse(raw));
+    } catch (error) {
+      console.warn('Could not parse the saved inquiry list.', error);
+      return emptyQuantities();
     }
   }
 
-  var currentIds = read();
+  var currentQuantities = read();
+
+  function ids() {
+    return Object.keys(currentQuantities);
+  }
+
+  function count() {
+    return ids().reduce(function (total, id) {
+      return total + currentQuantities[id];
+    }, 0);
+  }
 
   function emit() {
     document.dispatchEvent(
       new CustomEvent('inquiry:change', {
-        detail: { ids: currentIds.slice(), count: currentIds.length }
+        detail: { ids: ids(), count: count() }
       })
     );
   }
 
-  function write(ids) {
-    currentIds = ids.filter(function (id, index) {
-      return ids.indexOf(id) === index;
-    });
+  function write(quantities) {
+    currentQuantities = normalize(quantities);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(currentIds));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(currentQuantities));
     } catch (error) {
-      /* حالت خصوصی مرورگر: لیست فقط در همین صفحه می‌ماند */
+      console.warn('Could not save the inquiry list to local storage.', error);
     }
     emit();
   }
 
   window.ChoobaraInquiry = {
-    ids: function () {
-      return currentIds.slice();
-    },
+    ids: ids,
 
     items: function () {
-      return currentIds
-        .map(findProduct)
+      return ids()
+        .map(function (id) {
+          var product = findProduct(id);
+          return product ? Object.assign({}, product, { quantity: currentQuantities[id] }) : null;
+        })
         .filter(function (product) {
           return product !== null;
         });
     },
 
-    count: function () {
-      return currentIds.length;
-    },
+    count: count,
 
     has: function (id) {
-      return currentIds.indexOf(id) !== -1;
+      return Boolean(currentQuantities[id]);
+    },
+
+    quantity: function (id) {
+      return currentQuantities[id] || 0;
     },
 
     add: function (id) {
-      if (!findProduct(id) || this.has(id)) return;
-      write(currentIds.concat(id));
+      if (!findProduct(id)) return;
+      var quantities = Object.assign(emptyQuantities(), currentQuantities);
+      quantities[id] = (quantities[id] || 0) + 1;
+      write(quantities);
+    },
+
+    decrement: function (id) {
+      if (!currentQuantities[id]) return;
+      var quantities = Object.assign(emptyQuantities(), currentQuantities);
+      quantities[id] -= 1;
+      if (quantities[id] === 0) delete quantities[id];
+      write(quantities);
     },
 
     remove: function (id) {
       if (!this.has(id)) return;
-      write(
-        currentIds.filter(function (item) {
-          return item !== id;
-        })
-      );
+      var quantities = Object.assign(emptyQuantities(), currentQuantities);
+      delete quantities[id];
+      write(quantities);
     },
 
     toggle: function (id) {
@@ -107,11 +148,11 @@
     },
 
     clear: function () {
-      write([]);
+      write(emptyQuantities());
     },
 
     refresh: function () {
-      write(currentIds.slice());
+      write(currentQuantities);
     }
   };
 })();

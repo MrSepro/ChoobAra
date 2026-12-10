@@ -86,8 +86,8 @@
                 <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
               </button>
 
-              <section class="filters__group">
-                <button class="filters__toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters-panel-groups">
+              <section class="filters__group" data-filter-group="groups">
+                <button class="filters__toggle" type="button" data-filter-toggle="groups" aria-expanded="false" aria-controls="filters-panel-groups">
                   <span>گروه ورق</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -97,8 +97,8 @@
               </section>
 
               <section class="filters__group">
-                <button class="filters__toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters-panel-thickness">
-                  <span>ضخامت</span>
+                <button class="filters__toggle" type="button" data-filter-toggle="thickness" aria-expanded="false" aria-controls="filters-panel-thickness">
+                  <span>ضخامت ورق</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 <div class="filters__panel" id="filters-panel-thickness" aria-hidden="true" inert hidden>
@@ -107,7 +107,7 @@
               </section>
 
               <section class="filters__group">
-                <button class="filters__toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters-panel-brands">
+                <button class="filters__toggle" type="button" data-filter-toggle="brands" aria-expanded="false" aria-controls="filters-panel-brands">
                   <span>برند و تولیدکننده</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -122,8 +122,8 @@
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 18v-5h5"/></svg>
                 پاک کردن همه
               </button>
-              <button class="btn btn--primary btn--sm filters__apply" type="button" data-filters-close>
-                نمایش نتایج
+              <button class="btn btn--primary btn--sm filters__apply" type="button" data-filters-close data-filter-results aria-live="polite">
+                مشاهده ۹ محصول
               </button>
             </div>
           </aside>
@@ -131,7 +131,20 @@
 
           <div class="catalog__results">
             <div class="catalog__catbar">
-              <div class="chip-row" data-cat-chips aria-label="دسته‌بندی گروه‌ها"></div>
+              <div class="catalog__cat-tabs" data-cat-chips role="group" aria-label="دسته‌بندی گروه‌ها"></div>
+            </div>
+
+            <div class="catalog__quick-filters" aria-label="فیلترهای سریع">
+              <button class="catalog__quick-btn catalog__quick-btn--filters" type="button" data-filters-open aria-label="باز کردن فیلترهای پیشرفته">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <span>فیلترها</span>
+                <span class="catalog__quick-count num" data-active-filter-count>۰</span>
+              </button>
+              <span class="catalog__quick-divider" aria-hidden="true"></span>
+              <button class="catalog__quick-btn" type="button" data-filter-stock aria-pressed="false">فقط موجود</button>
+              <button class="catalog__quick-btn" type="button" data-thickness-option="18" data-quick-thickness="18" aria-pressed="false">۱۸ میل</button>
+              <button class="catalog__quick-btn" type="button" data-thickness-option="16" data-quick-thickness="16" aria-pressed="false">۱۶ میل</button>
+              <button class="catalog__quick-btn" type="button" data-filters-open="brands">برند</button>
             </div>
 
             <div class="catalog__chips-bar">
