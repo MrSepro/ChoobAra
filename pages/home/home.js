@@ -15,9 +15,8 @@
   var gridEl = document.querySelector('[data-home-grid]');
   var emptyEl = document.querySelector('[data-home-empty]');
   var chipRow = document.querySelector('[data-thickness-chips]');
-  var stockToggle = document.querySelector('[data-stock-toggle]');
 
-  var state = { thickness: 'all', inStock: false };
+  var state = { thickness: 'all' };
 
   function categoryCard(cat) {
     return (
@@ -45,7 +44,6 @@
     return data.products.filter(function (product) {
       if (!product.featured) return false;
       if (state.thickness !== 'all' && product.thickness !== Number(state.thickness)) return false;
-      if (state.inStock && product.status !== 'available') return false;
       return true;
     });
   }
@@ -79,14 +77,6 @@
       });
     }
 
-    if (stockToggle) {
-      stockToggle.addEventListener('click', function () {
-        state.inStock = !state.inStock;
-        stockToggle.setAttribute('aria-pressed', state.inStock ? 'true' : 'false');
-        stockToggle.classList.toggle('is-active', state.inStock);
-        renderGrid();
-      });
-    }
   }
 
   renderCategories();

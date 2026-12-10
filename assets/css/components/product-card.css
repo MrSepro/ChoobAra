@@ -377,9 +377,9 @@
   }
 
   .pcard--catalog .pcard__media {
-    flex: 0 0 6rem;
-    width: 6rem;
-    height: 6rem;
+    flex: 0 0 clamp(5rem, 22vw, 7.25rem);
+    width: clamp(5rem, 22vw, 7.25rem);
+    height: clamp(5rem, 22vw, 7.25rem);
     align-self: center;
     aspect-ratio: 1;
   }
@@ -442,6 +442,13 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .pcard--catalog .pcard__title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .pcard--catalog .pcard__desc {

@@ -222,16 +222,16 @@
       chips.push({ kind: 'q', value: state.q, label: 'جستجو: ' + state.q });
     }
     state.groups.forEach(function (id) {
-      chips.push({ kind: 'group', value: id, label: groupTitle(id) });
+      chips.push({ kind: 'group', value: id, label: 'گروه: ' + groupTitle(id) });
     });
     state.thickness.forEach(function (value) {
-      chips.push({ kind: 'thickness', value: value, label: toFa(value) + ' میل' });
+      chips.push({ kind: 'thickness', value: value, label: 'ضخامت: ' + toFa(value) + ' میل' });
     });
     state.brands.forEach(function (brandName) {
       chips.push({ kind: 'brand', value: brandName, label: brandName });
     });
     if (state.inStock) {
-      chips.push({ kind: 'stock', value: '1', label: 'فقط موجود در انبار' });
+      chips.push({ kind: 'stock', value: '1', label: 'فقط موجود' });
     }
 
     chipsEl.innerHTML = chips
@@ -257,15 +257,25 @@
         return { id: cat.id, title: cat.title };
       })
     );
+    var mobileTitles = {
+      all: 'همه',
+      gloss: 'هایگلاس',
+      fantoni: 'فانتونی',
+      chipboard: 'نئوپان',
+      plywood: 'چندلایی',
+      pvc: 'PVC'
+    };
 
     catChipsEl.innerHTML = items
       .map(function (item) {
         var active = item.id === 'all'
           ? state.groups.length === 0
           : state.groups.indexOf(item.id) !== -1;
+        var title = mobileTitles[item.id] || item.title;
         return (
           '<button class="catalog__cat-tab' + (active ? ' is-active' : '') + '" type="button" data-cat-chip="' +
-          item.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + item.title + '</button>'
+          item.id + '" aria-label="' + escapeHtml(item.title) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+          escapeHtml(title) + '</button>'
         );
       })
       .join('');

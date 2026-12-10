@@ -349,11 +349,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-scale-2);
-  margin-bottom: var(--space-scale-4);
-  padding: var(--space-scale-2) var(--space-scale-3);
+  margin-bottom: var(--space-scale-3);
+  padding: 0.35rem 0.4rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-scale-md);
+  border-radius: var(--radius-scale-xl);
 }
 
 .catalog__chips-bar:has(.catalog__chips:empty) {
@@ -370,14 +370,23 @@
 
 .catalog__chips-clear {
   flex: none;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.4rem;
+  border: 0;
   border-radius: var(--radius-scale-pill);
-  background-color: var(--color-surface);
+  background-color: transparent;
   color: var(--color-muted);
   font-size: 0.6875rem;
-  line-height: 1.4;
+  line-height: 1.5;
   white-space: nowrap;
+}
+
+.catalog__chips-clear .icon {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
 }
 
 .catalog__chips-clear:hover {
@@ -388,15 +397,19 @@
 .chip--remove {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  background-color: var(--color-surface-cream);
-  border-color: var(--color-border-control);
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-color: transparent;
+  border-radius: var(--radius-scale-pill);
+  background-color: var(--color-surface-alt);
   color: var(--color-brand-dark);
+  font-size: 0.6875rem;
+  line-height: 1.5;
 }
 
 .chip--remove .icon {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 0.7rem;
+  height: 0.7rem;
 }
 
 /* ---------- ریسپانسیو ---------- */
@@ -504,12 +517,13 @@
 
   .catalog__catbar {
     display: block;
-    margin-bottom: var(--space-scale-1);
+    margin-bottom: 0.4rem;
   }
 
   .catalog__cat-tabs {
     display: flex;
     flex-wrap: nowrap;
+    gap: 0.05rem;
     overflow-x: auto;
     border-bottom: 1px solid var(--color-border);
     scrollbar-width: none;
@@ -523,26 +537,40 @@
   .catalog__cat-tab {
     position: relative;
     flex: none;
-    padding: var(--space-scale-2) var(--space-scale-3);
+    padding: 0.45rem 0.3rem 0.5rem;
     border: 0;
-    border-bottom: 2px solid transparent;
+    border-radius: 0;
     background-color: transparent;
     color: var(--color-muted);
-    font-size: var(--type-size-label-md);
+    font-size: var(--type-size-label-sm);
+    line-height: 1.4;
     white-space: nowrap;
   }
 
+  .catalog__cat-tab::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.2rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: var(--radius-scale-pill);
+    background-color: transparent;
+  }
+
   .catalog__cat-tab.is-active {
-    border-bottom-color: var(--color-brand);
-    color: var(--color-brand);
+    color: var(--color-brand-dark);
     font-weight: var(--type-weight-bold);
+  }
+
+  .catalog__cat-tab.is-active::after {
+    background-color: var(--color-brand);
   }
 
   .catalog__quick-filters {
     display: flex;
     align-items: center;
-    gap: 0.3rem;
-    margin-bottom: var(--space-scale-2);
+    gap: 0.25rem;
+    margin-bottom: 0.4rem;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
@@ -552,15 +580,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-scale-1);
+    gap: 0.2rem;
     flex: none;
-    min-height: 2rem;
-    padding: 0.2rem 0.55rem;
+    min-height: 1.75rem;
+    padding: 0.1rem 0.5rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-scale-pill);
     background-color: var(--color-surface);
     color: var(--color-text);
-    font-size: var(--type-size-label-sm);
+    font-size: 0.6875rem;
+    line-height: 1.5;
     white-space: nowrap;
   }
 
@@ -598,13 +627,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 1.25rem;
-    height: 1.25rem;
-    padding-inline: 0.2rem;
+    min-width: 1rem;
+    height: 1rem;
+    padding-inline: 0.15rem;
     border-radius: var(--radius-scale-pill);
     background-color: var(--color-brand);
     color: var(--color-on-brand);
-    font-size: var(--type-size-label-sm);
+    font-size: 0.625rem;
   }
 
   .catalog__quick-count.is-empty {
@@ -612,11 +641,7 @@
   }
 
   .catalog__quick-divider {
-    flex: none;
-    width: 1px;
-    height: 1.5rem;
-    margin-inline: 0.1rem;
-    background-color: var(--color-border);
+    display: none;
   }
 
   .catalog__results .product-grid {
@@ -740,7 +765,17 @@
   }
 
   .catalog__chips {
-    padding-bottom: 0.25rem;
+    padding-bottom: 0;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .catalog__chips-bar {
+    gap: 0.3rem;
+    padding: 0.3rem 0.3rem 0.3rem 0.45rem;
+    border-color: transparent;
+    background-color: var(--color-surface-cream);
   }
 }
 
