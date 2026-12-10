@@ -24,6 +24,8 @@
       id: 'mdf',
       title: 'MDF خام و ملامینه',
       note: '۳ تا ۱۸ میل · خام، سفید و رنگی',
+      showcaseNote: 'مناسب رنگ و CNC',
+      thicknessLabel: '۳ تا ۱۸ میل',
       alt: 'ورق MDF خام و ملامینه',
       image: window.ChoobaraUrl('/assets/img/mdf-raw-18.jpg')
     },
@@ -31,6 +33,8 @@
       id: 'gloss',
       title: 'ورق هایگلاس',
       note: 'براق و سوپرمات نمای کابینت',
+      showcaseNote: 'براق و سوپرمات',
+      thicknessLabel: '۱۸ میل',
       alt: 'ورق هایگلاس براق',
       image: window.ChoobaraUrl('/assets/img/gloss-white-18.jpg')
     },
@@ -38,6 +42,8 @@
       id: 'fantoni',
       title: 'ورق فانتونی',
       note: 'روکش خارجی و طرح‌های خاص',
+      showcaseNote: 'طرح‌های خاص معماری',
+      thicknessLabel: '۸ و ۱۸ میل',
       alt: 'ورق فانتونی',
       image: window.ChoobaraUrl('/assets/img/fantoni-concrete-18.jpg')
     },
@@ -45,6 +51,8 @@
       id: 'chipboard',
       title: 'نئوپان',
       note: 'روکش‌دار و خام برای بدنه و سازه',
+      showcaseNote: 'بدنه، کمد و قفسه',
+      thicknessLabel: '۱۶ میل',
       alt: 'نئوپان خام و ملامینه',
       image: window.ChoobaraUrl('/assets/img/chipboard-white-16.jpg')
     },
@@ -52,6 +60,8 @@
       id: 'plywood',
       title: 'تخته چندلایی',
       note: 'مقاوم در برابر فشار و رطوبت',
+      showcaseNote: 'سازه و قالب‌بندی',
+      thicknessLabel: '۱۸ میل',
       alt: 'تخته چندلایی',
       image: window.ChoobaraUrl('/assets/img/plywood-18.jpg')
     },
@@ -59,6 +69,8 @@
       id: 'pvc',
       title: 'PVC و پلیمری',
       note: 'ضد آب برای فضاهای مرطوب',
+      showcaseNote: 'ضدآب محیط مرطوب',
+      thicknessLabel: '۱۶ میل',
       alt: 'ورق PVC و پلیمری',
       image: window.ChoobaraUrl('/assets/img/pvc-foam-16.jpg')
     }
