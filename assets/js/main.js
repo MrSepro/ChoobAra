@@ -31,7 +31,7 @@ function bindMobileNav() {
      تا هدر (لوگو، نوار بالا و دکمه بستن) همیشه آزاد بماند. */
   function headerBottom() {
     var header = document.querySelector('.site-header');
-    return header ? Math.round(header.getBoundingClientRect().bottom) : 0;
+    return header ? header.getBoundingClientRect().bottom : 0;
   }
 
   function applyOffset() {
@@ -43,6 +43,9 @@ function bindMobileNav() {
   function open() {
     window.clearTimeout(closeTimer);
     closeTimer = null;
+    var header = document.querySelector('.site-header');
+    if (header) header.classList.add('is-nav-open');
+    document.documentElement.classList.add('is-locked');
     backdrop.hidden = false;
     drawer.hidden = false;
     applyOffset();
@@ -53,7 +56,6 @@ function bindMobileNav() {
     drawer.classList.add('is-open');
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'بستن منو');
-    document.documentElement.classList.add('is-locked');
     /* دکمه بستن جداگانه‌ای در کشو نیست؛ خود دکمه همبرگری به ضربدر تبدیل می‌شود. */
     if (closeBtn) closeBtn.focus();
   }
@@ -63,11 +65,13 @@ function bindMobileNav() {
     backdrop.classList.remove('is-visible');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'باز کردن منو');
-    document.documentElement.classList.remove('is-locked');
     window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(function () {
       drawer.hidden = true;
       backdrop.hidden = true;
+      var header = document.querySelector('.site-header');
+      if (header) header.classList.remove('is-nav-open');
+      document.documentElement.classList.remove('is-locked');
       closeTimer = null;
     }, 180);
     toggle.focus();

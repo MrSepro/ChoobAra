@@ -30,6 +30,11 @@
   max-height: 0;
 }
 
+.site-header.is-nav-open .announce {
+  max-height: 3rem;
+  transition: none;
+}
+
 .announce__inner {
   display: flex;
   align-items: center;
@@ -331,6 +336,11 @@
   transform: rotate(-90deg) scale(0.6);
 }
 
+.header-main__menu .header-main__menu-icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .header-main__menu[aria-expanded="true"] .header-main__menu-icon--open {
   opacity: 0;
   transform: rotate(90deg) scale(0.6);
@@ -569,9 +579,9 @@ html[dir="rtl"] .drawer.is-open {
   gap: var(--space-scale-2);
   width: 100%;
   padding: var(--space-scale-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-scale-md);
-  background-color: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-scale-xl);
+  background-color: transparent;
   color: var(--color-text);
   font-size: var(--type-size-label-lg);
   font-weight: var(--type-weight-medium);
@@ -592,7 +602,6 @@ html[dir="rtl"] .drawer.is-open {
 
 .drawer__link:hover {
   background-color: var(--color-surface-cream);
-  border-color: var(--color-border-control);
   color: var(--color-brand-dark);
 }
 
@@ -683,14 +692,14 @@ html[dir="rtl"] .drawer.is-open {
   font-size: var(--type-size-label-sm);
 }
 
-html.is-locked,
-html.is-locked body {
+html.is-locked {
   overflow: hidden;
   overscroll-behavior: none;
+  scrollbar-gutter: stable;
 }
 
-html.is-locked {
-  scrollbar-gutter: stable;
+html.is-locked body {
+  overscroll-behavior: none;
 }
 
 /* ---------- ریسپانسیو ---------- */
@@ -752,6 +761,8 @@ html.is-locked {
     display: inline-grid;
     place-items: center;
     position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .header-main__mobile {
@@ -846,6 +857,12 @@ html.is-locked {
 
   .announce__live {
     padding-inline: 0.4rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .inquiry-trigger__label {
+    display: none;
   }
 }
 

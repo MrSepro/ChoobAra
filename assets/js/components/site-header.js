@@ -130,7 +130,7 @@
     return (
       '<button class="inquiry-trigger inquiry-trigger--' +
       variant +
-      '" type="button" data-inquiry-open aria-haspopup="dialog">' +
+      '" type="button" data-inquiry-open aria-label="لیست استعلام من" aria-haspopup="dialog">' +
       ICON.list +
       '<span class="inquiry-trigger__label">لیست استعلام من</span>' +
       '<span class="inquiry-trigger__count num" data-inquiry-count>۰</span>' +
