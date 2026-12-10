@@ -96,6 +96,7 @@
 - هدر و فوتر کامپوننت‌اند: `assets/js/components/site-header.js` و `site-footer.js` که با `mount.js` داخل `data-component` تزریق می‌شوند.
 - داده محصولات در `assets/js/data/products.js`؛ لیست استعلام در `assets/js/components/inquiry-store.js` (localStorage + رویداد `inquiry:change`).
 - متن `note` دسته‌ها برای منوی دسکتاپ است؛ کارت ویترین خانه متن مستقل `showcaseNote` و نشان ضخامت `thicknessLabel` را از همان داده دسته می‌گیرد.
+- برای افکت‌های ضروری مثل گرادیانت خوانایی متن، fallback بدون `color-mix()` تعریف کن؛ پشتیبانی آن در دستگاه‌های قدیمی‌تر یکسان نیست.
 - استایل هر صفحه فقط در CSS همان پوشه صفحه.
 - برچسب‌های کوتاه وضعیت از فیلد `short` در `STATUS` می‌آیند؛ متن بلند/کوتاه با دو span و CSS عوض می‌شود، نه با منطق JS.
 

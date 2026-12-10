@@ -57,10 +57,20 @@
   z-index: 1;
   background-image: linear-gradient(
     to top,
-    var(--color-scrim-strong) 0%,
-    var(--color-scrim-soft) 55%,
-    transparent 100%
+    var(--color-forest-deep) 0%,
+    transparent 70%
   );
+}
+
+@supports (color: color-mix(in srgb, black 50%, transparent)) {
+  .category-card__scrim {
+    background-image: linear-gradient(
+      to top,
+      var(--color-scrim-strong) 0%,
+      var(--color-scrim-soft) 55%,
+      transparent 100%
+    );
+  }
 }
 
 .category-card__badge {
