@@ -17,7 +17,7 @@
   box-shadow: var(--shadow-overlay);
   z-index: 40;
   transform: translateX(-100%);
-  transition: transform var(--motion-duration-normal) var(--motion-easing-enter);
+  transition: transform var(--motion-duration-disclosure) var(--motion-easing-enter);
 }
 
 .inquiry-drawer[hidden] {
@@ -121,6 +121,12 @@ html[dir="rtl"] .inquiry-drawer.is-open {
 .inquiry-item__remove:hover {
   background-color: var(--color-error-surface);
   color: var(--color-error-text);
+}
+
+.inquiry-item__remove .icon {
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 .inquiry-empty {

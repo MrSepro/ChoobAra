@@ -358,7 +358,10 @@
 
   /* ---- حرکت ---- */
   --motion-duration-fast: 150ms;
+  --motion-duration-disclosure: 180ms;
+  --motion-duration-navigation: 140ms;
   --motion-duration-normal: 250ms;
   --motion-easing-standard: ease-out;
   --motion-easing-enter: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
 }

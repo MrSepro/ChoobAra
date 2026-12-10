@@ -198,9 +198,6 @@
     return (
       '<div class="drawer-backdrop" data-nav-backdrop hidden></div>' +
       '<aside class="drawer" id="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="منوی کامل موبایل" hidden>' +
-      '<div class="drawer__head">' +
-      '<img class="drawer__logo" src="' + window.ChoobaraUrl('/assets/img/choobara-logo.png') + '" alt="چوب‌آرا" width="1600" height="540">' +
-      '</div>' +
       '<nav class="drawer__nav" aria-label="منوی موبایل">' +
       '<ul>' +
       '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/home/') + '">صفحه اصلی' + ICON.chevron + '</a></li>' +
@@ -208,7 +205,9 @@
       '<button class="drawer__link drawer__link--toggle" type="button" data-drawer-cat-toggle aria-expanded="false" aria-controls="drawer-cats">' +
       '<span>گروه‌های ورق</span>' + ICON.grid +
       '</button>' +
-      '<div class="drawer__panel" id="drawer-cats" hidden>' + cats + '</div>' +
+      '<div class="drawer__panel" id="drawer-cats" aria-hidden="true" inert hidden>' +
+      '<div class="drawer__panel-inner">' + cats + '</div>' +
+      '</div>' +
       '</li>' +
       '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/products/') + '">کاتالوگ کامل محصولات' + ICON.chevron + '</a></li>' +
       '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/contact/') + '">تماس و استعلام' + ICON.chevron + '</a></li>' +

@@ -23,6 +23,7 @@
   var filtersPanel = document.querySelector('[data-filters]');
   var filtersBackdrop = document.querySelector('[data-filters-backdrop]');
   var catChipsEl = document.querySelector('[data-cat-chips]');
+  var filtersOpenButton = document.querySelector('[data-filters-open]');
   var filtersCloseTimer = null;
 
   var state = {
@@ -290,6 +291,26 @@
     render();
   }
 
+  function setFilterPanelOpen(panel, open) {
+    window.clearTimeout(panel.closeTimer);
+
+    if (open) {
+      panel.hidden = false;
+      panel.removeAttribute('aria-hidden');
+      panel.removeAttribute('inert');
+      void panel.offsetHeight;
+      panel.classList.add('is-open');
+      return;
+    }
+
+    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('inert', '');
+    panel.classList.remove('is-open');
+    panel.closeTimer = window.setTimeout(function () {
+      if (panel.getAttribute('aria-hidden') === 'true') panel.hidden = true;
+    }, 180);
+  }
+
   /* ---------- رویدادها ---------- */
   function bindEvents() {
     var debounce;
@@ -337,7 +358,7 @@
         }
         var expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        panel.hidden = expanded;
+        setFilterPanelOpen(panel, !expanded);
       });
     }
 
@@ -426,9 +447,16 @@
     });
 
     /* شیت فیلتر موبایل */
+    function positionFiltersPanel() {
+      var header = document.querySelector('.site-header');
+      var top = header ? Math.round(header.getBoundingClientRect().bottom) : 0;
+      filtersPanel.style.setProperty('--filters-top', top + 'px');
+    }
+
     function openFilters() {
       window.clearTimeout(filtersCloseTimer);
       filtersCloseTimer = null;
+      positionFiltersPanel();
       filtersBackdrop.hidden = false;
       void filtersPanel.offsetWidth;
       filtersPanel.classList.add('is-open');
@@ -443,14 +471,19 @@
       filtersPanel.classList.remove('is-open');
       filtersBackdrop.classList.remove('is-visible');
       document.documentElement.classList.remove('is-locked');
+      if (filtersOpenButton) filtersOpenButton.focus();
       window.clearTimeout(filtersCloseTimer);
       filtersCloseTimer = window.setTimeout(function () {
         if (!filtersPanel.classList.contains('is-open')) {
           filtersBackdrop.hidden = true;
         }
         filtersCloseTimer = null;
-      }, 250);
+      }, 180);
     }
+
+    window.addEventListener('resize', function () {
+      if (filtersPanel.classList.contains('is-open')) positionFiltersPanel();
+    });
 
     document.querySelectorAll('[data-filters-open]').forEach(function (button) {
       button.addEventListener('click', openFilters);

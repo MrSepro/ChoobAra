@@ -33,6 +33,26 @@ html {
   scroll-behavior: smooth;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: site-page-out var(--motion-duration-navigation) var(--motion-easing-standard) both;
+}
+
+::view-transition-new(root) {
+  animation: site-page-in var(--motion-duration-navigation) var(--motion-easing-enter) both;
+}
+
+@keyframes site-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes site-page-in {
+  from { opacity: 0; }
+}
+
 body {
   margin: 0;
   background-color: var(--color-bg);
@@ -512,6 +532,11 @@ label {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
   }
 
   *,

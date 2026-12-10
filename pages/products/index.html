@@ -82,8 +82,8 @@
               </div>
 
               <button class="switch filters__switch" type="button" data-filter-stock aria-pressed="false">
+                <span class="filters__switch-label">فقط موجود در انبار</span>
                 <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-                فقط موجود در انبار خاوران
               </button>
 
               <section class="filters__group">
@@ -91,7 +91,9 @@
                   <span>گروه ورق</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
-                <div class="filters__options filters__panel" id="filters-panel-groups" data-filter-groups hidden></div>
+                <div class="filters__options filters__panel" id="filters-panel-groups" aria-hidden="true" inert hidden>
+                  <div class="filters__panel-inner filters__options" data-filter-groups></div>
+                </div>
               </section>
 
               <section class="filters__group">
@@ -99,7 +101,9 @@
                   <span>ضخامت</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
-                <div class="chip-row filters__chips filters__panel" id="filters-panel-thickness" data-filter-thickness hidden></div>
+                <div class="filters__panel" id="filters-panel-thickness" aria-hidden="true" inert hidden>
+                  <div class="chip-row filters__chips filters__panel-inner" data-filter-thickness></div>
+                </div>
               </section>
 
               <section class="filters__group">
@@ -107,7 +111,9 @@
                   <span>برند و تولیدکننده</span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
-                <div class="filters__options filters__panel" id="filters-panel-brands" data-filter-brands hidden></div>
+                <div class="filters__options filters__panel" id="filters-panel-brands" aria-hidden="true" inert hidden>
+                  <div class="filters__panel-inner filters__options" data-filter-brands></div>
+                </div>
               </section>
             </div>
 

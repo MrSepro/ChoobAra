@@ -123,11 +123,39 @@
 }
 
 .filters__panel {
-  padding-top: var(--space-scale-1);
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-duration-disclosure) var(--motion-easing-enter),
+    opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.filters__panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .filters__panel[hidden] {
   display: none;
+}
+
+.filters__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: var(--space-scale-1);
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.filters__panel.is-open > .filters__panel-inner {
+  opacity: 1;
+}
+
+.filters__options.filters__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .filters__legend {
@@ -140,6 +168,18 @@
   display: flex;
   flex-direction: column;
   gap: 0;
+}
+
+.filters__panel-inner.filters__options {
+  display: flex;
+  flex-direction: column;
+}
+
+.filters__panel-inner.filters__chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-scale-1);
+  overflow: visible;
 }
 
 .filter-option {
@@ -429,7 +469,7 @@
     position: fixed;
     inset-inline: 0;
     bottom: 0;
-    top: auto;
+    top: var(--filters-top, auto);
     z-index: 45; /* زیر هدر (50) */
     display: flex;
     flex-direction: column;
@@ -465,8 +505,15 @@
   .filters__body {
     flex: 1 1 auto;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     padding: 0 var(--space-scale-4) var(--space-scale-4);
     gap: var(--space-scale-4);
+  }
+
+  .filters {
+    overscroll-behavior: contain;
   }
 
   .filters__foot {
@@ -495,6 +542,7 @@
     padding-inline: 0;
     border-color: transparent;
     background-color: transparent;
+    text-align: start;
   }
 
   .filters__chips {

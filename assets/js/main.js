@@ -25,6 +25,7 @@ function bindMobileNav() {
   if (toggle.dataset.bound === 'true') return;
   toggle.dataset.bound = 'true';
   var closeTimer = null;
+  var catCloseTimer = null;
 
   /* پایین هدر چسبان؛ کشو و بک‌دراپ دقیقاً از همین نقطه شروع می‌شوند
      تا هدر (لوگو، نوار بالا و دکمه بستن) همیشه آزاد بماند. */
@@ -68,7 +69,7 @@ function bindMobileNav() {
       drawer.hidden = true;
       backdrop.hidden = true;
       closeTimer = null;
-    }, 250);
+    }, 180);
     toggle.focus();
   }
 
@@ -96,8 +97,29 @@ function bindMobileNav() {
   if (catToggle && catPanel) {
     catToggle.addEventListener('click', function () {
       var isOpen = catToggle.getAttribute('aria-expanded') === 'true';
-      catToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-      catPanel.hidden = isOpen;
+      window.clearTimeout(catCloseTimer);
+      catCloseTimer = null;
+
+      if (isOpen) {
+        catToggle.setAttribute('aria-expanded', 'false');
+        catPanel.setAttribute('aria-hidden', 'true');
+        catPanel.setAttribute('inert', '');
+        catPanel.classList.remove('is-open');
+        catCloseTimer = window.setTimeout(function () {
+          if (catToggle.getAttribute('aria-expanded') === 'false') {
+            catPanel.hidden = true;
+          }
+          catCloseTimer = null;
+        }, 180);
+        return;
+      }
+
+      catPanel.hidden = false;
+      catPanel.removeAttribute('aria-hidden');
+      catPanel.removeAttribute('inert');
+      void catPanel.offsetHeight;
+      catPanel.classList.add('is-open');
+      catToggle.setAttribute('aria-expanded', 'true');
     });
   }
 }

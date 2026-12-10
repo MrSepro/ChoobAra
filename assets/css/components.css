@@ -14,8 +14,7 @@
 @import url("components/product-card.css");
 @import url("components/inquiry-drawer.css");
 
-button,
-button[class],
+button:not(.drawer__link),
 a.btn,
 .btn,
 [role="button"],

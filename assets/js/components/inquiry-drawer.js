@@ -126,7 +126,7 @@
       drawer.hidden = true;
       backdrop.hidden = true;
       closeTimer = null;
-    }, 250);
+    }, 180);
   }
 
   function build() {
