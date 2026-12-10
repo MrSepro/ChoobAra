@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-scale-4);
-  min-height: 2.75rem;
+  min-height: 2.5rem;
 }
 
 .announce__location {
@@ -136,7 +136,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-scale-6);
-  padding-block: var(--space-scale-3);
+  padding-block: var(--space-scale-2);
 }
 
 .brand {
@@ -147,7 +147,7 @@
 
 .brand__logo {
   width: auto;
-  height: 2.6rem;
+  height: 2.4rem;
 }
 
 .search {
@@ -304,6 +304,31 @@
   display: none;
 }
 
+/* دکمه همبرگری ↔ ضربدر: هر دو آیکون روی هم و با انتقال نرم جابه‌جا می‌شوند */
+.header-main__menu-icon {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.header-main__menu-icon--close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.header-main__menu[aria-expanded="true"] .header-main__menu-icon--open {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.header-main__menu[aria-expanded="true"] .header-main__menu-icon--close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
 /* ---------- لایه ۳ | نوار ناوبری ---------- */
 .header-nav {
   background-color: var(--color-nav-bg);
@@ -315,7 +340,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-scale-6);
-  min-height: 3.1rem;
+  min-height: 2.85rem;
 }
 
 .catnav {
@@ -498,6 +523,11 @@
   overflow-y: auto;
 }
 
+.drawer[hidden],
+.drawer-backdrop[hidden] {
+  display: none;
+}
+
 html[dir="rtl"] .drawer {
   transform: translateX(100%);
 }
@@ -601,9 +631,9 @@ html[dir="rtl"] .drawer.is-open {
   gap: var(--space-scale-2);
 }
 
-html.is-locked,
-html.is-locked body {
+html.is-locked {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 /* ---------- ریسپانسیو ---------- */
@@ -622,7 +652,7 @@ html.is-locked body {
   .announce__inner {
     justify-content: space-between;
     min-height: 0;
-    padding-block: 0.35rem;
+    padding-block: 0.3rem;
     padding-inline: var(--layout-gutter-mobile);
   }
 
@@ -648,12 +678,12 @@ html.is-locked body {
 
 
   .header-main__inner {
-    padding-block: var(--space-scale-2);
+    padding-block: var(--space-scale-1);
     gap: var(--space-scale-3);
   }
 
   .brand__logo {
-    height: 2.1rem;
+    height: 2rem;
   }
 
   .search--desktop,
@@ -662,28 +692,58 @@ html.is-locked body {
   }
 
   .header-main__menu {
-    display: inline-flex;
+    display: inline-grid;
+    place-items: center;
+    position: relative;
   }
 
   .header-main__mobile {
     display: flex;
     flex-direction: column;
-    gap: var(--space-scale-2);
-    padding-bottom: var(--space-scale-2);
+    gap: var(--space-scale-1);
+    padding-bottom: var(--space-scale-1);
   }
 
   .search--mobile {
     max-width: none;
     margin: 0;
+    gap: var(--space-scale-1);
+    padding-block: 0.125rem;
+  }
+
+  .search--mobile .search__input {
+    padding-block: var(--space-scale-1);
+    font-size: var(--type-size-body-sm);
+  }
+
+  .search--mobile .search__submit {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-scale-pill);
+    background-color: transparent;
+    color: var(--color-muted);
+  }
+
+  .search--mobile .search__submit:hover {
+    background-color: var(--color-surface-cream);
+    color: var(--color-brand);
   }
 
   .inquiry-trigger {
-    padding: 0.4rem 0.7rem;
+    padding: 0.35rem 0.65rem;
     font-size: var(--type-size-label-md);
   }
 
+  /* در موبایل متن «لیست استعلام» کنار آیکون می‌ماند */
   .inquiry-trigger__label {
-    display: none;
+    display: inline;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  .inquiry-trigger__count {
+    background-color: var(--color-accent);
+    color: var(--color-on-brand);
   }
 
   .inquiry-trigger .icon {
@@ -703,7 +763,7 @@ html.is-locked body {
     align-items: center;
     justify-content: center;
     gap: var(--space-scale-2);
-    padding: var(--space-scale-2);
+    padding: var(--space-scale-1) var(--space-scale-2);
     font-size: var(--type-size-label-sm);
     color: var(--color-text);
     border-inline-start: 1px solid var(--color-border);

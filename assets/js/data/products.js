@@ -66,9 +66,9 @@
 
   /* وضعیت‌های کارت — فقط همین سه حالت تعریف شده است. */
   var STATUS = {
-    available: { label: 'موجود در انبار', tone: 'live' },
-    partner: { label: 'تأمین از همکار', tone: 'partner' },
-    unavailable: { label: 'ناموجود', tone: 'gone' }
+    available: { label: 'موجود در انبار', short: 'موجود', tone: 'live' },
+    partner: { label: 'تأمین از همکار', short: 'همکار', tone: 'partner' },
+    unavailable: { label: 'ناموجود', short: 'ناموجود', tone: 'gone' }
   };
 
   /* محصولات — ترتیب پیش‌فرض نمایش در کاتالوگ. */

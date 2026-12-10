@@ -59,8 +59,10 @@
       '<a class="btn btn--secondary btn--sm footer__cta" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام قیمت</a>' +
       '</div>' +
       '</div>' +
+      '</div>' +
 
-      '<div class="footer__bottom">' +
+      '<div class="footer__strip">' +
+      '<div class="container footer__bottom">' +
       '<p class="footer__copy">© <span data-year></span> چوب‌آرا — تمام حقوق محفوظ است.</p>' +
       '<p class="footer__tagline">چوب‌آرا · تأمین مطمئن متریال معماری و صنایع چوب</p>' +
       '</div>' +

@@ -37,17 +37,27 @@
   <main id="main">
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="container">
-        <nav class="breadcrumb" aria-label="مسیر صفحه">
-          <a href="pages/home/">صفحه اصلی</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">کاتالوگ محصولات</span>
-        </nav>
-
         <div class="catalog__head">
-          <h1 id="catalog-title">کاتالوگ کامل ورق‌های صنعتی و دکوراتیو</h1>
-          <p class="catalog__lead">
-            ضخامت، گروه ورق و برند را فیلتر کنید؛ وضعیت هر محصول پیش از استعلام مشخص است.
-          </p>
+          <div class="catalog__head-copy">
+            <nav class="breadcrumb" aria-label="مسیر صفحه">
+              <a href="pages/home/">صفحه اصلی</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">کاتالوگ محصولات</span>
+            </nav>
+            <h1 id="catalog-title">کاتالوگ کامل ورق‌های صنعتی و دکوراتیو</h1>
+            <p class="catalog__lead">
+              ضخامت، گروه ورق و برند را فیلتر کنید؛ وضعیت هر محصول پیش از استعلام مشخص است.
+            </p>
+          </div>
+
+          <div class="catalog__toolbar">
+            <button class="btn btn--secondary btn--sm catalog__filters-open" type="button" data-filters-open>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              فیلترهای پیشرفته
+            </button>
+            <p class="catalog__count" data-result-count aria-live="polite">نمایش ۹ محصول از ۹</p>
+            <button class="catalog__clear" type="button" data-clear-filters>پاک کردن فیلترها</button>
+          </div>
         </div>
 
         <div class="catalog__layout">
@@ -71,20 +81,29 @@
                 فقط موجود در انبار خاوران
               </button>
 
-              <fieldset class="filters__group">
-                <legend class="filters__legend">گروه ورق</legend>
-                <div class="filters__options" data-filter-groups></div>
-              </fieldset>
+              <section class="filters__group">
+                <button class="filters__toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters-panel-groups">
+                  <span>گروه ورق</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="filters__options filters__panel" id="filters-panel-groups" data-filter-groups hidden></div>
+              </section>
 
-              <fieldset class="filters__group">
-                <legend class="filters__legend">ضخامت</legend>
-                <div class="chip-row filters__chips" data-filter-thickness></div>
-              </fieldset>
+              <section class="filters__group">
+                <button class="filters__toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters-panel-thickness">
+                  <span>ضخامت</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="chip-row filters__chips filters__panel" id="filters-panel-thickness" data-filter-thickness hidden></div>
+              </section>
 
-              <fieldset class="filters__group">
-                <legend class="filters__legend">برند و تولیدکننده</legend>
-                <div class="filters__options" data-filter-brands></div>
-              </fieldset>
+              <section class="filters__group">
+                <button class="filters__toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters-panel-brands">
+                  <span>برند و تولیدکننده</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="filters__options filters__panel" id="filters-panel-brands" data-filter-brands hidden></div>
+              </section>
             </div>
 
             <div class="filters__foot">
@@ -100,13 +119,8 @@
           <div class="filters-backdrop" data-filters-backdrop hidden></div>
 
           <div class="catalog__results">
-            <div class="catalog__toolbar">
-              <button class="btn btn--secondary btn--sm catalog__filters-open" type="button" data-filters-open>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-                فیلترها
-              </button>
-              <p class="catalog__count" data-result-count aria-live="polite">نمایش ۹ محصول از ۹</p>
-              <button class="catalog__clear" type="button" data-clear-filters>پاک کردن فیلترها</button>
+            <div class="catalog__catbar">
+              <div class="chip-row" data-cat-chips aria-label="دسته‌بندی گروه‌ها"></div>
             </div>
 
             <div class="catalog__chips-bar">

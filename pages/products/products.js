@@ -1,7 +1,7 @@
 /* ============================================================
    چوب‌آرا | اسکریپت صفحه کاتالوگ (products.js)
    فیلترها: جستجوی متنی، موجودی، گروه، ضخامت و برند.
-   وضعیت فیلترها با پارامترهای آدرس همگام می‌شود (?q=&group=&thickness=&brand=&stock=1)
+   وضعیت فیلترها با پارامترهای آدرس همگام می‌شود (?q=&group=id,id&thickness=&brand=&stock=1)
    تا لینک نتیجه قابل اشتراک و آماده‌ی ایندکس باشد.
    ============================================================ */
 
@@ -22,10 +22,12 @@
   var brandsEl = document.querySelector('[data-filter-brands]');
   var filtersPanel = document.querySelector('[data-filters]');
   var filtersBackdrop = document.querySelector('[data-filters-backdrop]');
+  var catChipsEl = document.querySelector('[data-cat-chips]');
+  var filtersCloseTimer = null;
 
   var state = {
     q: '',
-    group: 'all',
+    groups: [],
     thickness: [],
     brands: [],
     inStock: false
@@ -50,10 +52,26 @@
     return window.ChoobaraToFa ? window.ChoobaraToFa(value) : String(value);
   }
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function readUrl() {
     var params = new URLSearchParams(window.location.search);
     state.q = (params.get('q') || '').trim();
-    state.group = params.get('group') || 'all';
+    state.groups = (params.get('group') || '')
+      .split(',')
+      .filter(function (id, index, groups) {
+        return id && id !== 'all' && groups.indexOf(id) === index &&
+          data.categories.some(function (category) {
+            return category.id === id;
+          });
+      });
     state.thickness = (params.get('thickness') || '')
       .split(',')
       .filter(Boolean)
@@ -70,7 +88,7 @@
   function writeUrl() {
     var params = new URLSearchParams();
     if (state.q) params.set('q', state.q);
-    if (state.group !== 'all') params.set('group', state.group);
+    if (state.groups.length) params.set('group', state.groups.join(','));
     if (state.thickness.length) params.set('thickness', state.thickness.join(','));
     if (state.brands.length) params.set('brand', state.brands.join(','));
     if (state.inStock) params.set('stock', '1');
@@ -84,7 +102,7 @@
     var s = overrides || state;
 
     if (s.inStock && product.status !== 'available') return false;
-    if (s.group !== 'all' && product.group !== s.group) return false;
+    if (s.groups.length && s.groups.indexOf(product.group) === -1) return false;
     if (s.thickness.length && s.thickness.indexOf(product.thickness) === -1) return false;
     if (s.brands.length && s.brands.indexOf(product.brand) === -1) return false;
 
@@ -112,8 +130,8 @@
   function renderFilterControls() {
     if (groupsEl) {
       var groupOptions =
-        '<label class="filter-option"><input type="radio" name="group" value="all"' +
-        (state.group === 'all' ? ' checked' : '') +
+        '<label class="filter-option"><input type="checkbox" name="group" value="all"' +
+        (state.groups.length ? '' : ' checked') +
         '><span>همه گروه‌ها</span><span class="filter-option__count num">' +
         toFa(data.products.length) +
         '</span></label>' +
@@ -122,15 +140,15 @@
             var count = data.products.filter(function (product) {
               return matches(product, {
                 q: state.q,
-                group: cat.id,
+                groups: [cat.id],
                 thickness: state.thickness,
                 brands: state.brands,
                 inStock: state.inStock
               });
             }).length;
             return (
-              '<label class="filter-option"><input type="radio" name="group" value="' + cat.id + '"' +
-              (state.group === cat.id ? ' checked' : '') +
+              '<label class="filter-option"><input type="checkbox" name="group" value="' + cat.id + '"' +
+              (state.groups.indexOf(cat.id) !== -1 ? ' checked' : '') +
               '><span>' + cat.title + '</span>' +
               '<span class="filter-option__count num">' + toFa(count) + '</span></label>'
             );
@@ -140,8 +158,11 @@
     }
 
     if (thicknessEl) {
-      thicknessEl.innerHTML = data.thicknesses
-        .map(function (value) {
+      thicknessEl.innerHTML =
+        '<button class="chip' + (state.thickness.length ? '' : ' is-active') +
+        '" type="button" data-thickness-option="all" aria-pressed="' +
+        (state.thickness.length ? 'false' : 'true') + '">همه ضخامت‌ها</button>' +
+        data.thicknesses.map(function (value) {
           var active = state.thickness.indexOf(value) !== -1;
           return (
             '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-thickness-option="' + value + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
@@ -181,9 +202,9 @@
     if (state.q) {
       chips.push({ kind: 'q', value: state.q, label: 'جستجو: ' + state.q });
     }
-    if (state.group !== 'all') {
-      chips.push({ kind: 'group', value: state.group, label: groupTitle(state.group) });
-    }
+    state.groups.forEach(function (id) {
+      chips.push({ kind: 'group', value: id, label: groupTitle(id) });
+    });
     state.thickness.forEach(function (value) {
       chips.push({ kind: 'thickness', value: value, label: toFa(value) + ' میل' });
     });
@@ -198,11 +219,34 @@
       .map(function (chip) {
         return (
           '<button class="chip chip--remove" type="button" data-remove-chip="' + chip.kind + '" data-chip-value="' +
-          String(chip.value) +
-          '" aria-label="حذف فیلتر ' + chip.label + '">' +
-          chip.label +
+          escapeHtml(chip.value) +
+          '" aria-label="حذف فیلتر ' + escapeHtml(chip.label) + '">' +
+          escapeHtml(chip.label) +
           '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
           '</button>'
+        );
+      })
+      .join('');
+  }
+
+  /* ---------- نوار چیپ دسته‌بندی (موبایل) ---------- */
+  function renderCatChips() {
+    if (!catChipsEl) return;
+
+    var items = [{ id: 'all', title: 'همه گروه‌ها' }].concat(
+      data.categories.map(function (cat) {
+        return { id: cat.id, title: cat.title };
+      })
+    );
+
+    catChipsEl.innerHTML = items
+      .map(function (item) {
+        var active = item.id === 'all'
+          ? state.groups.length === 0
+          : state.groups.indexOf(item.id) !== -1;
+        return (
+          '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-cat-chip="' +
+          item.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + item.title + '</button>'
         );
       })
       .join('');
@@ -242,6 +286,7 @@
     writeUrl();
     renderFilterControls();
     renderActiveChips();
+    renderCatChips();
     render();
   }
 
@@ -267,9 +312,32 @@
 
     if (groupsEl) {
       groupsEl.addEventListener('change', function (event) {
-        if (event.target.name !== 'group') return;
-        state.group = event.target.value;
+        var input = event.target;
+        if (input.name !== 'group') return;
+        if (input.value === 'all') {
+          if (input.checked) state.groups = [];
+        } else {
+          var index = state.groups.indexOf(input.value);
+          if (input.checked && index === -1) state.groups.push(input.value);
+          if (!input.checked && index !== -1) state.groups.splice(index, 1);
+        }
         update();
+      });
+    }
+
+    if (filtersPanel) {
+      filtersPanel.addEventListener('click', function (event) {
+        var toggle = event.target.closest('[data-filter-toggle]');
+        if (!toggle) return;
+        var panelId = toggle.getAttribute('aria-controls');
+        var panel = document.getElementById(panelId);
+        if (!panel) {
+          console.error('Missing filter panel: ' + panelId);
+          return;
+        }
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        panel.hidden = expanded;
       });
     }
 
@@ -277,7 +345,13 @@
       thicknessEl.addEventListener('click', function (event) {
         var button = event.target.closest('[data-thickness-option]');
         if (!button) return;
-        var value = Number(button.getAttribute('data-thickness-option'));
+        var option = button.getAttribute('data-thickness-option');
+        if (option === 'all') {
+          state.thickness = [];
+          update();
+          return;
+        }
+        var value = Number(option);
         var index = state.thickness.indexOf(value);
         if (index === -1) state.thickness.push(value);
         else state.thickness.splice(index, 1);
@@ -296,6 +370,22 @@
       });
     }
 
+    if (catChipsEl) {
+      catChipsEl.addEventListener('click', function (event) {
+        var chip = event.target.closest('[data-cat-chip]');
+        if (!chip) return;
+        var id = chip.getAttribute('data-cat-chip');
+        if (id === 'all') {
+          state.groups = [];
+        } else {
+          var index = state.groups.indexOf(id);
+          if (index === -1) state.groups.push(id);
+          else state.groups.splice(index, 1);
+        }
+        update();
+      });
+    }
+
     if (chipsEl) {
       chipsEl.addEventListener('click', function (event) {
         var chip = event.target.closest('[data-remove-chip]');
@@ -304,7 +394,11 @@
         var value = chip.getAttribute('data-chip-value');
 
         if (kind === 'q') state.q = '';
-        if (kind === 'group') state.group = 'all';
+        if (kind === 'group') {
+          state.groups = state.groups.filter(function (id) {
+            return id !== value;
+          });
+        }
         if (kind === 'stock') state.inStock = false;
         if (kind === 'thickness') {
           state.thickness = state.thickness.filter(function (item) {
@@ -323,7 +417,7 @@
     document.querySelectorAll('[data-clear-filters]').forEach(function (button) {
       button.addEventListener('click', function () {
         state.q = '';
-        state.group = 'all';
+        state.groups = [];
         state.thickness = [];
         state.brands = [];
         state.inStock = false;
@@ -333,6 +427,8 @@
 
     /* شیت فیلتر موبایل */
     function openFilters() {
+      window.clearTimeout(filtersCloseTimer);
+      filtersCloseTimer = null;
       filtersBackdrop.hidden = false;
       void filtersPanel.offsetWidth;
       filtersPanel.classList.add('is-open');
@@ -343,11 +439,16 @@
     }
 
     function closeFilters() {
+      if (!filtersPanel.classList.contains('is-open')) return;
       filtersPanel.classList.remove('is-open');
       filtersBackdrop.classList.remove('is-visible');
       document.documentElement.classList.remove('is-locked');
-      window.setTimeout(function () {
-        filtersBackdrop.hidden = true;
+      window.clearTimeout(filtersCloseTimer);
+      filtersCloseTimer = window.setTimeout(function () {
+        if (!filtersPanel.classList.contains('is-open')) {
+          filtersBackdrop.hidden = true;
+        }
+        filtersCloseTimer = null;
       }, 250);
     }
 
@@ -370,5 +471,6 @@
   renderFilterControls();
   bindEvents();
   renderActiveChips();
+  renderCatChips();
   render();
 })();

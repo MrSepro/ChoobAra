@@ -16,7 +16,8 @@
     var item = data[status] || data.available;
     return (
       '<span class="pcard__status pcard__status--' + item.tone + '">' +
-      item.label +
+      '<span class="pcard__status-long">' + item.label + '</span>' +
+      '<span class="pcard__status-short">' + (item.short || item.label) + '</span>' +
       '</span>'
     );
   }
@@ -36,7 +37,8 @@
       product.title +
       ' به لیست استعلام">' +
       PLUS_ICON +
-      '<span class="pcard__add-label">افزودن به استعلام</span></button>'
+      '<span class="pcard__add-label">افزودن به استعلام</span>' +
+      '<span class="pcard__add-label pcard__add-label--short">استعلام</span></button>'
     );
   }
 
@@ -72,9 +74,9 @@
           '</span>' +
           '<span class="pcard__spec num">' +
           product.thickness +
-          ' میل · ' +
+          ' میل<span class="pcard__size"> · ' +
           product.size +
-          '</span>' +
+          '</span></span>' +
           '</div>') +
       '<' +
       heading +

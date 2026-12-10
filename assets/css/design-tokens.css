@@ -200,10 +200,11 @@
   --color-table-row-hover: var(--palette-neutral-050);
 
   /* ---- فوتر ---- */
-  --color-footer-bg: var(--color-forest-deep);
-  --color-footer-text: var(--color-on-forest-deep);
-  --color-footer-muted: var(--color-on-forest-muted);
-  --color-footer-border: var(--palette-primary-900);
+  /* فوتر کرم گرم؛ فقط نوار کپی‌رایت پایین آن سبز تیره است */
+  --color-footer-bg: var(--color-surface-cream);
+  --color-footer-text: var(--color-text);
+  --color-footer-muted: var(--color-muted);
+  --color-footer-border: var(--color-border);
 
   /* ---- لایه‌های شفاف (فقط از توکن برند ساخته می‌شوند) ---- */
   --color-overlay: color-mix(in srgb, var(--color-forest-deep) 45%, transparent);

@@ -13,3 +13,14 @@
 @import url("components/site-footer.css");
 @import url("components/product-card.css");
 @import url("components/inquiry-drawer.css");
+
+button,
+button[class],
+a.btn,
+.btn,
+[role="button"],
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: var(--radius-scale-pill);
+}

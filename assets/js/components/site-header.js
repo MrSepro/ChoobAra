@@ -200,7 +200,6 @@
       '<aside class="drawer" id="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="منوی کامل موبایل" hidden>' +
       '<div class="drawer__head">' +
       '<img class="drawer__logo" src="' + window.ChoobaraUrl('/assets/img/choobara-logo.png') + '" alt="چوب‌آرا" width="1600" height="540">' +
-      '<button class="icon-btn" type="button" data-nav-close aria-label="بستن منو">' + ICON.close + '</button>' +
       '</div>' +
       '<nav class="drawer__nav" aria-label="منوی موبایل">' +
       '<ul>' +
@@ -262,7 +261,8 @@
       '<div class="header-main__actions">' +
       inquiryTrigger('bar') +
       '<button class="icon-btn header-main__menu" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer" aria-label="باز کردن منو">' +
-      ICON.menu +
+      '<span class="header-main__menu-icon header-main__menu-icon--open" aria-hidden="true">' + ICON.menu + '</span>' +
+      '<span class="header-main__menu-icon header-main__menu-icon--close" aria-hidden="true">' + ICON.close + '</span>' +
       '</button>' +
       '</div>' +
       '</div>' +

@@ -24,6 +24,7 @@ function bindMobileNav() {
   if (!toggle || !drawer || !backdrop) return;
   if (toggle.dataset.bound === 'true') return;
   toggle.dataset.bound = 'true';
+  var closeTimer = null;
 
   /* پایین هدر چسبان؛ کشو و بک‌دراپ دقیقاً از همین نقطه شروع می‌شوند
      تا هدر (لوگو، نوار بالا و دکمه بستن) همیشه آزاد بماند. */
@@ -39,6 +40,8 @@ function bindMobileNav() {
   }
 
   function open() {
+    window.clearTimeout(closeTimer);
+    closeTimer = null;
     backdrop.hidden = false;
     drawer.hidden = false;
     applyOffset();
@@ -48,28 +51,36 @@ function bindMobileNav() {
     backdrop.classList.add('is-visible');
     drawer.classList.add('is-open');
     toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'بستن منو');
     document.documentElement.classList.add('is-locked');
-    var close = drawer.querySelector('[data-nav-close]');
-    if (close) close.focus();
+    /* دکمه بستن جداگانه‌ای در کشو نیست؛ خود دکمه همبرگری به ضربدر تبدیل می‌شود. */
+    if (closeBtn) closeBtn.focus();
   }
 
   function close() {
     drawer.classList.remove('is-open');
     backdrop.classList.remove('is-visible');
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'باز کردن منو');
     document.documentElement.classList.remove('is-locked');
-    window.setTimeout(function () {
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(function () {
       drawer.hidden = true;
       backdrop.hidden = true;
+      closeTimer = null;
     }, 250);
     toggle.focus();
   }
 
-  toggle.addEventListener('click', open);
-  backdrop.addEventListener('click', close);
+  var closeBtn = toggle;
 
-  var closeBtn = drawer.querySelector('[data-nav-close]');
-  if (closeBtn) closeBtn.addEventListener('click', close);
+  /* یک دکمه برای هر دو کار: باز کردن و بستن */
+  toggle.addEventListener('click', function () {
+    if (drawer.classList.contains('is-open')) close();
+    else open();
+  });
+
+  backdrop.addEventListener('click', close);
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && drawer.classList.contains('is-open')) close();
@@ -221,8 +232,10 @@ function bindInquiryButtons() {
       var id = button.getAttribute('data-add-to-inquiry');
       var added = window.ChoobaraInquiry && window.ChoobaraInquiry.has(id);
       var label = button.querySelector('.pcard__add-label');
+      var shortLabel = button.querySelector('.pcard__add-label--short');
       button.classList.toggle('is-added', Boolean(added));
       if (label) label.textContent = added ? 'در لیست استعلام است' : 'افزودن به استعلام';
+      if (shortLabel) shortLabel.textContent = added ? 'در لیست' : 'استعلام';
     });
   }
 

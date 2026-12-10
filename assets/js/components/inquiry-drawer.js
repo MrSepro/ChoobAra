@@ -26,6 +26,8 @@
     '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
+  var closeTimer = null;
+
   function itemHtml(product) {
     return (
       '<li class="inquiry-item">' +
@@ -96,6 +98,8 @@
     var drawer = document.querySelector('[data-inquiry-drawer]');
     var backdrop = document.querySelector('[data-inquiry-backdrop]');
     if (!drawer) return;
+    window.clearTimeout(closeTimer);
+    closeTimer = null;
     renderList();
     backdrop.hidden = false;
     drawer.hidden = false;
@@ -117,9 +121,11 @@
     document.documentElement.classList.remove('is-locked');
     var lastTrigger = document.querySelector('[data-inquiry-open]');
     if (lastTrigger) lastTrigger.focus();
-    window.setTimeout(function () {
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(function () {
       drawer.hidden = true;
       backdrop.hidden = true;
+      closeTimer = null;
     }, 250);
   }
 

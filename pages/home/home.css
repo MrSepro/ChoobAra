@@ -110,6 +110,12 @@
   height: 1rem;
 }
 
+/* ---------- بخش پرفروش‌ها: پس‌زمینه روشن به‌جای خاکستری-سبز ---------- */
+#bestsellers.section--alt {
+  background-color: var(--color-bg);
+  border-block-color: var(--color-border);
+}
+
 /* ---------- فیلترهای سریع صفحه اصلی ---------- */
 .home-filters {
   display: flex;

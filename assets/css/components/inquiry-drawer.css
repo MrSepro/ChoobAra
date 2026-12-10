@@ -20,6 +20,10 @@
   transition: transform var(--motion-duration-normal) var(--motion-easing-enter);
 }
 
+.inquiry-drawer[hidden] {
+  display: none;
+}
+
 html[dir="rtl"] .inquiry-drawer {
   transform: translateX(-100%);
 }

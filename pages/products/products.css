@@ -7,7 +7,23 @@
 }
 
 .catalog__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-scale-6);
   margin-bottom: var(--space-scale-6);
+  padding-bottom: var(--space-scale-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.catalog__head-copy {
+  min-width: 0;
+}
+
+.catalog__head .breadcrumb {
+  margin-bottom: var(--space-scale-2);
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .catalog__head h1 {
@@ -31,11 +47,12 @@
 /* ---------- سایدبار فیلتر ---------- */
 .filters {
   position: sticky;
-  top: 11.5rem;
+  top: 11rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-scale-lg);
   padding: var(--space-scale-4);
+  scrollbar-width: thin;
 }
 
 .filters__head {
@@ -43,13 +60,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-scale-2);
-  padding-bottom: var(--space-scale-3);
+  padding-bottom: var(--space-scale-2);
   border-bottom: 1px solid var(--color-border);
-  margin-bottom: var(--space-scale-4);
+  margin-bottom: var(--space-scale-2);
 }
 
 .filters__title {
-  font-size: var(--type-size-title-md);
+  font-size: var(--type-size-label-lg);
 }
 
 .filters__close {
@@ -59,25 +76,61 @@
 .filters__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-scale-5);
+  gap: 0;
 }
 
 .filters__switch {
   width: 100%;
-  justify-content: flex-start;
-  padding: 0.45rem 0.65rem;
-  background-color: var(--color-bg);
+  justify-content: space-between;
+  padding: var(--space-scale-2) 0;
+  background-color: transparent;
+  border: 0;
 }
 
 .filters__group {
   margin: 0;
-  padding: 0;
+  padding-block: var(--space-scale-1);
   border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.filters__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-scale-1) 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-semibold);
+  text-align: start;
+}
+
+.filters__toggle:hover {
+  color: var(--color-brand);
+}
+
+.filters__toggle .icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.filters__toggle[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.filters__panel {
+  padding-top: var(--space-scale-1);
+}
+
+.filters__panel[hidden] {
+  display: none;
 }
 
 .filters__legend {
-  padding: 0;
-  margin-bottom: var(--space-scale-2);
   font-size: var(--type-size-label-sm);
   font-weight: var(--type-weight-bold);
   color: var(--color-text);
@@ -86,22 +139,28 @@
 .filters__options {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0;
 }
 
 .filter-option {
   display: flex;
   align-items: center;
   gap: var(--space-scale-2);
-  padding: 0.35rem 0.25rem;
-  border-radius: var(--radius-scale-sm);
-  font-size: var(--type-size-label-md);
+  padding: 0.1rem 0.25rem;
+  border-radius: var(--radius-scale-pill);
+  font-size: var(--type-size-label-sm);
+  line-height: 1.3;
   color: var(--color-text);
   cursor: pointer;
 }
 
 .filter-option:hover {
   background-color: var(--color-surface-cream);
+}
+
+.filter-option:has(input:checked) {
+  background-color: var(--color-surface-alt);
+  color: var(--color-brand-dark);
 }
 
 .filter-option input {
@@ -118,18 +177,63 @@
 }
 
 .filters__chips {
-  flex-wrap: wrap;
-  gap: var(--space-scale-2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-scale-1);
   overflow: visible;
+}
+
+.filters__chips [data-thickness-option="all"] {
+  grid-column: 1 / -1;
+}
+
+.filters__chips .chip {
+  width: 100%;
+  justify-content: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-scale-pill);
+  background-color: var(--color-bg);
+}
+
+.filters__chips .chip.is-active {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
 }
 
 .filters__foot {
   display: flex;
-  gap: var(--space-scale-2);
+  gap: var(--space-scale-1);
   justify-content: space-between;
-  margin-top: var(--space-scale-4);
-  padding-top: var(--space-scale-3);
+  margin-top: var(--space-scale-1);
+  padding-top: var(--space-scale-1);
   border-top: 1px solid var(--color-border);
+}
+
+.filters__foot .btn {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-scale-pill);
+  font-size: var(--type-size-label-sm);
+}
+
+.filters__field {
+  gap: 0;
+}
+
+.filters__field .field__label {
+  font-size: var(--type-size-label-sm);
+}
+
+.filters__field .input {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-scale-pill);
+  font-size: var(--type-size-label-md);
+}
+
+.filters__switch {
+  gap: var(--space-scale-2);
+  padding-block: 0.25rem;
+  font-size: var(--type-size-label-sm);
 }
 
 .filters__apply {
@@ -144,9 +248,9 @@
 .catalog__toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-scale-3);
-  margin-bottom: var(--space-scale-3);
+  justify-content: flex-end;
+  gap: var(--space-scale-4);
+  flex: none;
 }
 
 .catalog__count {
@@ -172,12 +276,29 @@
   display: none;
 }
 
+.catalog__results .product-grid {
+  gap: var(--space-scale-4);
+}
+
+.catalog__results .product-grid::-webkit-scrollbar {
+  width: 0.45rem;
+}
+
+.catalog__results .product-grid::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-scale-pill);
+  background-color: var(--color-border-control);
+}
+
 /* ردیف برچسب‌های فعال: تک‌ردیفه با اسکرول افقی و دکمه ثابت حذف */
 .catalog__chips-bar {
   display: flex;
   align-items: center;
   gap: var(--space-scale-2);
   margin-bottom: var(--space-scale-4);
+  padding: var(--space-scale-2) var(--space-scale-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-scale-md);
 }
 
 .catalog__chips-bar:has(.catalog__chips:empty) {
@@ -226,41 +347,134 @@
 /* ---------- ریسپانسیو ---------- */
 @media (max-width: 1100px) {
   .catalog__layout {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: var(--space-scale-6);
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-scale-4);
   }
+}
+
+@media (min-width: 901px) {
+  .catalog__results .product-grid {
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    scrollbar-color: var(--color-border-control) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .catalog__results .product-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* نوار چیپ دسته‌بندی — فقط موبایل */
+.catalog__catbar {
+  display: none;
 }
 
 @media (max-width: 900px) {
   .catalog__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalog__head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-scale-3);
+    padding-bottom: var(--space-scale-3);
+  }
+
+  .catalog__head .breadcrumb {
+    margin-bottom: var(--space-scale-1);
+  }
+
+  .catalog__head h1 {
+    margin-bottom: var(--space-scale-1);
+  }
+
+  .catalog__toolbar {
+    justify-content: space-between;
+    gap: var(--space-scale-2);
+  }
+
+  .catalog__results {
+    min-width: 0;
   }
 
   .catalog__filters-open {
     display: inline-flex;
+    white-space: nowrap;
   }
 
   .catalog__clear {
     display: none;
   }
 
+  .catalog__catbar {
+    display: block;
+    margin-bottom: var(--space-scale-3);
+  }
+
+  .catalog__catbar .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  /* ---------- شیت فیلتر موبایل ----------
+     پیش‌فرض کاملاً مخفی است؛ فقط با دکمه «فیلترها» از پایین باز می‌شود.
+     سر و پای شیت ثابت می‌مانند و فقط بدنه اسکرول می‌شود. */
   .filters {
     position: fixed;
     inset-inline: 0;
     bottom: 0;
     top: auto;
-    z-index: 95;
-    max-height: 88vh;
-    overflow-y: auto;
+    z-index: 45; /* زیر هدر (50) */
+    display: flex;
+    flex-direction: column;
+    max-height: 86vh;
+    overflow: hidden;
+    padding: 0;
     border-radius: var(--radius-scale-xl) var(--radius-scale-xl) 0 0;
     border-bottom: 0;
-    padding: var(--space-scale-4);
+    box-shadow: var(--shadow-overlay);
+    visibility: hidden;
+    pointer-events: none;
     transform: translateY(100%);
-    transition: transform var(--motion-duration-normal) var(--motion-easing-enter);
+    transition:
+      transform var(--motion-duration-normal) var(--motion-easing-enter),
+      visibility 0s linear var(--motion-duration-normal);
   }
 
   .filters.is-open {
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
+    transition:
+      transform var(--motion-duration-normal) var(--motion-easing-enter),
+      visibility 0s;
+  }
+
+  .filters__head {
+    flex: none;
+    margin: 0;
+    padding: var(--space-scale-4) var(--space-scale-4) var(--space-scale-3);
+  }
+
+  .filters__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0 var(--space-scale-4) var(--space-scale-4);
+    gap: var(--space-scale-4);
+  }
+
+  .filters__foot {
+    flex: none;
+    margin: 0;
+    padding: var(--space-scale-3) var(--space-scale-4) calc(var(--space-scale-4) + env(safe-area-inset-bottom, 0px));
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
   }
 
   .filters__close {
@@ -272,11 +486,29 @@
     flex: 1;
   }
 
+  /* جستجوی کپسولی + سوئیچ بدون کادر در موبایل */
+  .filters__field .input {
+    padding-inline: 0.7rem;
+  }
+
+  .filters__switch {
+    padding-inline: 0;
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .filters__chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
   .filters-backdrop {
     display: block;
     position: fixed;
-    inset: 0;
-    z-index: 94;
+    inset-inline: 0;
+    bottom: 0;
+    top: 0;
+    z-index: 30; /* زیر هدر */
     background-color: var(--color-overlay);
     opacity: 0;
     transition: opacity var(--motion-duration-normal) var(--motion-easing-standard);
@@ -302,10 +534,6 @@
 
   .catalog__head h1 {
     font-size: var(--type-size-headline-md);
-  }
-
-  .catalog__toolbar {
-    margin-bottom: var(--space-scale-2);
   }
 
   .filters__field .input {
