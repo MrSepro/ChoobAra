@@ -225,7 +225,7 @@ function bindStickyHeader() {
   function schedule() {
     if (ticking) return;
     ticking = true;
-    window.setTimeout(update, 16);
+    window.requestAnimationFrame(update);
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
