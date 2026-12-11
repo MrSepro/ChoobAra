@@ -54,7 +54,7 @@
 | `index.html`, `_redirects`, `manifest.webmanifest` | ورودی ریشه، تنظیمات نصب روی موبایل و نام/آیکن اپ؛ صفحه اصلی در `pages/home/` است. `_redirects` برای هاست‌های پشتیبان، ریشه را به همان صفحه rewrite می‌کند. |
 | `pages/home/` | HTML، CSS و JS مخصوص صفحه خانه؛ دسته‌ها و محصولات منتخب را از داده مشترک می‌سازد. |
 | `pages/products/` | HTML، CSS و JS کاتالوگ؛ جستجو و فیلترها را با query string هماهنگ می‌کند. |
-| `pages/product-detail/` | HTML، CSS و JS صفحه جزئیات ورق MDF؛ دادهٔ variant و گزینه‌های قابل استعلام در `assets/js/data/products.js` تعریف می‌شوند. |
+| `pages/product-detail/` | قالب مشترک HTML، CSS و JS جزئیات محصول؛ محصول بر اساس `?id=` از داده‌های `assets/js/data/products.js` پر می‌شود و variantهای MDF خام در همان داده تعریف شده‌اند. |
 | `pages/contact/` | صفحه تماس و استعلام؛ `contact.js` فعلاً منطق اختصاصی ندارد. |
 | `assets/js/data/products.js` | مرجع دسته‌ها، محصولات، وضعیت‌ها، برندها و ضخامت‌ها؛ `ChoobaraUrl` نیز مسیر پایه سایت را می‌سازد. |
 | `assets/js/components/` | اجزای مشترک: هدر، فوتر، کارت محصول، فهرست استعلام و mount کردن اجزا. |
@@ -80,7 +80,7 @@
 | منوی موبایل، ناوبری و هدر چسبان | `assets/js/components/site-header.js` و `assets/js/main.js`؛ استایل در `assets/css/components/site-header.css` |
 | کارت و نشان وضعیت محصول | `assets/js/components/product-card.js`، داده وضعیت در `assets/js/data/products.js` و `assets/css/components/product-card.css` |
 | کاتالوگ موبایل، فیلتر سریع و کارت افقی | `pages/products/index.html`، `products.js` و `products.css`؛ کارت مشترک را فقط با گزینهٔ `catalog` تغییر بده تا ویترین خانه ثابت بماند |
-| جزئیات محصول، گالری و انتخاب variant | `pages/product-detail/product-detail.js` و `product-detail.css`؛ variantهای قابل استعلام در `assets/js/data/products.js` و ذخیره‌سازی مشترک در `inquiry-store.js` |
+| جزئیات محصول، گالری و انتخاب variant | `pages/product-detail/product-detail.js` و `product-detail.css`؛ محصول بر اساس `?id=` از `assets/js/data/products.js` می‌آید، variantهای اختصاصی همان‌جا هستند و ذخیره‌سازی مشترک در `inquiry-store.js` است |
 | افزودن/حذف/تعداد ورق در فهرست استعلام | `assets/js/components/inquiry-store.js`؛ برای نمایش کشو هم `inquiry-drawer.js`، `main.js` و CSS کشو را بررسی کن |
 | فوتر یا سال جاری | `assets/js/components/site-footer.js` و `assets/js/main.js`؛ استایل در `assets/css/components/site-footer.css` |
 | رنگ، تایپوگرافی، فاصله یا تم روشن/تاریک | `assets/css/design-tokens.css` (بلوک `[data-theme="dark"]`)؛ رنگ خام را در فایل‌های دیگر وارد نکن. رفتار تم در `assets/js/theme-init.js` و دکمه آن در هدر است |
@@ -120,6 +120,7 @@
 
 ## هویت بصری که ثابت شده
 
+- ست آیکون و دکمه از مرجع یکپارچه است: SVGها با stroke گرد ۱٫۸px؛ آیکون دسته‌ها در `ICON` داخل `site-header.js` به شناسه دسته وصل‌اند. دکمه‌های عمومی از `.btn` و variantهای primary/secondary/soft/ghost استفاده می‌کنند؛ دکمه‌های منو و تم موبایل همچنان حداقل `38×38px` هستند.
 - فوتر: پس‌زمینه کرم گرم (`--color-surface-cream`)، فقط نوار کپی‌رایت سبز تیره (`#1e352a` روی توکن)، لوگو بدون کادر سفید.
 - بخش پرفروش‌ها پس‌زمینه روشن (`--color-bg`)، کارت‌ها گرادیان ملایم از `surface` به `surface-cream`.
 - چیپ دسته‌بندی در موبایل تک‌خطی و اسکرول‌پذیر؛ دکمه «حذف» بیرون ناحیه اسکرول و ثابت.

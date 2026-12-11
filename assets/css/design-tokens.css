@@ -26,13 +26,13 @@
 
 /* ---------- پالت A | چوب‌آرا (پیش‌فرض) ----------
    Forest #344C40 · Deep Forest #1E352A · Clay #8C6239 · Ink #252B28
-   Warm #F7F6F0 · Cream #EFEDE4 · Sage #E5E9E3 · Muted #55605A
-   Border #D9DED8 / #7A877E · White #FFFFFF */
+   Warm #F7F6F0 · Cream #EFEDE4 · Sage #E5E9E3 · Muted #5A605B
+   Border #E1DFD2 / #C7C7C1 · White #FFFFFF */
 :root,
 [data-palette="a"] {
   --palette-primary-950: #1e352a;
   --palette-primary-900: #26382f;
-  --palette-primary-800: #2a3d33;
+  --palette-primary-800: #273a31;
   --palette-primary-700: #344c40;
 
   --palette-accent-800: #744f2d;
@@ -40,13 +40,13 @@
   --palette-accent-soft: #f0e7db;
 
   --palette-neutral-900: #252b28;
-  --palette-neutral-600: #55605a;
+  --palette-neutral-600: #5a605b;
   --palette-neutral-100: #f7f6f0;
   --palette-neutral-050: #e5e9e3;
   --palette-cream: #efede4;
 
-  --palette-border-subtle: #d9ded8;
-  --palette-border-control: #7a877e;
+  --palette-border-subtle: #e1dfd2;
+  --palette-border-control: #c7c7c1;
   --palette-white: #ffffff;
 
   --palette-live: #4ade80;
@@ -118,19 +118,19 @@
 /* ---------- رنگ‌های وضعیت | مشترک بین هر سه پالت ----------
    معنی وضعیت‌ها در همه پالت‌ها ثابت می‌ماند. */
 :root {
-  --status-success-text: #2f6b4f;
+  --status-success-text: #2e6b48;
   --status-success-surface: #e3eee7;
   --status-success-border: #9cc3ac;
 
-  --status-warning-text: #8a5a0a;
+  --status-warning-text: #7a5518;
   --status-warning-surface: #faefda;
   --status-warning-border: #ddbb7c;
 
-  --status-error-text: #9b2c2c;
+  --status-error-text: #93372e;
   --status-error-surface: #fbe5e3;
   --status-error-border: #dda3a0;
 
-  --status-info-text: #2a5a80;
+  --status-info-text: #33566a;
   --status-info-surface: #e3edf5;
   --status-info-border: #9fbdd2;
 }
@@ -253,17 +253,17 @@
   --interaction-primary-border: var(--color-brand);
 
   /* دکمه ثانویه (Secondary) */
-  --interaction-secondary-bg: var(--color-surface);
-  --interaction-secondary-bg-hover: var(--color-surface-alt);
-  --interaction-secondary-text: var(--color-text);
+  --interaction-secondary-bg: var(--color-surface-alt);
+  --interaction-secondary-bg-hover: var(--color-brand);
+  --interaction-secondary-text: var(--color-brand);
   --interaction-secondary-border: var(--color-border-control);
   --interaction-secondary-border-hover: var(--color-brand);
-  --interaction-secondary-text-hover: var(--color-brand-dark);
+  --interaction-secondary-text-hover: var(--color-on-brand);
 
   /* دکمه نرم (Soft) — روی بستر کرم */
   --interaction-soft-bg: var(--color-surface-cream);
   --interaction-soft-bg-hover: var(--color-surface-alt);
-  --interaction-soft-text: var(--color-brand-dark);
+  --interaction-soft-text: var(--color-text);
   --interaction-soft-border: var(--color-border);
 
   /* دکمه شبح (Ghost) */
@@ -378,81 +378,81 @@
   color-scheme: dark;
 
   /* ---- بستر و متن ---- */
-  --color-bg: #131814;
-  --color-surface: #1b221e;
-  --color-surface-alt: #232b26;
-  --color-surface-cream: #1f2722;
-  --color-surface-notice: #232b26;
-  --color-text: #edf1ec;
-  --color-muted: #a6b3ab;
+  --color-bg: #111613;
+  --color-surface: #18201c;
+  --color-surface-alt: #213028;
+  --color-surface-cream: #1e2823;
+  --color-surface-notice: #213028;
+  --color-text: #f1efe7;
+  --color-muted: #a5b0a9;
 
   /* ---- برند ---- */
-  --color-brand: #3c6b54;
-  --color-brand-dark: #a9d3bd;
-  --color-brand-darker: #2c5240;
-  --color-forest-deep: #0e1411;
-  --color-on-forest-deep: #edf1ec;
-  --color-on-forest-muted: #a9c4b5;
-  --color-accent: #d3a878;
-  --color-accent-dark: #e0b98c;
-  --color-accent-soft: #2e2318;
-  --color-on-accent: #1b221e;
+  --color-brand: #3d6953;
+  --color-brand-dark: #497c63;
+  --color-brand-darker: #345946;
+  --color-forest-deep: #1e352a;
+  --color-on-forest-deep: #f1efe7;
+  --color-on-forest-muted: #a5b0a9;
+  --color-accent: #d8a474;
+  --color-accent-dark: #d8a474;
+  --color-accent-soft: #2c231b;
+  --color-on-accent: #ffffff;
 
   /* ---- مرزها ---- */
-  --color-border: #39443d;
-  --color-border-strong: #6f7d74;
-  --color-border-control: #77857b;
+  --color-border: #2a362f;
+  --color-border-strong: #394840;
+  --color-border-control: #394840;
 
   /* ---- لینک ---- */
-  --color-link: #a9d3bd;
-  --color-link-hover: #d3a878;
+  --color-link: #8ac4a4;
+  --color-link-hover: #d8a474;
 
   /* ---- هدر و ناوبری ---- */
-  --color-header-bg: #1b221e;
-  --color-header-border: #39443d;
-  --color-nav-bg: #1f2722;
-  --color-nav-hover: #a9d3bd;
-  --color-nav-toggle-border: #77857b;
+  --color-header-bg: #18201c;
+  --color-header-border: #2a362f;
+  --color-nav-bg: #1e2823;
+  --color-nav-hover: #8ac4a4;
+  --color-nav-toggle-border: #394840;
 
   /* ---- هیرو ---- */
-  --color-hero-from: #1b221e;
-  --color-hero-to: #131814;
-  --color-hero-border: #39443d;
+  --color-hero-from: #18201c;
+  --color-hero-to: #111613;
+  --color-hero-border: #2a362f;
 
   /* ---- کارت، محصول و جدول ---- */
-  --color-card-bg: #1b221e;
-  --color-card-subtle-bg: #131814;
-  --color-card-border: #39443d;
-  --color-media-bg: #1f2722;
-  --color-table-border: #39443d;
-  --color-table-head-bg: #232b26;
-  --color-table-row-hover: #232b26;
+  --color-card-bg: #18201c;
+  --color-card-subtle-bg: #111613;
+  --color-card-border: #2a362f;
+  --color-media-bg: #1e2823;
+  --color-table-border: #2a362f;
+  --color-table-head-bg: #213028;
+  --color-table-row-hover: #213028;
 
   /* ---- فوتر ---- */
-  --color-footer-bg: #1f2722;
-  --color-footer-text: #edf1ec;
-  --color-footer-muted: #a6b3ab;
-  --color-footer-border: #39443d;
+  --color-footer-bg: #1e2823;
+  --color-footer-text: #f1efe7;
+  --color-footer-muted: #a5b0a9;
+  --color-footer-border: #2a362f;
 
   /* ---- لایه‌های شفاف ---- */
-  --color-overlay: color-mix(in srgb, #0e1411 72%, transparent);
-  --color-scrim-strong: color-mix(in srgb, #0e1411 96%, transparent);
-  --color-scrim-soft: color-mix(in srgb, #0e1411 70%, transparent);
+  --color-overlay: color-mix(in srgb, #111613 72%, transparent);
+  --color-scrim-strong: color-mix(in srgb, #111613 96%, transparent);
+  --color-scrim-soft: color-mix(in srgb, #111613 70%, transparent);
 
   /* ---- تمرکز ---- */
-  --color-focus-ring: #a9d3bd;
-  --color-focus-ring-soft: rgba(169, 211, 189, 0.35);
+  --color-focus-ring: #8ac4a4;
+  --color-focus-ring-soft: rgba(138, 196, 164, 0.35);
 
   /* ---- سایه‌ها ---- */
   --color-shadow-soft: rgba(0, 0, 0, 0.35);
   --color-shadow-strong: rgba(0, 0, 0, 0.5);
 
   /* ---- پیام‌های وضعیت ---- */
-  --color-success-text: #8fd0ac;
+  --color-success-text: #6ee7b7;
   --color-success-surface: #16281f;
   --color-success-border: #2f5b44;
 
-  --color-warning-text: #e6c078;
+  --color-warning-text: #d8a474;
   --color-warning-surface: #2a2113;
   --color-warning-border: #6b5730;
 
@@ -465,37 +465,40 @@
   --color-info-border: #36586f;
 
   /* ---- تعامل ---- */
-  --interaction-primary-bg: #3c6b54;
-  --interaction-primary-bg-hover: #4a7d61;
-  --interaction-primary-bg-active: #2c5240;
-  --interaction-primary-border: #3c6b54;
+  --interaction-primary-bg: #3d6953;
+  --interaction-primary-bg-hover: #497c63;
+  --interaction-primary-bg-active: #345946;
+  --interaction-primary-border: #3d6953;
 
-  --interaction-secondary-bg: #1b221e;
-  --interaction-secondary-bg-hover: #232b26;
-  --interaction-secondary-text-hover: #a9d3bd;
-  --interaction-secondary-border-hover: #a9d3bd;
+  --interaction-secondary-bg: #213028;
+  --interaction-secondary-bg-hover: #3d6953;
+  --interaction-secondary-text: #8ac4a4;
+  --interaction-secondary-text-hover: #f1efe7;
+  --interaction-secondary-border: #394840;
+  --interaction-secondary-border-hover: #629b7d;
 
-  --interaction-soft-bg: #1f2722;
-  --interaction-soft-bg-hover: #232b26;
-  --interaction-soft-text: #a9d3bd;
+  --interaction-soft-bg: #1e2823;
+  --interaction-soft-bg-hover: #213028;
+  --interaction-soft-text: #f1efe7;
 
-  --interaction-ghost-text-hover: #a9d3bd;
-  --interaction-ghost-border-hover: #a9d3bd;
+  --interaction-ghost-text-hover: #8ac4a4;
+  --interaction-ghost-border-hover: #629b7d;
 
-  --interaction-field-bg: #1b221e;
-  --interaction-field-border: #77857b;
-  --interaction-field-border-hover: #edf1ec;
-  --interaction-field-border-focus: #a9d3bd;
+  --interaction-field-bg: #18201c;
+  --interaction-field-text: #f1efe7;
+  --interaction-field-border: #394840;
+  --interaction-field-border-hover: #8ac4a4;
+  --interaction-field-border-focus: #8ac4a4;
 
-  --interaction-focus-ring: #a9d3bd;
-  --interaction-focus-ring-soft: rgba(169, 211, 189, 0.35);
-  --interaction-focus-offset: #131814;
+  --interaction-focus-ring: #8ac4a4;
+  --interaction-focus-ring-soft: rgba(138, 196, 164, 0.35);
+  --interaction-focus-offset: #111613;
 
-  --interaction-disabled-bg: #232b26;
-  --interaction-disabled-text: #a6b3ab;
-  --interaction-disabled-border: #39443d;
+  --interaction-disabled-bg: #213028;
+  --interaction-disabled-text: #a5b0a9;
+  --interaction-disabled-border: #2a362f;
 
-  --interaction-link: #a9d3bd;
-  --interaction-link-hover: #d3a878;
-  --interaction-link-active: #e0b98c;
+  --interaction-link: #8ac4a4;
+  --interaction-link-hover: #d8a474;
+  --interaction-link-active: #d8a474;
 }

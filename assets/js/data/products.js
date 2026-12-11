@@ -280,6 +280,7 @@
     categories: categories,
     products: products,
     productDetail: productDetail,
+    productDetails: { 'mdf-raw-18': productDetail },
     inquiryProducts: inquiryProducts,
     status: STATUS,
     brands: ['پاک‌چوب', 'ایزوفام', 'آرتا', 'فانتونی'],

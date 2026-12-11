@@ -24,7 +24,7 @@
 
   var ICON_EMPTY =
     '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-    '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+    '<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3.5"/></svg>';
 
   var closeTimer = null;
 

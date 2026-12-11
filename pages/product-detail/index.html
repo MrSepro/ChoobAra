@@ -83,7 +83,7 @@
       </p>
     </section>
 
-    <section class="product-detail__options" aria-label="انتخاب مشخصات ورق">
+    <section class="product-detail__options" aria-label="انتخاب مشخصات ورق" data-detail-options>
       <div class="product-detail__option-group">
         <div class="product-detail__option-heading">
           <h2>ضخامت ورق</h2>
@@ -109,7 +109,7 @@
         aria-expanded="true"
         aria-controls="product-detail-specs">
         <span class="product-detail__specs-title">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 5-1 10-10a2.1 2.1 0 0 0-3-3L6 16l-2 4Z"/><path d="m14.5 7.5 3 3"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 17h14M12 7v10"/><path d="m9.5 9.5 2.5-2.5 2.5 2.5m-5 5L12 17l2.5-2.5"/></svg>
           <span>مشخصات فنی ورق</span>
         </span>
         <svg class="icon product-detail__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -131,7 +131,7 @@
             </div>
             <div class="product-detail__spec-row">
               <dt>تحویل و ارسال</dt>
-              <dd class="product-detail__spec-delivery">تحویل فوری انبار خاوران</dd>
+              <dd class="product-detail__spec-delivery" data-detail-spec-delivery>تحویل فوری انبار خاوران</dd>
             </div>
           </dl>
         </div>
@@ -139,9 +139,9 @@
     </section>
 
     <section class="product-detail__delivery" aria-label="شرایط تحویل">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
       <div>
-        <h2>بارگیری فوری از انبار خاوران</h2>
+        <h2 data-detail-delivery-title>بارگیری فوری از انبار خاوران</h2>
         <p data-detail-delivery-note>
           امکان تحویل حضوری یا هماهنگی ارسال با نیسان و خاور به تهران و حومه پس از تأیید استعلام.
         </p>

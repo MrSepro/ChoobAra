@@ -260,9 +260,23 @@ function bindInquiryButtons() {
       var added = window.ChoobaraInquiry && window.ChoobaraInquiry.has(id);
       var label = button.querySelector('.pcard__add-label');
       var shortLabel = button.querySelector('.pcard__add-label--short');
+      var icon = button.querySelector('.icon');
+      var ariaLabel = button.getAttribute('aria-label');
       button.classList.toggle('is-added', Boolean(added));
-      if (label) label.textContent = added ? 'در لیست استعلام است' : 'افزودن به استعلام';
-      if (shortLabel) shortLabel.textContent = added ? 'در لیست' : 'استعلام';
+      button.setAttribute('aria-pressed', added ? 'true' : 'false');
+      if (ariaLabel && added) {
+        ariaLabel = ariaLabel.replace(/^افزودن (.+) به لیست استعلام$/, 'حذف $1 از لیست استعلام');
+      } else if (ariaLabel) {
+        ariaLabel = ariaLabel.replace(/^حذف (.+) از لیست استعلام$/, 'افزودن $1 به لیست استعلام');
+      }
+      if (ariaLabel) button.setAttribute('aria-label', ariaLabel);
+      if (label) label.textContent = added ? 'اضافه شد' : 'افزودن به استعلام';
+      if (shortLabel) shortLabel.textContent = added ? 'اضافه شد' : 'استعلام';
+      if (icon) {
+        icon.innerHTML = added
+          ? '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.5 2.5 4.8-4.9"/>'
+          : '<path d="M12 5v14M5 12h14"/>';
+      }
     });
 
     document.querySelectorAll('[data-inquiry-quantity-control]').forEach(function (control) {

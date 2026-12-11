@@ -5,6 +5,7 @@
    ============================================================ */
 
 .pcard {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -133,6 +134,24 @@
   text-decoration: none;
 }
 
+.pcard__detail-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.pcard__detail-link:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.pcard__add,
+.pcard__quantity-control {
+  position: relative;
+  z-index: 2;
+}
+
 .pcard:hover .pcard__title {
   color: var(--color-brand);
 }
@@ -166,10 +185,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.3rem 0.6rem;
+  padding: 0.25rem 1rem;
   border-radius: var(--radius-scale-pill);
   border: 1px solid var(--color-border-control);
-  background-color: var(--color-surface-cream);
+  background-color: var(--color-surface-alt);
   color: var(--color-brand);
   font-size: var(--type-size-label-sm);
   font-weight: var(--type-weight-semibold);
@@ -177,12 +196,13 @@
   transition:
     background-color var(--motion-duration-fast) var(--motion-easing-standard),
     color var(--motion-duration-fast) var(--motion-easing-standard),
-    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
 .pcard__add .icon {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 .pcard__add-label--short {
@@ -196,9 +216,9 @@
 }
 
 .pcard__add.is-added {
-  background-color: var(--color-success-surface);
-  border-color: var(--color-success-border);
-  color: var(--color-success-text);
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
 }
 
 .pcard__add:disabled {
@@ -206,6 +226,10 @@
   border-color: var(--color-border);
   color: var(--color-muted);
   cursor: not-allowed;
+}
+
+.pcard__add:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .pcard__catalog-info,
@@ -242,14 +266,31 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
   border: 0;
   border-radius: var(--radius-scale-pill);
   background-color: var(--color-surface-cream);
   color: var(--color-brand);
   font-size: var(--type-size-title-md);
   line-height: 1;
+}
+
+.pcard__stepper button:first-child {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  color: var(--color-text);
+}
+
+.pcard__stepper button:last-child {
+  border: 1px solid var(--color-brand);
+  background-color: var(--color-surface-alt);
+  color: var(--color-brand);
+}
+
+.pcard__stepper button:last-child:hover {
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
 }
 
 .pcard__quantity-value {
@@ -362,8 +403,8 @@
   .pcard__add {
     justify-content: center;
     width: 100%;
-    padding: 0.25rem 0.45rem;
-    border-radius: var(--radius-scale-md);
+    padding: 0.25rem 1rem;
+    border-radius: var(--radius-scale-pill);
     font-size: var(--type-size-label-sm);
   }
 

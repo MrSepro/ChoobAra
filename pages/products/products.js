@@ -289,11 +289,7 @@
     if (gridEl) {
       gridEl.innerHTML = items
         .map(function (product) {
-          var options = { catalog: true };
-          if (product.id === data.productDetail.id) {
-            options.detailsHref = window.ChoobaraUrl('/pages/product-detail/');
-          }
-          return card.render(product, options);
+          return card.render(product, { catalog: true });
         })
         .join('');
     }

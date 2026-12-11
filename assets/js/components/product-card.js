@@ -71,9 +71,11 @@
     var catalog = opts.catalog === true;
     var heading = opts.heading || 'h3';
     var disabled = product.status === 'unavailable';
-    var title = opts.detailsHref
-      ? '<a class="pcard__title-link" href="' + opts.detailsHref + '">' + product.title + '</a>'
-      : product.title;
+    var detailsHref = opts.detailsHref || (
+      window.ChoobaraUrl
+        ? window.ChoobaraUrl('/pages/product-detail/?id=' + encodeURIComponent(product.id))
+        : ''
+    );
 
     return (
       '<article class="pcard' +
@@ -84,6 +86,10 @@
       '" data-status="' +
       product.status +
       '">' +
+      (detailsHref
+        ? '<a class="pcard__detail-link" href="' + detailsHref + '" aria-label="مشاهده جزئیات ' +
+          product.title + '"></a>'
+        : '') +
       '<div class="pcard__media">' +
       '<img src="' +
       product.image +
@@ -109,7 +115,7 @@
       '<' +
       heading +
       ' class="pcard__title">' +
-      title +
+      product.title +
       '</' +
       heading +
       '>' +

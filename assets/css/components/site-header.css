@@ -119,8 +119,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-scale-pill);
   background-color: color-mix(in srgb, var(--color-brand) 55%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-on-forest-muted) 25%, transparent);
@@ -263,6 +263,15 @@
   background-color: var(--color-brand-dark);
 }
 
+.search__submit .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.search__submit:active {
+  transform: scale(0.98);
+}
+
 .header-main__actions {
   display: flex;
   align-items: center;
@@ -274,37 +283,45 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-scale-2);
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--radius-scale-pill);
   border: 1px solid var(--color-brand);
   background-color: var(--color-brand);
   color: var(--color-on-brand);
-  font-size: var(--type-size-label-lg);
-  font-weight: var(--type-weight-semibold);
-  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-medium);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
 .inquiry-trigger:hover {
   background-color: var(--color-brand-dark);
+  border-color: var(--color-brand-dark);
   color: var(--color-on-brand);
 }
 
+.inquiry-trigger:active {
+  transform: scale(0.98);
+}
+
 .inquiry-trigger .icon {
-  flex: 0 0 1.125rem;
-  width: 1.125rem;
-  height: 1.125rem;
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 .inquiry-trigger__count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.35rem;
-  height: 1.35rem;
-  padding-inline: 0.3rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.25rem;
   border-radius: var(--radius-scale-pill);
-  background-color: var(--color-on-brand);
-  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: var(--type-size-label-sm);
   font-weight: var(--type-weight-bold);
   line-height: 1;
@@ -320,11 +337,21 @@
   border-radius: var(--radius-scale-pill);
   background-color: var(--color-surface);
   color: var(--color-text);
-  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
 .icon-btn:hover {
-  background-color: var(--color-surface-cream);
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.icon-btn:active {
+  transform: scale(0.98);
 }
 
 .icon-btn .icon {
@@ -502,6 +529,35 @@
   color: var(--color-text);
 }
 
+.catmenu__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-surface-alt);
+  color: var(--color-brand);
+}
+
+.catmenu__link[data-group="fantoni"] .catmenu__icon {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.catmenu__icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.catmenu__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-scale-1);
+  min-width: 0;
+}
+
 .catmenu__link:hover {
   background-color: var(--color-surface-cream);
   color: var(--color-text);
@@ -513,16 +569,15 @@
 }
 
 .catmenu__note {
-  flex: 1;
   font-size: var(--type-size-label-sm);
   color: var(--color-muted);
-  text-align: end;
 }
 
-.catmenu__link .icon {
-  color: var(--color-muted);
+.catmenu__link > .icon {
+  flex: none;
   width: 1rem;
   height: 1rem;
+  color: var(--color-muted);
 }
 
 .catmenu__foot {
@@ -719,6 +774,31 @@ html[dir="rtl"] .drawer.is-open {
   color: var(--color-brand);
 }
 
+.drawer__category-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-surface-alt);
+  color: var(--color-brand);
+}
+
+.drawer__sublink[data-group="fantoni"] .drawer__category-icon {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.drawer__category-icon .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.drawer__category-title {
+  flex: 1;
+}
+
 .drawer__count {
   color: var(--color-muted);
   font-size: var(--type-size-label-sm);
@@ -752,7 +832,7 @@ html[dir="rtl"] .drawer.is-open {
 }
 
 .drawer__actions .btn {
-  padding: 0.45rem 0.5rem;
+  padding: 0.25rem 1rem;
   font-size: var(--type-size-label-sm);
 }
 
@@ -864,21 +944,23 @@ html.is-locked body {
   }
 
   .search--mobile .search__submit {
-    width: 2rem;
-    height: 2rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: var(--radius-scale-pill);
-    background-color: transparent;
-    color: var(--color-muted);
+    background-color: var(--color-surface-alt);
+    color: var(--color-brand);
+    border: 1px solid var(--color-border-control);
   }
 
   .search--mobile .search__submit:hover {
-    background-color: var(--color-surface-cream);
-    color: var(--color-brand);
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-on-brand);
   }
 
   .inquiry-trigger {
-    padding: 0.35rem 0.65rem;
-    font-size: var(--type-size-label-md);
+    padding: 0.375rem 0.75rem;
+    font-size: var(--type-size-label-sm);
   }
 
   /* در موبایل متن «لیست استعلام» کنار آیکون می‌ماند */
@@ -894,9 +976,9 @@ html.is-locked body {
   }
 
   .inquiry-trigger .icon {
-    flex-basis: 1.125rem;
-    width: 1.125rem;
-    height: 1.125rem;
+    flex-basis: 1rem;
+    width: 1rem;
+    height: 1rem;
   }
 
   .quicknav {

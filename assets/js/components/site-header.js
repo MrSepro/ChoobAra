@@ -18,6 +18,36 @@
   ];
 
   var ICON = {
+    mdf:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M4 7.5 12 3.5l8 4-8 4-8-4Z"/><path d="m4 12.2 8 4 8-4"/><path d="m4 16.8 8 4 8-4"/></svg>',
+    gloss:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 14.5 6-6M12 15.5l3.5-3.5"/></svg>',
+    fantoni:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 4v16M15 4v16M4 12h16"/></svg>',
+    chipboard:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M8 9.5h1.5M14 10h1.5M8.5 14H10M14.5 14.5H16M11.5 12h1"/></svg>',
+    plywood:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="5.5" width="16" height="13" rx="3"/><path d="M4 10h16M4 14h16M10 5.5V10M14 10v4M10 14v4.5"/></svg>',
+    pvc:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="m12 3.5 5 6.7c1.4 2 .7 5-1.5 6.5-2.1 1.4-4.9 1.4-7 0-2.2-1.5-2.9-4.5-1.5-6.5l5-6.7Z"/><path d="M5 20.5h14"/></svg>',
+    estimate:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3.5"/></svg>',
+    dimensions:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M5 7h14M5 17h14M12 7v10"/><path d="m9.5 9.5 2.5-2.5 2.5 2.5m-5 5L12 17l2.5-2.5"/></svg>',
+    warehouse:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>',
+    check:
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.5 2.5 4.8-4.9"/></svg>',
     pin:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
@@ -26,23 +56,16 @@
       '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
     phone:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M6 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4 5.7 2 2 0 0 1 6 3.5Z"/></svg>',
+      '<path d="M5.5 4.5H9l2 4.5-2.5 1.5c1.1 2.2 2.8 3.9 5 5l1.5-2.5 4.5 2v3.5c0 .8-.7 1.5-1.5 1.5-7.7 0-14-6.3-14-14 0-.8.7-1.5 1.5-1.5Z"/></svg>',
     chat:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M20.5 11.5a8 8 0 0 1-11.7 7.2L4 20l1.3-4.6A8 8 0 1 1 20.5 11.5Z"/></svg>',
+      '<path d="M5 6.5C5 5.1 6.1 4 7.5 4h9C17.9 4 19 5.1 19 6.5v8c0 1.4-1.1 2.5-2.5 2.5H9l-4 3V6.5Z"/><path d="M9 9.5h6M9 12.5h4"/></svg>',
     search:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
-    grid:
-      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/>' +
-      '<rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
-    list:
-      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+      '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>',
     menu:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h11"/></svg>',
+      '<path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15"/></svg>',
     chevron:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="m9 6 6 6-6 6"/></svg>',
@@ -54,8 +77,7 @@
       '<path d="M4 6h16M7 12h10M10 18h4"/></svg>',
     sun:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<circle cx="12" cy="12" r="4.5"/>' +
-      '<path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>',
+      '<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg>',
     moon:
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="M20.5 14.8A8.8 8.8 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>'
@@ -147,7 +169,7 @@
       '<button class="inquiry-trigger inquiry-trigger--' +
       variant +
       '" type="button" data-inquiry-open aria-label="لیست استعلام من" aria-haspopup="dialog">' +
-      ICON.list +
+      ICON.estimate +
       '<span class="inquiry-trigger__label">لیست استعلام من</span>' +
       '<span class="inquiry-trigger__count num" data-inquiry-count>۰</span>' +
       '</button>'
@@ -158,15 +180,16 @@
     var items = categories()
       .map(function (cat) {
         return (
-          '<li><a class="catmenu__link" href="' + window.ChoobaraUrl('/pages/products/?group=' +
+          '<li><a class="catmenu__link" data-group="' + cat.id + '" href="' + window.ChoobaraUrl('/pages/products/?group=' +
           cat.id +
           '') + '">' +
-          '<span class="catmenu__title">' +
+          '<span class="catmenu__icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
+          '<span class="catmenu__copy"><span class="catmenu__title">' +
           cat.title +
           '</span>' +
           '<span class="catmenu__note">' +
           cat.note +
-          '</span>' +
+          '</span></span>' +
           ICON.chevron +
           '</a></li>'
         );
@@ -203,8 +226,9 @@
     var cats = categories()
       .map(function (cat) {
         return (
-          '<a class="drawer__sublink" href="' + window.ChoobaraUrl('/pages/products/?group=' + cat.id) + '">' +
-          '<span>' + cat.title + '</span>' +
+          '<a class="drawer__sublink" data-group="' + cat.id + '" href="' + window.ChoobaraUrl('/pages/products/?group=' + cat.id) + '">' +
+          '<span class="drawer__category-icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
+          '<span class="drawer__category-title">' + cat.title + '</span>' +
           '<span class="drawer__count num">' + cat.count + '</span>' +
           '</a>'
         );
@@ -219,7 +243,7 @@
       '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/home/') + '">صفحه اصلی' + ICON.chevron + '</a></li>' +
       '<li>' +
       '<button class="drawer__link drawer__link--toggle" type="button" data-drawer-cat-toggle aria-expanded="false" aria-controls="drawer-cats">' +
-      '<span>گروه‌های ورق</span>' + ICON.grid +
+      '<span>گروه‌های ورق</span>' + ICON.mdf +
       '</button>' +
       '<div class="drawer__panel" id="drawer-cats" aria-hidden="true" inert hidden>' +
       '<div class="drawer__panel-inner">' + cats + '</div>' +
@@ -296,7 +320,7 @@
       '<div class="container header-nav__inner">' +
       '<div class="catnav" data-catnav>' +
       '<button class="catnav__toggle" type="button" data-cat-toggle aria-expanded="false" aria-haspopup="true">' +
-      ICON.grid +
+      ICON.mdf +
       '<span>دسته‌بندی ورق‌ها</span>' +
       '</button>' +
       categoryMenu() +
@@ -310,7 +334,7 @@
       '<div class="header-collapse header-collapse--quicknav">' +
       '<div class="header-collapse__inner">' +
       '<div class="quicknav">' +
-      '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/') + '">' + ICON.grid + 'همه ورق‌ها</a>' +
+      '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/') + '">' + ICON.mdf + 'همه ورق‌ها</a>' +
       '<a class="quicknav__item" href="' + window.ChoobaraUrl('/pages/products/#filters') + '">' + ICON.filter + 'فیلتر پیشرفته</a>' +
       '</div>' +
       '</div>' +
