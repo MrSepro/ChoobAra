@@ -121,7 +121,7 @@
   gap: var(--space-scale-2);
 }
 
-.product-detail__thumbnail {
+button.product-detail__thumbnail {
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 10;
@@ -221,7 +221,7 @@
   gap: var(--space-scale-2);
 }
 
-.product-detail__choice {
+button.product-detail__choice {
   min-width: 0;
   min-height: 2.75rem;
   padding: var(--space-scale-2) var(--space-scale-1);
@@ -265,12 +265,13 @@
   background-color: var(--color-surface);
 }
 
-.product-detail__specs-toggle {
+button.product-detail__specs-toggle {
   width: 100%;
   min-height: 3rem;
   gap: var(--space-scale-2);
   padding: var(--space-scale-2) var(--space-scale-4);
   border: 0;
+  border-radius: 0;
   background-color: var(--color-surface-cream);
   color: var(--color-text);
   text-align: start;
@@ -580,7 +581,7 @@
   transform: scale(0.98);
 }
 
-.product-detail + .site-footer {
+.product-detail ~ .site-footer {
   padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
 }
 
