@@ -170,7 +170,8 @@
       variant +
       '" type="button" data-inquiry-open aria-label="لیست استعلام من" aria-haspopup="dialog">' +
       ICON.estimate +
-      '<span class="inquiry-trigger__label">لیست استعلام من</span>' +
+      '<span class="inquiry-trigger__label inquiry-trigger__label--full">لیست استعلام من</span>' +
+      '<span class="inquiry-trigger__label inquiry-trigger__label--short">استعلام</span>' +
       '<span class="inquiry-trigger__count num" data-inquiry-count>۰</span>' +
       '</button>'
     );
