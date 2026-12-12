@@ -43,68 +43,151 @@
     </noscript>
   </header>
 
-  <main id="main">
-    <section class="section">
-      <div class="container contact">
-        <nav class="breadcrumb" aria-label="مسیر صفحه">
-          <a href="./">صفحه اصلی</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">تماس و استعلام</span>
-        </nav>
+  <main id="main" class="contact">
+    <div class="container contact__inner">
 
-        <h1>تماس و استعلام قیمت</h1>
-        <p class="page-intro">
-          برای گرفتن قیمت روز، بررسی موجودی یا سفارش خرده و عمده با ما در تماس
-          باشید. قیمت‌ها ثابت نیستند و پس از تأیید تأمین‌کننده اعلام می‌شوند.
+      <!-- عنوان صفحه و وضعیت پاسخگویی -->
+      <section class="contact__head" aria-labelledby="contact-title">
+        <div class="contact__head-copy">
+          <span class="contact__eyebrow">انبار مرکزی و واحد فروش چوب‌آرا</span>
+          <h1 id="contact-title">تماس با ما و مراجعه به انبار خاوران</h1>
+          <p class="contact__lead">
+            برای استعلام قیمت روز ورق‌های MDF، هایگلاس، فانتونی، نئوپان، چندلایی و PVC
+            یا هماهنگی بارگیری مستقیم از انبار خاوران با ما در ارتباط باشید.
+          </p>
+        </div>
+        <p class="contact__status">
+          <span class="contact__status-dot" aria-hidden="true"></span>
+          <span>پاسخگویی سریع · شنبه تا پنجشنبه، ۸ تا ۱۸</span>
         </p>
+      </section>
 
-        <div class="contact-grid">
-          <div class="card">
-            <h2>نشانی</h2>
-            <p>تهران، خاوران — انبار و فروشگاه مرکزی</p>
-            <p class="muted">ارسال مستقیم به تهران و حومه.</p>
+      <div class="contact__grid">
+
+        <!-- راه‌های ارتباط مستقیم -->
+        <section class="contact-direct" aria-labelledby="contact-direct-title">
+          <h2 class="contact-direct__title" id="contact-direct-title">راه‌های ارتباط مستقیم</h2>
+
+          <div class="contact-direct__list">
+            <a class="contact-row" href="tel:+982133900000">
+              <span class="contact-row__main">
+                <span class="contact-row__icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5H9l2 4.5-2.5 1.5c1.1 2.2 2.8 3.9 5 5l1.5-2.5 4.5 2v3.5c0 .8-.7 1.5-1.5 1.5-7.7 0-14-6.3-14-14 0-.8.7-1.5 1.5-1.5Z"/></svg>
+                </span>
+                <span class="contact-row__copy">
+                  <span class="contact-row__label">تلفن واحد فروش و انبار</span>
+                  <span class="contact-row__value" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</span>
+                </span>
+              </span>
+              <span class="contact-row__action">تماس</span>
+            </a>
+
+            <a class="contact-row" href="https://wa.me/982133900000" target="_blank" rel="noopener">
+              <span class="contact-row__main">
+                <span class="contact-row__icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5C5 5.1 6.1 4 7.5 4h9C17.9 4 19 5.1 19 6.5v8c0 1.4-1.1 2.5-2.5 2.5H9l-4 3V6.5Z"/><path d="M9 9.5h6M9 12.5h4"/></svg>
+                </span>
+                <span class="contact-row__copy">
+                  <span class="contact-row__label">استعلام فوری قیمت و موجودی</span>
+                  <span class="contact-row__value">واتساپ فروش چوب‌آرا</span>
+                </span>
+              </span>
+              <span class="contact-row__action">پیام</span>
+            </a>
+
+            <div class="contact-address">
+              <span class="contact-address__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div class="contact-address__copy">
+                <h3 class="contact-address__title">آدرس انبار مرکزی خاوران</h3>
+                <p class="contact-address__text">تهران، جاده خاوران، محدوده بازار چوب و متریال، انبار مرکزی چوب‌آرا</p>
+                <p class="contact-address__hours">ساعت کاری: شنبه تا پنجشنبه ۸:۰۰ تا ۱۸:۰۰</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- تصویر انبار مرکزی خاوران -->
+        <figure class="contact-warehouse">
+          <div class="contact-warehouse__media">
+            <img
+              src="assets/img/warehouse-stock.jpg"
+              alt="نمای داخلی انبار مرکزی ورق‌های چوبی چوب‌آرا در خاوران"
+              width="1392"
+              height="752"
+              loading="lazy"
+              decoding="async">
+            <span class="contact-warehouse__badge">
+              <span class="contact-warehouse__badge-dot" aria-hidden="true"></span>
+              <span>انبار مرکزی خاوران · آماده بارگیری</span>
+            </span>
+          </div>
+          <figcaption class="contact-warehouse__caption">
+            <span class="contact-warehouse__address">تهران، جاده خاوران، محدوده بازار چوب و متریال</span>
+            <a class="contact-warehouse__map" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4 9 8-9 8v-6H4v-4h7V4Z"/></svg>
+              <span>مسیریابی روی نقشه</span>
+            </a>
+          </figcaption>
+        </figure>
+
+        <!-- شرایط تحویل و ارسال -->
+        <section class="contact-delivery" aria-label="شرایط تحویل و ارسال">
+          <div class="contact-delivery__card">
+            <span class="contact-delivery__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9.5l9-5.5 9 5.5V20"/><path d="M8 20v-6h8v6"/></svg>
+            </span>
+            <h2 class="contact-delivery__title">تحویل حضوری در انبار</h2>
+            <p class="contact-delivery__text">
+              مشتریان و رانندگان معرفی‌شده می‌توانند پس از هماهنگی تلفنی یا واتساپ،
+              ورق‌ها را مستقیم از انبار خاوران تحویل بگیرند.
+            </p>
           </div>
 
-          <div class="card">
-            <h2>تلفن و واتساپ</h2>
-            <p><a class="num" href="tel:+982133900000" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</a></p>
-            <p class="muted"><a href="https://wa.me/982133900000" target="_blank" rel="noopener">ارتباط در واتساپ چوب‌آرا</a></p>
+          <div class="contact-delivery__card">
+            <span class="contact-delivery__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+            </span>
+            <h2 class="contact-delivery__title">ارسال به تهران و حومه</h2>
+            <p class="contact-delivery__text">
+              هماهنگی ارسال ایمن با نیسان و خاور برای سفارش‌های تک‌ورق و پالتی
+              به سراسر تهران، کرج و شهرک‌های صنعتی اطراف.
+            </p>
+          </div>
+        </section>
+
+        <!-- فرم درخواست تماس سریع -->
+        <form class="contact-form" id="contact-callback-form">
+          <div class="contact-form__head">
+            <h2 class="contact-form__title">درخواست تماس کارشناس فروش</h2>
+            <p class="contact-form__note">شماره خود را بگذارید تا در کوتاه‌ترین زمان با شما تماس بگیریم.</p>
           </div>
 
-          <div class="card">
-            <h2>ساعت کاری</h2>
-            <p>شنبه تا پنجشنبه، ۸ تا ۱۸</p>
-            <p class="muted">پیش از مراجعه، موجودی را تلفنی تأیید کنید.</p>
-          </div>
-        </div>
+          <label class="field">
+            <span class="field__label">نام یا نام کارگاه</span>
+            <input class="input" type="text" name="name" required placeholder="مثلاً: کارگاه دکوراسیون البرز">
+          </label>
 
-        <div class="enquiry">
-          <h2>برای استعلام چه چیزی آماده کنیم؟</h2>
-          <p class="muted">
-            هر چه این موارد را دقیق‌تر بگویید، پاسخ سریع‌تر و قیمت دقیق‌تر می‌شود:
-          </p>
-          <ul class="enquiry__list">
-            <li>نام محصول و گروه آن (مثلاً MDF ملامینه، هایگلاس، نئوپان).</li>
-            <li>ضخامت و ابعاد ورق.</li>
-            <li>رنگ یا طرح، در صورت مشخص بودن.</li>
-            <li>مقدار مورد نیاز و واحد آن (ورق، بسته، پالت).</li>
-            <li>مقصد تحویل، برای برآورد هزینه ارسال.</li>
-          </ul>
-          <p class="muted">
-            سفارش عمده و پالتی، با شرایط قیمت و حمل جداگانه انجام می‌شود.
-          </p>
-        </div>
+          <label class="field">
+            <span class="field__label">شماره تماس</span>
+            <input class="input input--num" type="tel" name="phone" dir="ltr" required placeholder="0912 000 0000">
+          </label>
 
-        <div class="enquiry enquiry--pending">
-          <h2>لیست استعلام من</h2>
-          <p>
-            ورق‌های مورد نظر را از کاتالوگ به لیست استعلام اضافه کنید؛ سپس با دکمه
-            «لیست استعلام من» در هدر، فهرست را ببینید و برای تأیید قیمت روز با
-            شماره واتساپ بالا ارسال کنید.
+          <label class="field">
+            <span class="field__label">پیام یا نوع ورق مورد نیاز (اختیاری)</span>
+            <textarea class="textarea" name="message" rows="3" placeholder="مثلاً: استعلام قیمت ۳۰ ورق MDF خام ۱۸ میل پاک‌چوب..."></textarea>
+          </label>
+
+          <button class="contact-form__submit" type="submit">ثبت درخواست تماس</button>
+
+          <p class="contact-form__success" id="contact-form-success" hidden>
+            درخواست شما ثبت شد؛ همکاران فروش چوب‌آرا به‌زودی با شما تماس می‌گیرند.
           </p>
-        </div>
+        </form>
+
       </div>
-    </section>
+    </div>
   </main>
 
   <!-- فوتر مشترک: با assets/js/components/site-footer.js تزریق می‌شود -->
