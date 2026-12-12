@@ -20,7 +20,7 @@
 
   if (!product) {
     var main = document.querySelector('.product-detail');
-    var actionBar = document.querySelector('.product-detail__action-bar');
+    var actionBar = document.querySelector('.product-detail__purchase');
     if (main) {
       main.innerHTML =
         '<section class="product-detail__not-found">' +
@@ -80,6 +80,8 @@
   var specsSizeEl = document.querySelector('[data-detail-spec-size]');
   var specsThicknessEl = document.querySelector('[data-detail-spec-thickness]');
   var specsDeliveryEl = document.querySelector('[data-detail-spec-delivery]');
+  var breadcrumbCategoryEl = document.querySelector('[data-detail-breadcrumb-category]');
+  var breadcrumbTitleEl = document.querySelector('[data-detail-breadcrumb-title]');
   var quantityEl = document.querySelector('[data-detail-quantity]');
   var decrementEl = document.querySelector('[data-detail-quantity-decrement]');
 
@@ -179,6 +181,7 @@
 
     if (skuEl) skuEl.textContent = sku || product.id.toUpperCase();
     if (titleEl) titleEl.textContent = title;
+    if (breadcrumbTitleEl) breadcrumbTitleEl.textContent = title;
     if (sizeLabelEl) {
       sizeLabelEl.textContent = toFa(thickness) + ' میل (' + size + ')';
     }
@@ -393,6 +396,7 @@
 
   if (brandEl) brandEl.textContent = product.brand;
   if (categoryEl) categoryEl.textContent = category ? category.title : '';
+  if (breadcrumbCategoryEl) breadcrumbCategoryEl.textContent = category ? category.title : '';
   if (descriptionEl) descriptionEl.textContent = detail.description || product.desc;
   if (availabilityEl) {
     availabilityEl.textContent = detail.availability || (status && status.label) || product.delivery;

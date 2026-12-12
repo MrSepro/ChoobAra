@@ -44,62 +44,97 @@
 
   <main id="main" class="product-detail">
     <div class="product-detail__topline">
-      <a class="product-detail__back" href="pages/products/">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
-        <span>بازگشت به کاتالوگ</span>
-      </a>
-      <p class="product-detail__sku">کد: <b data-detail-sku dir="ltr">PK-MDF-18</b></p>
+      <div class="product-detail__trail">
+        <a class="product-detail__back" href="pages/products/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+          <span>بازگشت به کاتالوگ</span>
+        </a>
+        <nav class="product-detail__breadcrumb" aria-label="مسیر صفحه">
+          <a href="./">صفحه اصلی</a>
+          <span aria-hidden="true">/</span>
+          <a href="pages/products/" data-detail-breadcrumb-category>MDF خام و ملامینه</a>
+          <span aria-hidden="true">/</span>
+          <span class="product-detail__breadcrumb-current" data-detail-breadcrumb-title>MDF خام ۱۸ میل استاندارد</span>
+        </nav>
+      </div>
+      <p class="product-detail__sku">کد محصول: <b data-detail-sku dir="ltr">PK-MDF-18</b></p>
     </div>
 
-    <section class="product-detail__gallery" aria-label="تصاویر محصول">
-      <div class="product-detail__hero">
-        <img
-          data-detail-main-image
-          src="assets/img/mdf-raw-18.jpg"
-          alt="ورق MDF خام ۱۸ میل استاندارد"
-          width="1184"
-          height="880"
-          fetchpriority="high">
-        <span class="product-detail__availability">
-          <span class="product-detail__availability-dot" aria-hidden="true"></span>
-          <span data-detail-availability>موجود در انبار خاوران</span>
-        </span>
-      </div>
-      <div class="product-detail__thumbnails" data-detail-thumbnails role="group" aria-label="انتخاب تصویر محصول"></div>
-    </section>
-
-    <section class="product-detail__intro" aria-labelledby="product-detail-title">
-      <div class="product-detail__eyebrow">
-        <div class="product-detail__category">
-          <span data-detail-brand>پاک‌چوب</span>
-          <span aria-hidden="true">·</span>
-          <span data-detail-category>MDF خام و ملامینه</span>
+    <div class="product-detail__layout">
+      <section class="product-detail__gallery" aria-label="تصاویر محصول">
+        <div class="product-detail__hero">
+          <img
+            data-detail-main-image
+            src="assets/img/mdf-raw-18.jpg"
+            alt="ورق MDF خام ۱۸ میل استاندارد"
+            width="1184"
+            height="880"
+            fetchpriority="high">
+          <span class="product-detail__availability">
+            <span class="product-detail__availability-dot" aria-hidden="true"></span>
+            <span data-detail-availability>موجود در انبار خاوران</span>
+          </span>
         </div>
-        <span class="product-detail__full-sheet">فروش ورق کامل</span>
-      </div>
-      <h1 id="product-detail-title" data-detail-title>MDF خام ۱۸ میل استاندارد</h1>
-      <p class="product-detail__description" data-detail-description>
-        مغزی متراکم و یکنواخت مناسب برای تولید کابینت، بدنه و پروژه‌های دکوراسیون داخلی.
-      </p>
-    </section>
+        <div class="product-detail__thumbnails" data-detail-thumbnails role="group" aria-label="انتخاب تصویر محصول"></div>
+      </section>
 
-    <section class="product-detail__options" aria-label="انتخاب مشخصات ورق" data-detail-options>
-      <div class="product-detail__option-group">
-        <div class="product-detail__option-heading">
-          <h2>ضخامت ورق</h2>
-          <span class="product-detail__selected" data-detail-size-label aria-live="polite">۱۸ میل (۱۸۳×۳۶۶)</span>
+      <section class="product-detail__panel" aria-label="اطلاعات و سفارش ورق">
+        <div class="product-detail__intro">
+          <div class="product-detail__eyebrow">
+            <div class="product-detail__category">
+              <span data-detail-brand>پاک‌چوب</span>
+              <span aria-hidden="true">·</span>
+              <span data-detail-category>MDF خام و ملامینه</span>
+            </div>
+            <span class="product-detail__full-sheet">فروش ورق کامل</span>
+          </div>
+          <h1 id="product-detail-title" data-detail-title>MDF خام ۱۸ میل استاندارد</h1>
+          <p class="product-detail__description" data-detail-description>
+            مغزی متراکم و یکنواخت مناسب برای تولید کابینت، بدنه و پروژه‌های دکوراسیون داخلی.
+          </p>
         </div>
-        <div class="product-detail__thickness-options" data-detail-thicknesses role="group" aria-label="ضخامت ورق"></div>
-      </div>
 
-      <div class="product-detail__option-group">
-        <div class="product-detail__option-heading">
-          <h2>روکش و ظاهر سطح</h2>
-          <span class="product-detail__selected" data-detail-finish-label aria-live="polite">خام استاندارد</span>
+        <section class="product-detail__options" aria-label="انتخاب مشخصات ورق" data-detail-options>
+          <div class="product-detail__option-group">
+            <div class="product-detail__option-heading">
+              <h2>ضخامت ورق</h2>
+              <span class="product-detail__selected" data-detail-size-label aria-live="polite">۱۸ میل (۱۸۳×۳۶۶)</span>
+            </div>
+            <div class="product-detail__thickness-options" data-detail-thicknesses role="group" aria-label="ضخامت ورق"></div>
+          </div>
+
+          <div class="product-detail__option-group">
+            <div class="product-detail__option-heading">
+              <h2>روکش و ظاهر سطح</h2>
+              <span class="product-detail__selected" data-detail-finish-label aria-live="polite">خام استاندارد</span>
+            </div>
+            <div class="product-detail__finish-options" data-detail-finishes role="group" aria-label="روکش و ظاهر سطح"></div>
+          </div>
+        </section>
+
+        <div class="product-detail__purchase">
+          <div class="product-detail__quantity" role="group" aria-label="تعداد ورق">
+            <button type="button" data-detail-quantity-increment aria-label="افزایش تعداد ورق">+</button>
+            <output data-detail-quantity aria-live="polite">۱ ورق</output>
+            <button type="button" data-detail-quantity-decrement aria-label="کاهش تعداد ورق" disabled>−</button>
+          </div>
+          <button class="product-detail__add" type="button" data-detail-add>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>افزودن به لیست استعلام</span>
+          </button>
         </div>
-        <div class="product-detail__finish-options" data-detail-finishes role="group" aria-label="روکش و ظاهر سطح"></div>
-      </div>
-    </section>
+
+        <section class="product-detail__delivery" aria-label="شرایط تحویل">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+          <div>
+            <h2 data-detail-delivery-title>بارگیری فوری از انبار خاوران</h2>
+            <p data-detail-delivery-note>
+              امکان تحویل حضوری یا هماهنگی ارسال با نیسان و خاور به تهران و حومه پس از تأیید استعلام.
+            </p>
+          </div>
+        </section>
+      </section>
+    </div>
 
     <section class="product-detail__specs" aria-label="مشخصات فنی ورق">
       <button
@@ -138,35 +173,14 @@
       </div>
     </section>
 
-    <section class="product-detail__delivery" aria-label="شرایط تحویل">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
-      <div>
-        <h2 data-detail-delivery-title>بارگیری فوری از انبار خاوران</h2>
-        <p data-detail-delivery-note>
-          امکان تحویل حضوری یا هماهنگی ارسال با نیسان و خاور به تهران و حومه پس از تأیید استعلام.
-        </p>
-      </div>
-    </section>
-
     <section class="product-detail__related" aria-labelledby="product-detail-related-title">
-      <h2 id="product-detail-related-title">ورق‌های مکمل پرکاربرد</h2>
+      <div class="product-detail__related-head">
+        <h2 id="product-detail-related-title">ورق‌های مکمل پرکاربرد</h2>
+        <a class="product-detail__related-all" href="pages/products/">مشاهده همه ورق‌ها ←</a>
+      </div>
       <div class="product-detail__related-list" data-detail-related></div>
     </section>
   </main>
-
-  <div class="product-detail__action-bar">
-    <div class="product-detail__action-inner">
-      <div class="product-detail__quantity" role="group" aria-label="تعداد ورق">
-        <button type="button" data-detail-quantity-increment aria-label="افزایش تعداد ورق">+</button>
-        <output data-detail-quantity aria-live="polite">۱ ورق</output>
-        <button type="button" data-detail-quantity-decrement aria-label="کاهش تعداد ورق" disabled>−</button>
-      </div>
-      <button class="product-detail__add" type="button" data-detail-add>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span>افزودن به لیست استعلام</span>
-      </button>
-    </div>
-  </div>
 
   <footer class="site-footer" data-component="site-footer">
     <noscript>
