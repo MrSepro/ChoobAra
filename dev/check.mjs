@@ -31,6 +31,13 @@ async function walk(dir) {
 
 for (const dir of SCAN_DIRS) await walk(join(ROOT, dir));
 
+// فایل‌های ریشه (index.html، home.css، home.js) هم بررسی می‌شوند.
+for (const entry of await readdir(ROOT, { withFileTypes: true })) {
+  if (entry.isFile() && EXTS.has(extname(entry.name).toLowerCase())) {
+    files.push(join(ROOT, entry.name));
+  }
+}
+
 for (const full of files) {
   const ext = extname(full).toLowerCase();
   const rel = relative(ROOT, full).replace(/\\/g, '/');

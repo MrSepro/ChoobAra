@@ -12,7 +12,7 @@
 
   /* منوی اصلی سایت — ترتیب همین آرایه، ترتیب نمایش است. */
   var NAV_LINKS = [
-    { href: window.ChoobaraUrl('/pages/home/'), label: 'صفحه اصلی', match: ['/', '/pages/home/'] },
+    { href: window.ChoobaraUrl('/'), label: 'صفحه اصلی', match: ['/'] },
     { href: window.ChoobaraUrl('/pages/products/'), label: 'کاتالوگ محصولات', match: ['/pages/products/'] },
     { href: window.ChoobaraUrl('/pages/contact/'), label: 'تماس با ما', match: ['/pages/contact/'] }
   ];
@@ -88,7 +88,8 @@
     for (var i = 0; i < matches.length; i++) {
       var target = matches[i];
       if (target === '/') {
-        if (pathname === '/') return true;
+        var root = window.ChoobaraUrl('/');
+        if (pathname === '/' || pathname === root || pathname === root + 'index.html') return true;
       } else if (pathname === target || pathname.indexOf(target) === 0) {
         return true;
       }
@@ -123,7 +124,7 @@
 
   function brand() {
     return (
-      '<a class="brand" href="' + window.ChoobaraUrl('/pages/home/') + '">' +
+      '<a class="brand" href="' + window.ChoobaraUrl('/') + '">' +
       '<img class="brand__logo" src="' + window.ChoobaraUrl('/assets/img/choobara-logo.png') + '" alt="چوب‌آرا — تأمین ورق و متریال چوبی" width="1600" height="540">' +
       '</a>'
     );
@@ -241,7 +242,7 @@
       '<aside class="drawer" id="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="منوی کامل موبایل" hidden>' +
       '<nav class="drawer__nav" aria-label="منوی موبایل">' +
       '<ul>' +
-      '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/pages/home/') + '">صفحه اصلی' + ICON.chevron + '</a></li>' +
+      '<li><a class="drawer__link" href="' + window.ChoobaraUrl('/') + '">صفحه اصلی' + ICON.chevron + '</a></li>' +
       '<li>' +
       '<button class="drawer__link drawer__link--toggle" type="button" data-drawer-cat-toggle aria-expanded="false" aria-controls="drawer-cats">' +
       '<span>گروه‌های ورق</span>' + ICON.mdf +

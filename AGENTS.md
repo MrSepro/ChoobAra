@@ -28,7 +28,7 @@
 | کار | دستور |
 | --- | --- |
 | سرور محلی | `node dev/serve.mjs` → `http://127.0.0.1:8765` |
-| بررسی سریع | `node dev/check.mjs` (سینتکس همه JS + ممنوعیت رنگ خام) |
+| بررسی سریع | `node dev/check.mjs` (سینتکس همه JS + ممنوعیت رنگ خام؛ فایل‌های ریشه را هم می‌بیند) |
 | پوش commitهای آماده | `node dev/push.mjs` (فقط پس از بازبینی و commit تغییرات) |
 
 - پروژه `package.json` و `npm` ندارد. وابستگی نصب نکن.
@@ -51,8 +51,8 @@
 
 | مسیر | مسئولیت |
 | --- | --- |
-| `index.html`, `_redirects`, `manifest.webmanifest` | ورودی ریشه، تنظیمات نصب روی موبایل و نام/آیکن اپ؛ صفحه اصلی در `pages/home/` است. `_redirects` برای هاست‌های پشتیبان، ریشه را به همان صفحه rewrite می‌کند. |
-| `pages/home/` | HTML، CSS و JS مخصوص صفحه خانه؛ دسته‌ها و محصولات منتخب را از داده مشترک می‌سازد. |
+| `index.html`, `home.css`, `home.js` | صفحه اصلی در ریشه پروژه؛ پوشه‌ای برای صفحه خانه وجود ندارد. مسیرها در این فایل نسبی و از ریشه‌اند (`assets/...`، `home.css`، `home.js`) و `<base>` ندارد. |
+| `_redirects`, `manifest.webmanifest` | تنظیمات نصب روی موبایل، نام/آیکن اپ و برگرداندن آدرس قدیمی `/pages/home/` به ریشه. |
 | `pages/products/` | HTML، CSS و JS کاتالوگ؛ جستجو و فیلترها را با query string هماهنگ می‌کند. |
 | `pages/product-detail/` | قالب مشترک HTML، CSS و JS جزئیات محصول؛ محصول بر اساس `?id=` از داده‌های `assets/js/data/products.js` پر می‌شود و variantهای MDF خام در همان داده تعریف شده‌اند. |
 | `pages/contact/` | صفحه تماس و استعلام؛ `contact.js` فعلاً منطق اختصاصی ندارد. |
@@ -68,14 +68,14 @@
 
 - هر صفحه HTML مستقل است؛ پروژه SPA نیست. ترتیب `<script>`ها مهم است: داده‌ها و کامپوننت‌ها باید پیش از `mount.js`، سپس `main.js` و اسکریپت همان صفحه بارگذاری شوند. قبل از جابه‌جایی ترتیب، وابستگی‌های همان صفحه را بررسی کن.
 - `mount.js` محتوای ثبت‌شده در `ChoobaraComponents` را در عناصر `data-component` قرار می‌دهد و رویداد `components:ready` را می‌فرستد؛ رفتارهای وابسته به هدر باید بعد از این رویداد آماده باشند.
-- صفحه‌های زیر `pages/` از `<base href="../../">` استفاده می‌کنند. برای ساخت لینک داخلی، از `ChoobaraUrl` و الگوی موجود استفاده کن تا مسیر ریشه و GitHub Pages خراب نشود.
+- صفحه‌های زیر `pages/` از `<base href="../../">` استفاده می‌کنند؛ صفحه اصلی در ریشه به `<base>` نیاز ندارد و مسیرهایش نسبی‌اند. برای ساخت لینک داخلی، از `ChoobaraUrl` و الگوی موجود استفاده کن تا مسیر ریشه و GitHub Pages خراب نشود. لینک خانه = `ChoobaraUrl('/')` و در HTML بدون JS `href="./"`.
 - ظاهر هر صفحه از توکن‌ها، قالب و اجزای مشترک به‌علاوه CSS همان صفحه تشکیل می‌شود؛ پیش از تغییر استایل، منبع درست را از این لایه‌بندی انتخاب کن.
 
 ### از نیاز تا فایل‌های مرتبط
 
 | نیاز یا رفتار | نقطه شروع بررسی |
 | --- | --- |
-| دسته‌ها و محصولات خانه | `pages/home/home.js`، سپس `pages/home/index.html` و `pages/home/home.css` |
+| دسته‌ها و محصولات خانه | `home.js`، سپس `index.html` و `home.css` در ریشه |
 | جستجو و فیلتر کاتالوگ، query string و چیپ‌ها | `pages/products/products.js`، سپس HTML و CSS همان صفحه |
 | منوی موبایل، ناوبری و هدر چسبان | `assets/js/components/site-header.js` و `assets/js/main.js`؛ استایل در `assets/css/components/site-header.css` |
 | کارت و نشان وضعیت محصول | `assets/js/components/product-card.js`، داده وضعیت در `assets/js/data/products.js` و `assets/css/components/product-card.css` |

@@ -5,7 +5,7 @@
   "description": "تأمین ورق‌های صنعتی و محصولات چوبی",
   "lang": "fa-IR",
   "dir": "rtl",
-  "start_url": "./pages/home/",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f7f6f0",

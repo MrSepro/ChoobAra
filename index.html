@@ -3,31 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>چوب‌آرا | فروش و تأمین MDF و محصولات چوبی</title>
+  <title>چوب‌آرا | تأمین ورق‌های صنعتی با قیمت روز و موجودی تأییدشده</title>
+  <link rel="canonical" href="https://mrsepro.github.io/ChoobAra/">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="چوب‌آرا">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta name="description" content="چوب‌آرا، تأمین‌کننده ورق‌های MDF خام و ملامینه، هایگلاس، فانتونی، نئوپان، تخته چندلایی و PVC در خاوران تهران؛ با برش دقیق ابعادی و استعلام قیمت روز.">
 
-  <!--
-    این فایل فقط یک «پل» است، نه صفحه اصلی.
-    صفحه اصلی در /pages/home/ است.
-    وجود این فایل باعث می‌شود سرورهای استاتیک ساده (مثل Live Server)
-    و باز کردن مستقیم فایل، آدرس / را هم بشناسند.
-    روی هاست واقعی، قاعده _redirects آدرس / را بدون تغییر آدرس نشان می‌دهد
-    و این فایل استفاده نمی‌شود.
-  -->
-  <link rel="canonical" href="https://mrsepro.github.io/ChoobAra/pages/home/">
-  <script>
-    window.location.replace(
-      window.location.hostname === 'mrsepro.github.io'
-        ? '/ChoobAra/pages/home/'
-        : './pages/home/'
-    );
-  </script>
+  <!-- تم روشن/تاریک: پیش از CSS اجرا شود تا پرش رنگ نباشد -->
+  <script src="assets/js/theme-init.js"></script>
+
+  <!-- فونت فارسی پروژه -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+
+  <!-- توکن‌های رنگ (منبع حقیقت رنگ‌ها؛ باید اول لود شود) -->
+  <link rel="stylesheet" href="assets/css/design-tokens.css">
+  <!-- قالب کلی (مشترک همه صفحات) -->
+  <link rel="stylesheet" href="assets/css/template.css">
+  <!-- ظاهر کامپوننت‌های مشترک (هدر، فوتر، کارت محصول، کشوی استعلام) -->
+  <link rel="stylesheet" href="assets/css/components.css">
+  <!-- استایل مخصوص همین صفحه -->
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <p><a href="pages/home/">رفتن به صفحه اصلی چوب‌آرا</a></p>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <!-- هدر مشترک: با assets/js/components/site-header.js تزریق می‌شود -->
+  <header class="site-header" data-component="site-header">
+    <noscript>
+      <div class="container header-main__inner">
+        <a class="brand" href="./">چوب‌آرا</a>
+        <nav aria-label="منوی اصلی">
+          <ul class="header-nav__links">
+            <li><a class="navlink" href="./">صفحه اصلی</a></li>
+            <li><a class="navlink" href="pages/products/">کاتالوگ محصولات</a></li>
+            <li><a class="navlink" href="pages/contact/">تماس با ما</a></li>
+          </ul>
+        </nav>
+      </div>
+    </noscript>
+  </header>
+
+  <main id="main">
+    <!-- بخش ۱: گروه‌های تخصصی ورق -->
+    <section class="section categories" id="categories">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">دسته‌بندی ورق‌ها</p>
+            <h1 class="section__title">گروه‌های تخصصی ورق</h1>
+            <p class="section__lead">
+              گروه ورق مورد نظر خود را انتخاب کنید تا وارد کاتالوگ کامل و فیلترهای تخصصی شوید.
+            </p>
+          </div>
+          <a class="link-arrow" href="pages/products/">مشاهده همه گروه‌ها</a>
+        </div>
+
+        <div class="category-grid" data-categories aria-label="گروه‌های محصول"></div>
+      </div>
+    </section>
+
+    <!-- بخش ۲: ورق‌های پرفروش و استعلام فوری -->
+    <section class="section section--alt" id="bestsellers">
+      <div class="container">
+        <div class="section__head section__head--line">
+          <div>
+            <p class="eyebrow">کاتالوگ محصولات و استعلام فوری</p>
+            <h2 class="section__title">ورق‌های پرفروش و آماده ارسال</h2>
+            <p class="section__lead">
+              اقلام پرمصرف انبار خاوران برای استعلام فوری؛ برای فیلتر ضخامت و برند وارد کاتالوگ کامل شوید.
+            </p>
+          </div>
+          <a class="btn btn--secondary btn--sm" href="pages/products/">مشاهده همه محصولات و فیلتر پیشرفته</a>
+        </div>
+
+        <div class="home-filters">
+          <div class="chip-row" role="group" aria-label="فیلتر سریع ضخامت" data-thickness-chips>
+            <button class="chip is-active" type="button" data-thickness="all" aria-pressed="true">همه ضخامت‌ها</button>
+            <button class="chip" type="button" data-thickness="18" aria-pressed="false">۱۸ میل</button>
+            <button class="chip" type="button" data-thickness="16" aria-pressed="false">۱۶ میل</button>
+            <button class="chip" type="button" data-thickness="8" aria-pressed="false">۸ میل</button>
+          </div>
+        </div>
+
+        <div class="product-grid product-grid--3" data-home-grid></div>
+        <p class="empty-note" data-home-empty hidden>
+          محصولی با این ترکیب فیلتر یافت نشد؛ فیلترها را به حالت همه برگردانید.
+        </p>
+      </div>
+    </section>
+
+    <!-- بخش ۳: انبار، برش دقیق و ارسال -->
+    <section class="section section--cream warehouse" id="warehouse">
+      <div class="container warehouse__inner">
+        <div class="warehouse__text">
+          <p class="eyebrow">انبار مرکزی خاوران تهران</p>
+          <h2 class="section__title">برش دقیق ابعادی و ارسال مستقیم به کارگاه شما</h2>
+          <p class="section__lead">
+            پیش از بارگیری، ضخامت و سلامت سطح ورق‌ها در انبار خاوران کنترل می‌شود و در صورت نیاز
+            برش مطابق لیست اندازه انجام و مستقیم به کارگاه یا پروژه در تهران و حومه ارسال می‌گردد.
+          </p>
+          <ul class="warehouse__features">
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+              </span>
+              <span>
+                <b>برش و CNC سفارشی</b>
+                <small>اجرای دقیق نقشه برش کارگاه</small>
+              </span>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+              </span>
+              <span>
+                <b>بارگیری ایمن و سریع</b>
+                <small>ارسال مستقیم تهران و حومه</small>
+              </span>
+            </li>
+          </ul>
+          <a class="btn btn--primary" href="https://wa.me/982133900000" target="_blank" rel="noopener">
+            استعلام لیست قیمت روز در واتساپ
+          </a>
+        </div>
+
+        <figure class="warehouse__media">
+          <img src="assets/img/warehouse-stock.jpg" alt="انبار و کارگاه برش دقیق ورق‌های MDF چوب‌آرا در خاوران" width="1392" height="752" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- بخش ۴: مزایای تأمین -->
+    <section class="section trust" aria-label="مزایای تأمین چوب‌آرا">
+      <div class="container">
+        <ul class="trust__grid">
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.5 2.5 4.8-4.9"/></svg>
+            </span>
+            <h2 class="trust__title">تأمین تضمین شده</h2>
+            <p class="trust__text">کنترل ضخامت و سلامت روکش پیش از بارگیری</p>
+          </li>
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="11" height="9" rx="2"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+            </span>
+            <h2 class="trust__title">ارسال سریع و امن</h2>
+            <p class="trust__text">بارگیری مستقیم از انبار خاوران به تهران و حومه</p>
+          </li>
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 19 19 4"/><path d="M15 4h4v4"/><path d="M5 8h7M5 14h4"/></svg>
+            </span>
+            <h2 class="trust__title">برش دقیق و CNC</h2>
+            <p class="trust__text">اجرای نقشه برش کارگاهی بدون پرت ورق</p>
+          </li>
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>
+            </span>
+            <h2 class="trust__title">قیمت‌های به‌روز</h2>
+            <p class="trust__text">اعلام قیمت لحظه‌ای عمده و خرده پیش از ثبت</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- فوتر مشترک: با assets/js/components/site-footer.js تزریق می‌شود -->
+  <footer class="site-footer" data-component="site-footer">
+    <noscript>
+      <div class="container footer__bottom">
+        <p>© چوب‌آرا — تمام حقوق محفوظ است.</p>
+        <p class="footer__tagline">تهران، خاوران</p>
+      </div>
+    </noscript>
+  </footer>
+
+  <!-- داده، کامپوننت‌ها، تزریق، اسکریپت مشترک، اسکریپت همین صفحه -->
+  <script src="assets/js/data/products.js"></script>
+  <script src="assets/js/components/site-header.js"></script>
+  <script src="assets/js/components/site-footer.js"></script>
+  <script src="assets/js/components/product-card.js"></script>
+  <script src="assets/js/components/inquiry-store.js"></script>
+  <script src="assets/js/components/inquiry-drawer.js"></script>
+  <script src="assets/js/components/mount.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

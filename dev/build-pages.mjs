@@ -63,7 +63,9 @@ async function build() {
     if (TEXT_EXTENSIONS.has(extname(relativePath).toLowerCase())) {
       const source = await readFile(sourcePath, 'utf8');
       let output = versionResources(source, buildId);
-      if (relativePath.startsWith('pages/') && extname(relativePath).toLowerCase() === '.html') {
+      const isPage =
+        relativePath === 'index.html' || relativePath.startsWith('pages/');
+      if (isPage && extname(relativePath).toLowerCase() === '.html') {
         output = addBuildCheck(output, buildId);
       }
       await writeFile(outputPath, output, 'utf8');
