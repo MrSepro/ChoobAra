@@ -189,6 +189,30 @@
   --color-hero-to: var(--palette-neutral-100);
   --color-hero-border: var(--color-border);
 
+  /* ---- هیرو صفحه اصلی، کارت معرفی و نشان‌ها ----
+     سایه‌ها و شفاف‌های سبز جنگلی/قهوه‌ای فقط همین‌جا تعریف می‌شوند. */
+  --color-hero-arc: rgba(30, 53, 42, 0.92);
+  --color-hero-arc-edge: rgba(140, 98, 57, 0.55);
+  --color-hero-shade-95: rgba(30, 53, 42, 0.95);
+  --color-hero-shade-90: rgba(30, 53, 42, 0.9);
+  --color-hero-shade-85: rgba(30, 53, 42, 0.85);
+  --color-hero-shade-65: rgba(30, 53, 42, 0.65);
+  --color-hero-shade-45: rgba(30, 53, 42, 0.45);
+  --color-hero-shade-35: rgba(30, 53, 42, 0.35);
+  --color-hero-shade-0: rgba(30, 53, 42, 0);
+  --color-hero-cta-border: rgba(247, 246, 240, 0.3);
+  --color-hero-control-bg: rgba(255, 255, 255, 0.9);
+  --color-hero-dot-idle: rgba(255, 255, 255, 0.6);
+  --color-hero-dot-active: var(--color-accent);
+  --color-panel-glass: rgba(255, 255, 255, 0.1);
+  --color-panel-glass-border: rgba(247, 246, 240, 0.15);
+  --color-panel-cta-bg: var(--color-surface);
+  --color-panel-cta-bg-hover: var(--color-surface-cream);
+  --color-panel-cta-text: var(--color-brand);
+  --color-accent-badge-bg: var(--color-accent);
+  --color-accent-badge-text: var(--color-on-accent);
+  --color-accent-badge-dot: var(--color-on-accent);
+
   /* ---- کارت، محصول و جدول ---- */
   --color-card-bg: var(--color-surface);
   --color-card-subtle-bg: var(--color-bg);
@@ -211,6 +235,44 @@
   --color-scrim-strong: color-mix(in srgb, var(--color-forest-deep) 92%, transparent);
   --color-scrim-soft: color-mix(in srgb, var(--color-forest-deep) 55%, transparent);
   --color-live-soft: color-mix(in srgb, var(--color-live) 18%, transparent);
+
+  /* ---- ماسک محو لبه‌های نوار برندها (فقط آلفا، مستقل از تم) ---- */
+  --mask-fade-x: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+
+  /* ---- بافت کارت‌های راهنمای انتخاب ورق (بخش «کدام ورق برای چه کاری؟») ---- */
+  --guide-texture-mdf:
+    linear-gradient(125deg, rgba(190, 154, 114, 0.9), rgba(112, 82, 53, 0.95)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 10px);
+  --guide-texture-gloss: linear-gradient(135deg, #1b1918 0%, #3a3430 38%, rgba(255, 255, 255, 0.22) 48%, #262220 55%, #141211 100%);
+  --guide-texture-fantoni: repeating-linear-gradient(90deg, #8c735b 0, #8c735b 14px, #6e5945 14px, #6e5945 17px, #a38b73 17px, #a38b73 30px);
+  --guide-texture-chipboard:
+    radial-gradient(rgba(74, 52, 31, 0.35) 15%, transparent 16%) 0 0 / 10px 10px,
+    radial-gradient(rgba(255, 255, 255, 0.25) 12%, transparent 13%) 5px 5px / 10px 10px,
+    #b89c78;
+  --guide-texture-plywood: repeating-linear-gradient(180deg, #d8bc95 0, #d8bc95 10px, #7f5129 10px, #7f5129 14px, #e5cfb0 14px, #e5cfb0 24px, #5e3a1c 24px, #5e3a1c 29px);
+  --guide-texture-pvc:
+    radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 12%, transparent 13%),
+    radial-gradient(circle at 20% 45%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 9%, transparent 10%),
+    linear-gradient(135deg, #2d7d8a 0%, #1b4f59 100%);
+
+  /* ---- شیشه، سایه و متن روی کارت‌های بافت‌دار (مستقل از تم) ---- */
+  --color-guide-on: #ffffff;
+  --color-guide-on-soft: rgba(255, 255, 255, 0.86);
+  --color-guide-scrim: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.1) 100%);
+  --color-guide-scrim-soft: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%);
+  --color-guide-glass: rgba(255, 255, 255, 0.16);
+  --color-guide-glass-strong: rgba(255, 255, 255, 0.24);
+  --color-guide-glass-border: rgba(255, 255, 255, 0.24);
+  --color-guide-chip-bg: rgba(255, 255, 255, 0.15);
+  --color-guide-icon-bg: rgba(0, 0, 0, 0.4);
+  --color-guide-cta-bg: #ffffff;
+  --color-guide-cta-bg-hover: #f0e6d6;
+  --color-guide-cta-text: #2b2623;
+
+  /* ---- نوارهای امتیاز فنی در پنجره توضیحات ---- */
+  --color-guide-stat-water: #2e7d8a;
+  --color-guide-stat-scratch: var(--color-accent);
+  --color-guide-stat-cnc: var(--color-brand);
 
   /* ---- تمرکز (Focus) ---- */
   --color-focus-ring: var(--color-brand);
@@ -419,6 +481,20 @@
   --color-hero-to: #111613;
   --color-hero-border: #2a362f;
 
+  /* ---- هیرو صفحه اصلی، کارت معرفی و نشان‌ها ----
+     باکس‌های شیشه‌ای روی کارت سبز جنگلی در تم تاریک با سبز نیمه‌شفاف
+     تیره پر می‌شوند تا متن روشن خوانا بماند؛ نشان لهجه هم متن تیره می‌گیرد. */
+  --color-hero-arc-edge: rgba(216, 164, 116, 0.55);
+  --color-hero-control-bg: rgba(24, 32, 28, 0.9);
+  --color-hero-dot-active: #d8a474;
+  --color-panel-glass: rgba(30, 53, 42, 0.75);
+  --color-panel-cta-bg: #f1efe7;
+  --color-panel-cta-bg-hover: #ffffff;
+  --color-panel-cta-text: #1e352a;
+  --color-accent-badge-bg: #d8a474;
+  --color-accent-badge-text: #111613;
+  --color-accent-badge-dot: #111613;
+
   /* ---- کارت، محصول و جدول ---- */
   --color-card-bg: #18201c;
   --color-card-subtle-bg: #111613;
@@ -463,6 +539,9 @@
   --color-info-text: #9cc4dc;
   --color-info-surface: #16242e;
   --color-info-border: #36586f;
+
+  /* ---- نوارهای امتیاز فنی در تم تاریک ---- */
+  --color-guide-stat-water: #5bb6c4;
 
   /* ---- تعامل ---- */
   --interaction-primary-bg: #3d6953;

@@ -32,6 +32,14 @@
   }
 
   function render() {
+    var contact = window.CHOOBARA_CONTACT || {};
+    var api = window.ChoobaraContact || null;
+    var telHref = api ? api.telHref() : '';
+    var pendingPhone = (api && api.pendingPhoneText) || 'شماره تماس ثبت نشده است';
+    var phoneItem = telHref
+      ? '<li>' + ICON.phone + '<a class="footer__link num" href="' + telHref + '" dir="ltr">' + contact.phone + '</a></li>'
+      : '<li>' + ICON.phone + '<span class="footer__pending">' + pendingPhone + '</span></li>';
+
     return (
       '<div class="container">' +
       '<div class="footer__grid">' +
@@ -52,9 +60,9 @@
       '<div class="footer__col">' +
       '<h2 class="footer__title">انبار و ارتباط مستقیم</h2>' +
       '<ul class="footer__list footer__list--contact">' +
-      '<li>' + ICON.pin + '<span>تهران، خاوران</span></li>' +
-      '<li>' + ICON.clock + '<span>شنبه تا پنجشنبه، ۸ تا ۱۸</span></li>' +
-      '<li>' + ICON.phone + '<a class="footer__link num" href="tel:+982133900000" dir="ltr">۰۲۱-۳۳۹۰۰۰۰۰</a></li>' +
+      '<li>' + ICON.pin + '<span>' + (contact.addressShort || 'تهران، خاوران') + '</span></li>' +
+      '<li>' + ICON.clock + '<span>' + (contact.hours || 'شنبه تا پنجشنبه، ۸ تا ۱۸') + '</span></li>' +
+      phoneItem +
       '</ul>' +
       '<a class="btn btn--secondary btn--sm footer__cta" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام قیمت</a>' +
       '</div>' +

@@ -2,10 +2,11 @@
 // اجرا: node dev/check.mjs
 // ۱) سینتکس همه فایل‌های JS
 // ۲) هیچ رنگ خامی (hex/rgb/hsl) بیرون از design-tokens.css نباشد
+// ۳) یکپارچگی داده: تصاویر products.js روی دیسک باشند و group کارت‌های راهنما معتبر باشد
 // کد خروج ۱ یعنی خطا پیدا شد.
 
 import { execFileSync } from 'node:child_process';
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -60,8 +61,48 @@ for (const full of files) {
   });
 }
 
+// ۳) یکپارچگی داده‌ها در products.js
+const productsPath = join(ROOT, 'assets/js/data/products.js');
+const productsText = await readFile(productsPath, 'utf8');
+
+function dataBlock(name) {
+  const start = productsText.indexOf('var ' + name + ' = [');
+  if (start === -1) return '';
+  const end = productsText.indexOf('\n  ];', start);
+  return productsText.slice(start, end === -1 ? undefined : end);
+}
+
+const imagePaths = new Set(
+  [...productsText.matchAll(/'\/assets\/img\/[^']+'/g)].map((match) => match[0].slice(1, -1))
+);
+for (const imagePath of imagePaths) {
+  try {
+    await access(join(ROOT, imagePath));
+  } catch {
+    problems.push('assets/js/data/products.js: تصویر پیدا نشد: ' + imagePath);
+  }
+}
+
+const categoryIds = new Set(
+  [...dataBlock('categories').matchAll(/id: '([^']+)'/g)].map((match) => match[1])
+);
+const guideGroups = [...dataBlock('sheetGuides').matchAll(/group: '([^']+)'/g)].map(
+  (match) => match[1]
+);
+if (guideGroups.length === 0) {
+  problems.push('assets/js/data/products.js: sheetGuides خالی یا پیدا نشد');
+}
+for (const group of guideGroups) {
+  if (!categoryIds.has(group)) {
+    problems.push('assets/js/data/products.js: group نامعتبر در sheetGuides: ' + group);
+  }
+}
+
 if (problems.length === 0) {
-  console.log('OK — ' + files.length + ' فایل بررسی شد: سینتکس JS سالم و رنگ خامی بیرون از design-tokens.css نیست.');
+  console.log(
+    'OK — ' + files.length + ' فایل بررسی شد: سینتکس JS سالم، رنگ خامی بیرون از design-tokens.css نیست و داده‌ها (' +
+      imagePaths.size + ' تصویر، ' + guideGroups.length + ' کارت راهنما) معتبرند.'
+  );
   process.exit(0);
 }
 

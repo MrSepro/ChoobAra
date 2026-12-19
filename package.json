@@ -1,0 +1,10 @@
+{
+  "name": "choobara",
+  "private": true,
+  "scripts": {
+    "camelrun": "node dev/camelrun.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0"
+  }
+}

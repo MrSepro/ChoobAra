@@ -20,3 +20,10 @@ Desktop.ini
 
 # لاگ‌ها
 *.log
+
+# وابستگی‌های npm
+node_modules/
+
+# اسکرین‌شات‌ها و فایل مرجع موقت dev/
+dev/*.png
+dev/Test.Html

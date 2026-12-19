@@ -82,6 +82,11 @@
   margin-top: var(--space-scale-4);
 }
 
+.footer__pending {
+  color: var(--color-footer-muted);
+  font-size: var(--type-size-label-sm);
+}
+
 /* نوار باریک کپی‌رایت — تنها بخش سبز تیره فوتر */
 .footer__strip {
   margin-top: var(--space-scale-8);

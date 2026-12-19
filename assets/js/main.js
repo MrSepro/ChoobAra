@@ -165,6 +165,140 @@ function bindCategoryMenu() {
   });
 }
 
+/* ---------- جستجوی زنده در هدر ----------
+   نتایج هم‌زمان با تایپ زیر کادر جستجو نشان داده می‌شوند.
+   ارسال فرم همان مسیر قبلی (کاتالوگ با پارامتر q) را می‌رود. */
+function bindHeaderSearch() {
+  var forms = document.querySelectorAll('[data-search-form]');
+  if (!forms.length) return;
+
+  var data = window.CHOOBARA_DATA || {};
+  var products = data.products || [];
+  var cats = data.categories || [];
+  var LIMIT = 5;
+
+  function groupTitle(id) {
+    var found = cats.filter(function (cat) {
+      return cat.id === id;
+    })[0];
+    return found ? found.title : '';
+  }
+
+  function detailUrl(id) {
+    return window.ChoobaraUrl('/pages/product-detail/?id=' + encodeURIComponent(id));
+  }
+
+  function catalogUrl(query) {
+    return window.ChoobaraUrl('/pages/products/?q=' + encodeURIComponent(query));
+  }
+
+  forms.forEach(function (form) {
+    if (form.dataset.searchBound === 'true') return;
+
+    var input = form.querySelector('.search__input');
+    var panel = form.querySelector('[data-search-results]');
+    if (!input || !panel) return;
+    form.dataset.searchBound = 'true';
+    var timer = null;
+
+    function close() {
+      panel.hidden = true;
+      panel.innerHTML = '';
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    function buildRow(product) {
+      var link = document.createElement('a');
+      link.className = 'search-result';
+      link.href = detailUrl(product.id);
+
+      var img = document.createElement('img');
+      img.className = 'search-result__img';
+      img.src = product.image;
+      img.alt = '';
+      img.loading = 'lazy';
+
+      var copy = document.createElement('span');
+      copy.className = 'search-result__copy';
+      var title = document.createElement('span');
+      title.className = 'search-result__title';
+      title.textContent = product.title;
+      var meta = document.createElement('span');
+      meta.className = 'search-result__meta';
+      meta.textContent = product.brand + ' · ' + groupTitle(product.group);
+      copy.append(title, meta);
+
+      link.append(img, copy);
+      return link;
+    }
+
+    function render() {
+      var query = input.value.trim();
+      if (!query) {
+        close();
+        return;
+      }
+
+      var needle = query.toLowerCase();
+      var matches = products.filter(function (product) {
+        var haystack = product.title + ' ' + product.desc + ' ' + product.brand + ' ' + groupTitle(product.group);
+        return haystack.toLowerCase().indexOf(needle) !== -1;
+      });
+
+      panel.innerHTML = '';
+
+      if (matches.length) {
+        var head = document.createElement('p');
+        head.className = 'search-result__head';
+        head.textContent = window.ChoobaraToFa(matches.length) + ' نتیجه برای «' + query + '»';
+        panel.appendChild(head);
+        matches.slice(0, LIMIT).forEach(function (product) {
+          panel.appendChild(buildRow(product));
+        });
+      } else {
+        var empty = document.createElement('p');
+        empty.className = 'search-result__empty';
+        empty.textContent = 'محصولی با «' + query + '» پیدا نشد.';
+        panel.appendChild(empty);
+      }
+
+      var all = document.createElement('a');
+      all.className = 'search-result__all';
+      all.href = catalogUrl(query);
+      all.textContent = matches.length ? 'همه نتایج جستجو' : 'دیدن همه ورق‌ها';
+      panel.appendChild(all);
+
+      panel.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    input.addEventListener('input', function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(render, 120);
+    });
+
+    input.addEventListener('focus', function () {
+      if (input.value.trim()) render();
+    });
+
+    form.addEventListener('submit', function () {
+      window.clearTimeout(timer);
+      close();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!panel.hidden && !form.contains(event.target)) close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !panel.hidden) {
+        close();
+        input.focus();
+      }
+    });
+  });
+}
+
 /* ---------- هدر چسبان (بدون پرش) ----------
    جمع‌شدن ارتفاع هدر با هیسترزیس انجام می‌شود، نه یک آستانه:
      - فقط وقتی scrollY > 180 می‌شود هدر جمع می‌شود.
@@ -363,6 +497,7 @@ function bindYear() {
 function init() {
   bindMobileNav();
   bindCategoryMenu();
+  bindHeaderSearch();
   bindStickyHeader();
   bindInquiryButtons();
   bindThemeToggle();

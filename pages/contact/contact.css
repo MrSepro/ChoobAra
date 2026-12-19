@@ -126,6 +126,23 @@
   border-color: var(--color-brand);
 }
 
+.contact-row--pending,
+.contact-row--pending:hover {
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+.contact-row--pending .contact-row__value {
+  color: var(--color-muted);
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-medium);
+  white-space: normal;
+}
+
+.contact-row--pending .contact-row__action {
+  display: none;
+}
+
 .contact-row__main {
   display: flex;
   align-items: center;
@@ -436,19 +453,176 @@
   transform: scale(0.98);
 }
 
-.contact-form__success {
-  padding: var(--space-scale-2);
+/* ---------- لیست استعلام داخل فرم ---------- */
+.contact-inquiry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-scale-2);
+  padding: var(--space-scale-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-scale-lg);
+  background-color: var(--color-bg);
+}
+
+.contact-inquiry__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-scale-1);
+}
+
+.contact-inquiry__empty-title {
+  font-size: var(--type-size-label-lg);
+  font-weight: var(--type-weight-semibold);
+}
+
+.contact-inquiry__empty-text {
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
+  line-height: var(--type-line-body);
+}
+
+.contact-inquiry__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-scale-2);
+}
+
+.contact-inquiry__title {
+  font-size: var(--type-size-label-lg);
+  font-weight: var(--type-weight-semibold);
+}
+
+.contact-inquiry__total {
+  color: var(--color-brand);
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-semibold);
+  white-space: nowrap;
+}
+
+.contact-inquiry__qty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-scale-1);
+  margin-top: var(--space-scale-1);
+}
+
+.contact-inquiry__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-scale-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--type-size-title-md);
+  line-height: 1;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.contact-inquiry__step:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.contact-inquiry__count {
+  min-width: 1.75rem;
+  text-align: center;
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-semibold);
+}
+
+.contact-inquiry__unit {
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
+}
+
+.contact-inquiry__remove {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.contact-inquiry__clear {
+  align-self: flex-start;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
+}
+
+.contact-inquiry__clear:hover {
+  color: var(--color-error-text);
+}
+
+/* ---------- نتیجه ساخت درخواست ---------- */
+.contact-form__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-scale-2);
+  padding: var(--space-scale-3);
   border: 1px solid var(--color-brand);
   border-radius: var(--radius-scale-lg);
   background-color: var(--color-surface-alt);
-  color: var(--color-brand);
-  font-size: var(--type-size-label-sm);
-  font-weight: var(--type-weight-medium);
-  text-align: center;
 }
 
-.contact-form__success[hidden] {
+.contact-form__result[hidden] {
   display: none;
+}
+
+.contact-form__result-title {
+  color: var(--color-brand);
+  font-size: var(--type-size-label-lg);
+  font-weight: var(--type-weight-semibold);
+}
+
+.contact-form__result-note {
+  color: var(--color-text);
+  font-size: var(--type-size-label-sm);
+  line-height: var(--type-line-body);
+}
+
+.contact-form__preview {
+  width: 100%;
+  min-height: 9rem;
+  padding: var(--space-scale-2) var(--space-scale-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-scale-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--type-size-label-sm);
+  line-height: var(--type-line-body);
+  resize: vertical;
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-scale-2);
+}
+
+.contact-form__actions .contact-form__submit {
+  flex: 1 1 11rem;
+}
+
+.contact-form__whatsapp {
+  flex: 1 1 11rem;
+  justify-content: center;
+  min-height: 2.75rem;
+}
+
+.contact-form__whatsapp[hidden] {
+  display: none;
+}
+
+.contact-form__feedback {
+  min-height: 1.25rem;
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
 }
 
 /* ---------- دسکتاپ ---------- */
@@ -594,7 +768,8 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-row,
   .contact-warehouse__map,
-  .contact-form__submit {
+  .contact-form__submit,
+  .contact-inquiry__step {
     transition: none;
   }
 }

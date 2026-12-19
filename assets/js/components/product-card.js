@@ -64,9 +64,68 @@
     );
   }
 
+  /* کارت نمونه متریال ویترین خانه: قاب کرم، تصویر مربع، نشان وضعیت،
+     نشان ضخامت تیره و دکمه تمام‌عرض استعلام. منطق تعداد همان است. */
+  function swatch(product, opts) {
+    var heading = opts.heading || 'h3';
+    var disabled = product.status === 'unavailable';
+    var detailsHref = opts.detailsHref || (
+      window.ChoobaraUrl
+        ? window.ChoobaraUrl('/pages/product-detail/?id=' + encodeURIComponent(product.id))
+        : ''
+    );
+
+    return (
+      '<article class="pcard pcard--swatch' +
+      (disabled ? ' pcard--disabled' : '') +
+      '" id="' +
+      product.id +
+      '" data-status="' +
+      product.status +
+      '">' +
+      (detailsHref
+        ? '<a class="pcard__detail-link" href="' + detailsHref + '" aria-label="مشاهده جزئیات ' +
+          product.title + '"></a>'
+        : '') +
+      '<div class="pcard__frame">' +
+      '<div class="pcard__media">' +
+      '<img src="' +
+      product.image +
+      '" alt="' +
+      product.alt +
+      '" width="1184" height="880" loading="lazy" decoding="async">' +
+      badge(product.status) +
+      '<span class="pcard__thickness num">' +
+      toFa(product.thickness) +
+      ' میل</span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="pcard__body">' +
+      '<div class="pcard__meta">' +
+      '<span class="pcard__brand">' +
+      product.brand +
+      '</span>' +
+      '<span class="pcard__spec num">' +
+      product.size +
+      '</span>' +
+      '</div>' +
+      '<' +
+      heading +
+      ' class="pcard__title">' +
+      product.title +
+      '</' +
+      heading +
+      '>' +
+      action(product, false) +
+      '</div>' +
+      '</article>'
+    );
+  }
+
   /* حالت فشرده برای موبایل: توضیحات کوتاه‌تر، بدون ردیف برند */
   function render(product, options) {
     var opts = options || {};
+    if (opts.swatch === true) return swatch(product, opts);
     var compact = opts.compact === true;
     var catalog = opts.catalog === true;
     var heading = opts.heading || 'h3';
