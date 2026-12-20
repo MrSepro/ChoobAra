@@ -11,9 +11,7 @@
   if (!data) return;
 
   var categoriesEl = document.querySelector('[data-categories]');
-  var thicknessEl = document.querySelector('[data-thicknesses]');
   var gridEl = document.querySelector('[data-home-grid]');
-  var guideEl = document.querySelector('[data-guide]');
   var brandsEl = document.querySelector('[data-brands]');
 
   function toFa(value) {
@@ -23,28 +21,22 @@
   /* ---------- اسلایدر هیرو ---------- */
   var heroSlides = [
     {
-      img: window.ChoobaraUrl('/assets/img/hero-panels-showcase.jpg'),
-      alt: 'نمایش لبه‌ها و روکش ورق‌های MDF، هایگلاس و فانتونی چوب‌آرا',
       badge: 'چوب‌آرا · مرجع متریال و ورق',
       title: 'تنوع بی‌نظیر ورق‌ها در یک نگاه',
       desc: 'تأمین بی‌واسطه MDF خام و ملامینه، هایگلاس، فانتونی و PVC با ضخامت‌های استاندارد و ارسال مستقیم از انبار خاوران.',
       descShort: 'تأمین بی‌واسطه MDF، هایگلاس، فانتونی و PVC با ارسال مستقیم از انبار خاوران.'
     },
     {
-      img: window.ChoobaraUrl('/assets/img/cat-fantoni.jpg'),
-      alt: 'کلکسیون جدید ورق فانتونی و هایگلاس',
-      badge: 'بار جدید انبار خاوران',
-      title: 'رسید بار جدید ورق‌های فانتونی و هایگلاس سوپرمات',
-      desc: 'طرح‌های معماری، بتن و چوب طبیعی ۱۸ میل با روکش ضدخش آماده استعلام و بارگیری فوری در روز.',
-      descShort: 'طرح‌های معماری، بتن و چوب طبیعی ۱۸ میل آماده استعلام و بارگیری فوری.'
+      badge: 'موجودی تأییدشده انبار',
+      title: 'همه ورق‌ها را از نزدیک در انبار ببینید',
+      desc: 'MDF خام و ملامینه، هایگلاس، فانتونی، نئوپان و تخته چندلایی را در نمایشگاه خاوران ببینید و همان روز استعلام قیمت بگیرید.',
+      descShort: 'ورق‌های متنوع را در نمایشگاه خاوران ببینید و همان روز استعلام بگیرید.'
     },
     {
-      img: window.ChoobaraUrl('/assets/img/about-warehouse.jpg'),
-      alt: 'ارسال هماهنگ سفارشات عمده و خرده چوب‌آرا',
-      badge: 'رویداد ارسال تهران و حومه',
-      title: 'بارگیری و ارسال هماهنگ با نیسان و خاور در همان روز',
-      desc: 'سفارش‌های تأییدشده تا ساعت ۱۴ همان روز از انبار خاوران به کارگاه یا محل پروژه ارسال می‌شوند.',
-      descShort: 'سفارش‌های تأییدشده تا ساعت ۱۴ همان روز از انبار خاوران ارسال می‌شوند.'
+      badge: 'کلکسیون جدید ورق‌های رنگی',
+      title: 'از چوب طبیعی تا رنگ‌های سبز و خنثی',
+      desc: 'ورق‌های فانتونی، هایگلاس و PVC با طرح‌ها و رنگ‌بندی متنوع، روکش ضدخش و ضخامت‌های استاندارد آماده بارگیری.',
+      descShort: 'طرح‌ها و رنگ‌های متنوع فانتونی، هایگلاس و PVC آماده بارگیری.'
     }
   ];
 
@@ -52,7 +44,8 @@
     var hero = document.querySelector('[data-hero]');
     if (!hero) return;
 
-    var img = hero.querySelector('[data-hero-img]');
+    var slides = hero.querySelectorAll('[data-hero-slide]');
+    var copy = hero.querySelector('.hero__copy');
     var badge = hero.querySelector('[data-hero-badge]');
     var title = hero.querySelector('[data-hero-title]');
     var descFull = hero.querySelector('[data-hero-desc-full]');
@@ -61,19 +54,41 @@
     var prev = hero.querySelector('[data-hero-prev]');
     var next = hero.querySelector('[data-hero-next]');
     var index = 0;
+    var timer = null;
+    var paused = false;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var INTERVAL = 6000;
 
-    function render(nextIndex) {
-      index = (nextIndex + heroSlides.length) % heroSlides.length;
+    function restartTimer() {
+      window.clearInterval(timer);
+      timer = null;
+      if (paused || reduced.matches) return;
+      timer = window.setInterval(function () {
+        if (!document.hidden) render(index + 1, true);
+      }, INTERVAL);
+    }
+
+    function render(nextIndex, animate) {
+      index = (nextIndex + slides.length) % slides.length;
       var slide = heroSlides[index];
 
-      if (img) {
-        img.src = slide.img;
-        img.alt = slide.alt;
-      }
+      slides.forEach(function (img, i) {
+        var active = i === index;
+        img.classList.toggle('is-active', active);
+        if (active) img.removeAttribute('aria-hidden');
+        else img.setAttribute('aria-hidden', 'true');
+      });
+
       if (badge) badge.textContent = slide.badge;
       if (title) title.textContent = slide.title;
       if (descFull) descFull.textContent = slide.desc;
       if (descShort) descShort.textContent = slide.descShort;
+
+      if (copy && animate !== false && !reduced.matches) {
+        copy.classList.remove('is-entering');
+        void copy.offsetWidth;
+        copy.classList.add('is-entering');
+      }
 
       dots.forEach(function (dot, i) {
         var active = i === index;
@@ -83,22 +98,66 @@
       });
     }
 
+    function go(nextIndex) {
+      render(nextIndex, true);
+      restartTimer();
+    }
+
     if (prev) {
       prev.addEventListener('click', function () {
-        render(index - 1);
+        go(index - 1);
       });
     }
     if (next) {
       next.addEventListener('click', function () {
-        render(index + 1);
+        go(index + 1);
       });
     }
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
         var target = Number(dot.getAttribute('data-hero-dot'));
-        if (!isNaN(target)) render(target);
+        if (!isNaN(target)) go(target);
       });
     });
+
+    hero.addEventListener('mouseenter', function () {
+      paused = true;
+      window.clearInterval(timer);
+      timer = null;
+    });
+    hero.addEventListener('mouseleave', function () {
+      paused = false;
+      restartTimer();
+    });
+    hero.addEventListener('focusin', function () {
+      paused = true;
+      window.clearInterval(timer);
+      timer = null;
+    });
+    hero.addEventListener('focusout', function () {
+      if (!hero.matches(':hover')) {
+        paused = false;
+        restartTimer();
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        window.clearInterval(timer);
+        timer = null;
+      } else {
+        restartTimer();
+      }
+    });
+
+    if (reduced.addEventListener) {
+      reduced.addEventListener('change', restartTimer);
+    } else if (reduced.addListener) {
+      reduced.addListener(restartTimer);
+    }
+
+    render(0, false);
+    restartTimer();
   }
 
   /* ---------- کاشی‌های دسته‌بندی تخصصی ورق و تخته ---------- */
@@ -111,12 +170,13 @@
       '<a class="category-tile" id="cat-' + cat.id + '" href="' + window.ChoobaraUrl('/pages/products/?group=' + cat.id) + '">' +
       '<span class="category-tile__media">' +
       '<img src="' + cat.image + '" alt="' + cat.alt + '" width="800" height="600" loading="lazy" decoding="async">' +
-      '<span class="category-tile__scrim" aria-hidden="true"></span>' +
-      '<span class="category-tile__label num">' + cat.tileLabel + '</span>' +
       '</span>' +
+      '<span class="category-tile__overlay">' +
+      '<span class="category-tile__label num">' + cat.tileLabel + '</span>' +
       '<span class="category-tile__bar">' +
       '<span class="category-tile__title">' + (cat.tileTitle || cat.title) + '</span>' +
       TILE_ARROW +
+      '</span>' +
       '</span>' +
       '</a>'
     );
@@ -125,150 +185,6 @@
   function renderCategories() {
     if (!categoriesEl) return;
     categoriesEl.innerHTML = data.categories.map(categoryTile).join('');
-  }
-
-  /* ---------- دسترسی سریع بر اساس ضخامت ---------- */
-  function renderThicknesses() {
-    if (!thicknessEl) return;
-    var list = data.thicknesses || [];
-    thicknessEl.innerHTML = list
-      .map(function (value) {
-        return (
-          '<a class="thickness-chip num" href="' +
-          window.ChoobaraUrl('/pages/products/?thickness=' + value) +
-          '">' +
-          toFa(value) +
-          ' میل</a>'
-        );
-      })
-      .join('');
-  }
-
-  /* ---------- راهنمای انتخاب ورق: کارت‌های بنتو + پنجره توضیحات ---------- */
-  var GUIDE_ARROW =
-    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-    '<path d="m14 6-6 6 6 6"/></svg>';
-
-  function guideTags(tags) {
-    return (tags || [])
-      .map(function (tag) {
-        return '<span class="guide-card__tag">' + tag + '</span>';
-      })
-      .join('');
-  }
-
-  function guideCard(guide) {
-    return (
-      '<button type="button" class="guide-card' + (guide.large ? ' guide-card--large' : '') +
-      ' guide-card--' + guide.texture + '" data-sheet="' + guide.id + '" aria-haspopup="dialog">' +
-      '<span class="guide-card__bg" aria-hidden="true"></span>' +
-      '<span class="guide-card__scrim" aria-hidden="true"></span>' +
-      '<span class="guide-card__content">' +
-      '<span class="guide-card__top">' +
-      (guide.badge ? '<span class="guide-card__badge">' + guide.badge + '</span>' : '') +
-      '<span class="guide-card__thickness num">' + guide.thickness + '</span>' +
-      '</span>' +
-      '<span class="guide-card__bottom">' +
-      '<span class="guide-card__text">' +
-      '<span class="guide-card__title">' + guide.title + '</span>' +
-      '<span class="guide-card__desc">' + guide.cardDesc + '</span>' +
-      '<span class="guide-card__tags">' + guideTags(guide.cardTags) + '</span>' +
-      '</span>' +
-      '<span class="guide-card__cta">' +
-      '<span class="guide-card__cta-label">مشاهده توضیحات و نمونه</span>' + GUIDE_ARROW +
-      '</span>' +
-      '</span>' +
-      '</span>' +
-      '</button>'
-    );
-  }
-
-  function renderSheetGuide() {
-    if (!guideEl) return;
-    guideEl.innerHTML = (data.sheetGuides || []).map(guideCard).join('');
-  }
-
-  function bindSheetModal() {
-    if (!guideEl) return;
-    var modal = document.querySelector('[data-sheet-modal]');
-    if (!modal) return;
-
-    var banner = modal.querySelector('[data-sheet-banner]');
-    var title = modal.querySelector('[data-sheet-title]');
-    var thickness = modal.querySelector('[data-sheet-thickness]');
-    var desc = modal.querySelector('[data-sheet-desc]');
-    var samples = modal.querySelector('[data-sheet-samples]');
-    var link = modal.querySelector('[data-sheet-link]');
-    var guides = data.sheetGuides || [];
-
-    function findGuide(id) {
-      for (var i = 0; i < guides.length; i++) {
-        if (guides[i].id === id) return guides[i];
-      }
-      return null;
-    }
-
-    function setStat(key, value) {
-      var valEl = modal.querySelector('[data-sheet-stat-val="' + key + '"]');
-      var barEl = modal.querySelector('[data-sheet-stat-bar="' + key + '"]');
-      if (valEl) valEl.textContent = toFa(value) + '٪';
-      if (barEl) barEl.style.width = Math.max(0, Math.min(100, value)) + '%';
-    }
-
-    function fill(guide) {
-      if (banner) banner.setAttribute('data-texture', guide.texture);
-      if (title) title.textContent = guide.title;
-      if (thickness) thickness.textContent = guide.thicknessFull || guide.thickness;
-      if (desc) desc.textContent = guide.desc;
-      if (samples) {
-        samples.innerHTML = (guide.samples || [])
-          .map(function (sample) {
-            return '<span class="sheet-modal__sample">' + sample + '</span>';
-          })
-          .join('');
-      }
-      var stats = guide.stats || {};
-      setStat('water', stats.water || 0);
-      setStat('scratch', stats.scratch || 0);
-      setStat('cnc', stats.cnc || 0);
-      if (link) link.setAttribute('href', window.ChoobaraUrl('/pages/products/?group=' + guide.group));
-    }
-
-    function openModal(guide) {
-      fill(guide);
-      if (typeof modal.showModal === 'function') modal.showModal();
-      else modal.setAttribute('open', 'open');
-      document.documentElement.classList.add('is-locked');
-    }
-
-    function closeModal() {
-      if (modal.open) {
-        if (typeof modal.close === 'function') modal.close();
-        else modal.removeAttribute('open');
-      }
-    }
-
-    guideEl.addEventListener('click', function (event) {
-      var card = event.target.closest ? event.target.closest('[data-sheet]') : null;
-      if (!card) return;
-      var guide = findGuide(card.getAttribute('data-sheet'));
-      if (guide) openModal(guide);
-    });
-
-    // کلیک بیرون کادر یا دکمه‌های بستن
-    modal.addEventListener('click', function (event) {
-      if (event.target === modal) closeModal();
-      else if (event.target.closest && event.target.closest('[data-sheet-close]')) closeModal();
-    });
-
-    // Esc برای مرورگرهایی که showModal/رویداد cancel ندارند
-    modal.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeModal();
-    });
-
-    modal.addEventListener('close', function () {
-      document.documentElement.classList.remove('is-locked');
-    });
   }
 
   /* ---------- کارت‌های نمونه متریال پرفروش ---------- */
@@ -341,7 +257,7 @@
 
     return (
       '<a class="brand-link" href="' + href + '">' +
-      mark +
+      '<span class="brand-link__disc">' + mark + '</span>' +
       '<span class="brand-link__name">' + profile.title + '</span>' +
       latin +
       '<span class="brand-link__cta">مشاهده کاتالوگ' + BRAND_CTA_ARROW + '</span>' +
@@ -429,44 +345,62 @@
       lastTime = 0;
     }
 
-    function tick(now) {
-      rafId = 0;
-      if (reduced.matches || !items.length) return;
-      if (!paused) {
-        if (!lastTime) lastTime = now;
-        var dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        var dx = speed * dt;
-        var rightMost = -Infinity;
+   function tick(now) {
+  rafId = 0;
+  if (reduced.matches || !items.length) return;
 
-        for (var i = 0; i < items.length; i++) {
-          items[i].x -= dx;
-          if (items[i].x > rightMost) rightMost = items[i].x;
-        }
+  if (!lastTime) lastTime = now;
+  var dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  var dx = speed * dt;
 
-        // آیتمی که از سمت چپ خارج شد، پشت آخرین آیتم سمت راست می‌نشیند
-        for (var j = 0; j < items.length; j++) {
-          if (items[j].x < -step) {
-            rightMost += step;
-            items[j].x = rightMost;
-          }
-        }
-        render();
-      } else {
-        lastTime = 0;
-      }
-      rafId = window.requestAnimationFrame(tick);
+  var rightMost = -Infinity;
+  for (var i = 0; i < items.length; i++) {
+    items[i].x -= dx;
+    if (items[i].x > rightMost) rightMost = items[i].x;
+  }
+
+  // جمع‌آوری خارج‌شده‌ها
+  var exiting = null;
+  for (var j = 0; j < items.length; j++) {
+    if (items[j].x < -step) {
+      if (!exiting) exiting = [];
+      exiting.push(items[j]);
     }
+  }
+
+  if (exiting) {
+    // چپ‌ترین اول ریسایکل می‌شود (FIFO درست)
+    if (exiting.length > 1) {
+      exiting.sort(function (a, b) { return a.x - b.x; });
+    }
+    for (var k = 0; k < exiting.length; k++) {
+      rightMost += step;
+      exiting[k].x = rightMost;
+    }
+  }
+
+  render();
+  rafId = window.requestAnimationFrame(tick);
+}
 
     function startTicking() {
       if (!rafId && !reduced.matches) rafId = window.requestAnimationFrame(tick);
     }
 
-    function setPaused(value) {
-      paused = value;
-      viewport.classList.toggle('is-paused', paused);
-      lastTime = 0;
+  function setPaused(value) {
+  paused = value;
+  viewport.classList.toggle('is-paused', paused);
+  lastTime = 0;
+  if (paused) {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
     }
+  } else {
+    startTicking();
+  }
+}
 
     function applyReduced() {
       if (reduced.matches) {
@@ -502,19 +436,19 @@
     if (reduced.addEventListener) reduced.addEventListener('change', applyReduced);
     else if (reduced.addListener) reduced.addListener(applyReduced);
 
-    if (window.ResizeObserver) {
-      var observer = new ResizeObserver(function () {
-        if (reduced.matches) return;
-        var metrics = readStep();
-        var width = viewport.clientWidth || window.innerWidth;
-        var needed = neededCount(width, metrics.step, profiles.length);
-        if (needed !== lastNeeded) {
-          rebuild();
-          startTicking();
-        }
-      });
-      observer.observe(viewport);
+   if (window.ResizeObserver) {
+  var observer = new ResizeObserver(function () {
+    if (reduced.matches || !profiles.length) return;
+    var metrics = readStep();
+    var width = viewport.clientWidth || window.innerWidth;
+    var needed = neededCount(width, metrics.step, profiles.length);
+    if (needed !== lastNeeded) {
+      rebuild();
+      startTicking();
     }
+  });
+  observer.observe(viewport);
+}
 
     applyReduced();
   }
@@ -525,9 +459,6 @@
 
   bindHero();
   renderCategories();
-  renderThicknesses();
   renderGrid();
-  renderSheetGuide();
-  bindSheetModal();
   renderBrands();
 })();

@@ -100,10 +100,20 @@
         id: cat.id,
         title: cat.title,
         note: cat.note,
+        thicknessLabel: cat.thicknessLabel || '',
+        image: cat.image || '',
+        alt: cat.alt || cat.title,
         count: items.length,
         items: items
       };
     });
+  }
+
+  function statusOf(key) {
+    var data = window.CHOOBARA_DATA || {};
+    var map = data.status || {};
+    var item = map[key] || map.available;
+    return item || { short: '', tone: 'live' };
   }
 
   function brand() {
@@ -161,61 +171,102 @@
     );
   }
 
-  /* مگامنوی دسته‌بندی: هر گروه یک ستون با زیرآیتم‌های همان گروه */
+  /* مگامنوی دسته‌بندی: تب‌های گروه‌ها کنار، محصولات شاخص و کارت معرفی گروه
+     برای هر تب. همه تب‌ها یک‌جا رندر می‌شوند و main.js با data-cat-tab
+     و data-cat-panel بین آن‌ها جابه‌جا می‌شود. */
   function megaMenu() {
     var cats = categories();
-    var total = cats.reduce(function (sum, cat) {
-      return sum + cat.count;
-    }, 0);
+    var MAX_CARDS = 3;
 
-    var columns = cats
-      .map(function (cat) {
-        var items = cat.items
+    var tabs = cats
+      .map(function (cat, index) {
+        var selected = index === 0;
+        return (
+          '<button class="megamenu__tab" type="button" role="tab" id="megamenu-tab-' + cat.id +
+          '" data-cat-tab="' + cat.id + '" aria-controls="megamenu-panel-' + cat.id +
+          '" aria-selected="' + (selected ? 'true' : 'false') + '" tabindex="' + (selected ? '0' : '-1') + '">' +
+          '<span class="megamenu__tab-icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
+          '<span class="megamenu__tab-title">' + cat.title + '</span>' +
+          '<span class="megamenu__tab-count num">' + fa(cat.count) + '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    var panels = cats
+      .map(function (cat, index) {
+        var groupUrl = window.ChoobaraUrl('/pages/products/?group=' + cat.id);
+        var shown = cat.items.slice(0, MAX_CARDS);
+        var fill = MAX_CARDS - shown.length;
+
+        var cards = shown
           .map(function (product) {
+            var status = statusOf(product.status);
             return (
-              '<li><a class="megamenu__item" href="' + detailUrl(product.id) + '">' +
-              '<span class="megamenu__item-title">' + product.title + '</span>' +
-              '<span class="megamenu__item-meta">' + product.brand + ' · ' + fa(product.thickness) + ' میل</span>' +
-              '</a></li>'
+              '<a class="megamenu__card" href="' + detailUrl(product.id) + '">' +
+              '<span class="megamenu__card-media">' +
+              '<img src="' + product.image + '" alt="' + product.alt + '" width="1184" height="880" loading="lazy" decoding="async">' +
+              '<span class="megamenu__status megamenu__status--' + status.tone + '">' + status.short + '</span>' +
+              '</span>' +
+              '<span class="megamenu__card-title">' + product.title + '</span>' +
+              '<span class="megamenu__card-meta">' + product.brand + ' · ' + fa(product.thickness) + ' میل</span>' +
+              '<span class="megamenu__card-foot">' +
+              '<span class="megamenu__card-size num">' + product.size + '</span>' +
+              '<span class="megamenu__card-go" aria-hidden="true">' + ICON.chevron + '</span>' +
+              '</span>' +
+              '</a>'
             );
           })
           .join('');
 
+        var filler = fill > 0
+          ? '<a class="megamenu__card megamenu__card--all" style="grid-column: span ' + fill + '" href="' + groupUrl + '">' +
+            '<span class="megamenu__card-all-icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
+            '<span class="megamenu__card-all-title">همه محصولات این گروه</span>' +
+            '<span class="megamenu__card-all-meta">' + fa(cat.count) + ' محصول' +
+            (cat.thicknessLabel ? ' · ' + cat.thicknessLabel : '') + '</span>' +
+            '<span class="megamenu__card-go" aria-hidden="true">' + ICON.chevron + '</span>' +
+            '</a>'
+          : '';
+
+        var selected = index === 0;
+
         return (
-          '<section class="megamenu__col">' +
-          '<a class="megamenu__cat" data-group="' + cat.id + '" href="' +
-          window.ChoobaraUrl('/pages/products/?group=' + cat.id) +
-          '">' +
-          '<span class="megamenu__icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
-          '<span class="megamenu__cat-copy"><span class="megamenu__cat-title">' + cat.title + '</span>' +
-          '<span class="megamenu__cat-note">' + cat.note + '</span></span>' +
-          '<span class="megamenu__badge num">' + fa(cat.count) + '</span>' +
+          '<div class="megamenu__panel" role="tabpanel" id="megamenu-panel-' + cat.id +
+          '" aria-labelledby="megamenu-tab-' + cat.id + '" data-cat-panel="' + cat.id + '"' +
+          (selected ? '' : ' hidden') + '>' +
+          '<div class="megamenu__main">' +
+          '<div class="megamenu__main-head">' +
+          '<p class="megamenu__main-title">محصولات شاخص این دسته</p>' +
+          '</div>' +
+          '<div class="megamenu__cards">' + cards + filler + '</div>' +
+          '</div>' +
+          '<a class="megamenu__promo" href="' + groupUrl + '">' +
+          (cat.image
+            ? '<img class="megamenu__promo-img" src="' + cat.image + '" alt="" loading="lazy" decoding="async">'
+            : '') +
+          '<span class="megamenu__promo-body">' +
+          '<span class="megamenu__promo-kicker">' + fa(cat.count) + ' محصول</span>' +
+          '<span class="megamenu__promo-title">' + cat.title + '</span>' +
+          '<span class="megamenu__promo-note">' + cat.note + '</span>' +
+          '<span class="megamenu__promo-cta">مشاهده تمام محصولات این گروه' + ICON.chevron + '</span>' +
+          '</span>' +
           '</a>' +
-          '<ul class="megamenu__list">' + items + '</ul>' +
-          '<a class="megamenu__more" href="' +
-          window.ChoobaraUrl('/pages/products/?group=' + cat.id) +
-          '">همه محصولات این گروه ' + ICON.chevron + '</a>' +
-          '</section>'
+          '</div>'
         );
       })
       .join('');
 
     return (
       '<div class="megamenu" data-cat-menu hidden>' +
-      '<div class="megamenu__head">' +
-      '<p class="megamenu__heading">دسته‌بندی ورق‌ها<span class="megamenu__sub">' +
-      fa(cats.length) + ' گروه · ' + fa(total) + ' محصول</span></p>' +
-      '<a class="link-arrow megamenu__all" href="' + window.ChoobaraUrl('/pages/products/') + '">همه ورق‌ها ' +
-      ICON.chevron +
-      '</a>' +
+      '<div class="megamenu__body">' +
+      '<div class="megamenu__tabs">' +
+      '<div class="megamenu__tablist" role="tablist" aria-label="گروه‌های ورق" aria-orientation="vertical">' +
+      tabs +
       '</div>' +
-      '<div class="megamenu__grid">' + columns + '</div>' +
-      '<div class="megamenu__foot">' +
-      '<span>استعلام قیمت روز و موجودی انبار خاوران</span>' +
-      '<div class="megamenu__foot-actions">' +
-      '<a class="btn btn--soft btn--sm" href="' + window.ChoobaraUrl('/pages/contact/') + '">تماس با کارشناس</a>' +
-      '<a class="btn btn--primary btn--sm" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام</a>' +
+      '<a class="megamenu__tabs-all" href="' + window.ChoobaraUrl('/pages/products/') + '">همه ورق‌ها ' + ICON.chevron + '</a>' +
       '</div>' +
+      '<div class="megamenu__panels">' + panels + '</div>' +
       '</div>' +
       '</div>'
     );

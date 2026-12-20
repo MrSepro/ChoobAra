@@ -142,6 +142,43 @@ function bindCategoryMenu() {
     toggle.setAttribute('aria-expanded', 'false');
   }
 
+  /* تب‌های گروه در مگامنو: فقط پنل گروه فعال دیده می‌شود */
+  var tabs = Array.prototype.slice.call(menu.querySelectorAll('[data-cat-tab]'));
+  var panels = menu.querySelectorAll('[data-cat-panel]');
+
+  function activate(id, focusTab) {
+    tabs.forEach(function (tab) {
+      var active = tab.getAttribute('data-cat-tab') === id;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+      if (active && focusTab) tab.focus();
+    });
+    panels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-cat-panel') !== id;
+    });
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activate(tab.getAttribute('data-cat-tab'), false);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
+        next = tabs[(index + 1) % tabs.length];
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
+        next = tabs[(index - 1 + tabs.length) % tabs.length];
+      } else if (event.key === 'Home') {
+        next = tabs[0];
+      } else if (event.key === 'End') {
+        next = tabs[tabs.length - 1];
+      }
+      if (!next) return;
+      event.preventDefault();
+      activate(next.getAttribute('data-cat-tab'), true);
+    });
+  });
+
   toggle.addEventListener('click', function (event) {
     event.stopPropagation();
     var isOpen = toggle.getAttribute('aria-expanded') === 'true';
@@ -234,23 +271,22 @@ function bindHeaderSearch() {
 
     function render() {
       var query = input.value.trim();
-      if (!query) {
-        close();
-        return;
-      }
-
       var needle = query.toLowerCase();
-      var matches = products.filter(function (product) {
-        var haystack = product.title + ' ' + product.desc + ' ' + product.brand + ' ' + groupTitle(product.group);
-        return haystack.toLowerCase().indexOf(needle) !== -1;
-      });
+      var matches = query
+        ? products.filter(function (product) {
+            var haystack = product.title + ' ' + product.desc + ' ' + product.brand + ' ' + groupTitle(product.group);
+            return haystack.toLowerCase().indexOf(needle) !== -1;
+          })
+        : products;
 
       panel.innerHTML = '';
 
       if (matches.length) {
         var head = document.createElement('p');
         head.className = 'search-result__head';
-        head.textContent = window.ChoobaraToFa(matches.length) + ' نتیجه برای «' + query + '»';
+        head.textContent = query
+          ? window.ChoobaraToFa(matches.length) + ' نتیجه برای «' + query + '»'
+          : 'محصولات پرطرفدار';
         panel.appendChild(head);
         matches.slice(0, LIMIT).forEach(function (product) {
           panel.appendChild(buildRow(product));
@@ -265,7 +301,7 @@ function bindHeaderSearch() {
       var all = document.createElement('a');
       all.className = 'search-result__all';
       all.href = catalogUrl(query);
-      all.textContent = matches.length ? 'همه نتایج جستجو' : 'دیدن همه ورق‌ها';
+      all.textContent = query ? (matches.length ? 'همه نتایج جستجو' : 'دیدن همه ورق‌ها') : 'دیدن همه ورق‌ها';
       panel.appendChild(all);
 
       panel.hidden = false;
@@ -278,7 +314,11 @@ function bindHeaderSearch() {
     });
 
     input.addEventListener('focus', function () {
-      if (input.value.trim()) render();
+      render();
+    });
+
+    input.addEventListener('click', function () {
+      if (panel.hidden) render();
     });
 
     form.addEventListener('submit', function () {

@@ -156,17 +156,6 @@
   color: var(--color-brand);
 }
 
-.pcard__desc {
-  font-size: var(--type-size-body-sm);
-  color: var(--color-muted);
-  line-height: var(--type-line-body);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-}
-
 .pcard__foot {
   display: flex;
   align-items: center;
@@ -348,10 +337,6 @@
     line-height: 1.5;
   }
 
-  .pcard__desc {
-    display: none;
-  }
-
   /* برند و ضخامت در یک خط بالای عنوان */
   .pcard__meta {
     flex-wrap: nowrap;
@@ -497,10 +482,6 @@
     white-space: nowrap;
   }
 
-  .pcard--catalog .pcard__desc {
-    display: none;
-  }
-
   .pcard--catalog .pcard__foot {
     flex-direction: row;
     align-items: center;
@@ -551,11 +532,10 @@
 }
 
 .pcard--swatch .pcard__frame {
-  position: relative;
-  padding: 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-scale-xl);
-  background-color: var(--color-surface-cream);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-scale-lg);
+  background-color: transparent;
 }
 
 .pcard--swatch .pcard__media {
@@ -589,6 +569,13 @@
 .pcard--swatch .pcard__body {
   gap: 0.25rem;
   padding: 0.25rem 0.125rem 0.125rem;
+}
+
+.pcard--swatch .pcard__foot {
+  margin-top: auto;
+  padding-top: 0;
+  border-top: 0;
+  justify-content: center;
 }
 
 .pcard--swatch .pcard__meta {
@@ -640,5 +627,181 @@
 
   .pcard--swatch .pcard__title {
     font-size: var(--type-size-label-md);
+  }
+}
+
+/* ============================================================
+   Swatch Card — Desktop Redesign (≥901px)
+   فقط کارت ویترین صفحه اصلی (.pcard--swatch).
+   کارت کاتالوگ، صفحه جزئیات و حالت موبایل/تبلت بدون تغییر.
+   ============================================================ */
+@media (min-width: 901px) {
+  /* ── پوسته کارت: کرم روشن، حاشیه ظریف، گوشه‌های گرد ── */
+  .pcard--swatch {
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--space-scale-3);
+    gap: var(--space-scale-3);
+    background-color: var(--color-surface-cream);
+    background-image: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-scale-xl);
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+      transform var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  /* Hover: ظریف — حاشیه، سایه، حرکت جزئی */
+  .pcard--swatch:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  /* ── قاب ظریف کرم دور تصویر ── */
+ .pcard--swatch .pcard__frame {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-scale-lg);
+  background-color: transparent;
+}
+
+  .pcard--swatch:hover .pcard__frame {
+    border-color: var(--color-accent-soft);
+  }
+
+  .pcard--swatch .pcard__media {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border: 0;
+    border-radius: var(--radius-scale-lg);
+    background-color: var(--color-surface-cream);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .pcard--swatch .pcard__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-scale-lg);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pcard--swatch:hover .pcard__media img {
+    transform: scale(1.03);
+  }
+
+  /* ── حذف نشان‌های روی تصویر ── */
+  .pcard--swatch .pcard__status,
+  .pcard--swatch .pcard__thickness {
+    display: none;
+  }
+
+  /* ── بدنه: ستونی، وسط‌چین، ترتیب با order ── */
+  .pcard--swatch .pcard__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-scale-2);
+    padding: 0;
+  }
+
+  /* meta را "باز" می‌کنیم تا brand و spec مستقیم فرزند body شوند
+     و بتوانیم با order جابه‌جا کنیم. */
+  .pcard--swatch .pcard__meta {
+    display: contents;
+  }
+
+  /* نام دسته‌بندی — زیر تصویر، فونت کوچک، خنثی */
+  .pcard--swatch .pcard__brand {
+    order: 1;
+    padding: 0;
+    color: var(--color-muted);
+    font-size: var(--type-size-label-sm);
+    font-weight: var(--type-weight-medium);
+    line-height: 1.4;
+  }
+
+  /* عنوان — وسط‌چین، بولد، دو خط ثابت برای ارتفاع یکسان */
+  .pcard--swatch .pcard__title {
+    order: 2;
+    width: 100%;
+    color: var(--color-text);
+    font-size: var(--type-size-title-md);
+    font-weight: var(--type-weight-bold);
+    line-height: 1.5;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    /* 3em = 2 خط با line-height: 1.5 → ارتفاع یکسان همه‌ی کارت‌ها */
+    min-height: 3em;
+  }
+
+  /* کد محصول — زیر عنوان، کوچک، خنثی */
+  .pcard--swatch .pcard__spec {
+    order: 3;
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: var(--type-weight-medium);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── حذف محتوای اضافه ── */
+  .pcard--swatch .pcard__size,
+  .pcard--swatch .pcard__delivery {
+    display: none;
+  }
+
+  /* فوتر: چسبیده به پایین، وسط‌چین */
+  .pcard--swatch .pcard__foot {
+    order: 5;
+    width: 100%;
+    margin-top: auto;
+    padding-top: var(--space-scale-2);
+    border-top: 0;
+    justify-content: center;
+  }
+
+  /* دکمه → لینک ظریف «مشاهده محصول» با فلش */
+  .pcard--swatch .pcard__add {
+    width: auto;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-scale-md);
+    background-color: transparent;
+    color: var(--color-accent-dark);
+    font-size: var(--type-size-label-md);
+    font-weight: var(--type-weight-semibold);
+    line-height: 1;
+  }
+
+  .pcard--swatch .pcard__add:hover,
+  .pcard--swatch .pcard__add.is-added {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--color-brand);
+  }
+
+  .pcard--swatch .pcard__add:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .pcard--swatch .pcard__add .icon {
+    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .pcard--swatch:hover .pcard__add .icon {
+    transform: translateX(-3px);
   }
 }

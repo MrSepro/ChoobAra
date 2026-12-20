@@ -116,7 +116,9 @@
       '</' +
       heading +
       '>' +
+      '<div class="pcard__foot">' +
       action(product, false) +
+      '</div>' +
       '</div>' +
       '</article>'
     );
@@ -182,7 +184,6 @@
         ? '<p class="pcard__catalog-info num"><span>' + product.size +
           '</span><span aria-hidden="true">·</span><span>' + product.delivery + '</span></p>'
         : '') +
-      (compact ? '' : '<p class="pcard__desc">' + product.desc + '</p>') +
       '<div class="pcard__foot">' +
       '<span class="pcard__delivery">' +
       product.delivery +

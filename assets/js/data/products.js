@@ -243,7 +243,8 @@
       delivery: 'ارسال ۱ تا ۲ روزه',
       image: window.ChoobaraUrl('/assets/img/gloss-supermat-18.jpg'),
       alt: 'ورق سوپرمات طوسی ۱۸ میل',
-      featured: false
+      featured: false,
+      swatch: true
     },
     {
       id: 'fantoni-concrete-18',
@@ -286,7 +287,8 @@
       delivery: 'تحویل فوری خاوران',
       image: window.ChoobaraUrl('/assets/img/chipboard-white-16.jpg'),
       alt: 'نئوپان ملامینه سفید ۱۶ میل',
-      featured: true
+      featured: true,
+      swatch: true
     },
     {
       id: 'plywood-18',

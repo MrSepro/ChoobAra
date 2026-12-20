@@ -224,11 +224,12 @@
   --color-table-row-hover: var(--palette-neutral-050);
 
   /* ---- فوتر ---- */
-  /* فوتر کرم گرم؛ فقط نوار کپی‌رایت پایین آن سبز تیره است */
-  --color-footer-bg: var(--color-surface-cream);
-  --color-footer-text: var(--color-text);
-  --color-footer-muted: var(--color-muted);
-  --color-footer-border: var(--color-border);
+  /* فوتر سبز تیره هم‌رنگ تم؛ نوار کپی‌رایت پایین کمی تیره‌تر */
+  --color-footer-bg: var(--color-forest-deep);
+  --color-footer-text: var(--color-on-forest-deep);
+  --color-footer-muted: var(--color-on-forest-muted);
+  --color-footer-border: color-mix(in srgb, var(--color-on-forest-deep) 16%, transparent);
+  --color-footer-strip-bg: color-mix(in srgb, var(--color-forest-deep) 82%, #000);
 
   /* ---- لایه‌های شفاف (فقط از توکن برند ساخته می‌شوند) ---- */
   --color-overlay: color-mix(in srgb, var(--color-forest-deep) 45%, transparent);
@@ -269,7 +270,7 @@
   --color-guide-cta-bg-hover: #f0e6d6;
   --color-guide-cta-text: #2b2623;
 
-  /* ---- نوارهای امتیاز فنی در پنجره توضیحات ---- */
+  /* ---- نوارهای امتیاز فنی ---- */
   --color-guide-stat-water: #2e7d8a;
   --color-guide-stat-scratch: var(--color-accent);
   --color-guide-stat-cnc: var(--color-brand);

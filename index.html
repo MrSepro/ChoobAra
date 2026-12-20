@@ -52,7 +52,11 @@
     <!-- بخش ۰: هیرو با اسلایدر، قوس ارگانیک سبز جنگلی و نمایش لبه ورق‌ها -->
     <section class="hero" aria-label="معرفی و دسترسی سریع ورق‌ها" data-hero>
       <div class="hero__track">
-        <img class="hero__media" src="assets/img/hero-panels-showcase.jpg" alt="نمایش لبه‌ها و روکش ورق‌های MDF، هایگلاس و فانتونی چوب‌آرا" width="1600" height="900" decoding="async" fetchpriority="high" data-hero-img>
+        <div class="hero__slides">
+          <img class="hero__media hero__media--1 is-active" src="assets/img/hero-sheet-edges.webp" alt="لبه ورق‌های MDF خام، ملامینه، هایگلاس و فانتونی چوب‌آرا" width="2064" height="1152" decoding="async" fetchpriority="high" data-hero-slide>
+          <img class="hero__media hero__media--2" src="assets/img/hero-showroom.webp" alt="نمایشگاه و انبار ورق‌های چوب‌آرا در خاوران" width="2064" height="1152" loading="lazy" decoding="async" aria-hidden="true" data-hero-slide>
+          <img class="hero__media hero__media--3" src="assets/img/hero-panels.webp" alt="ورق‌های رنگی و طرح‌دار فانتونی، هایگلاس و PVC" width="2064" height="1152" loading="lazy" decoding="async" aria-hidden="true" data-hero-slide>
+        </div>
         <span class="hero__veil" aria-hidden="true"></span>
         <svg class="hero__arc" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path class="hero__arc-fill" d="M900,0 L210,0 C115,115 95,285 255,420 L900,420 Z"/>
@@ -89,20 +93,6 @@
             </div>
           </div>
 
-          <!-- کارت شناور ضخامت‌های آماده — فقط دسکتاپ -->
-          <aside class="hero__card" aria-label="ضخامت‌های آماده">
-            <div class="hero__card-head">
-              <span class="hero__card-title">ضخامت‌های آماده</span>
-              <span class="hero__card-dot" aria-hidden="true"></span>
-            </div>
-            <div class="hero__card-chips">
-              <a class="hero__chip" href="pages/products/?thickness=3">۳ میل</a>
-              <a class="hero__chip" href="pages/products/?thickness=8">۸ میل</a>
-              <a class="hero__chip" href="pages/products/?thickness=16">۱۶ میل</a>
-              <a class="hero__chip is-active" href="pages/products/?thickness=18">۱۸ میل</a>
-            </div>
-            <span class="hero__card-note">تک‌ورق و پالتی · تحویل روز</span>
-          </aside>
         </div>
 
         <!-- کنترل‌های ورق‌زدن اسلایدر -->
@@ -122,14 +112,10 @@
       </div>
     </section>
 
-    <!-- بخش ۱: دسته‌بندی تخصصی ورق و تخته + دسترسی سریع بر اساس ضخامت -->
+    <!-- بخش ۱: دسته‌بندی تخصصی ورق و تخته -->
     <section class="categories" id="categories" aria-label="دسته‌بندی تخصصی ورق و تخته">
       <div class="container">
         <div class="category-grid" data-categories aria-label="گروه‌های محصول"></div>
-        <div class="thickness-row">
-          <span class="thickness-row__label">خرید بر اساس ضخامت</span>
-          <div class="thickness-row__chips" data-thicknesses aria-label="ضخامت‌های آماده"></div>
-        </div>
       </div>
     </section>
 
@@ -145,81 +131,6 @@
         </div>
         <div class="picks__grid" data-home-grid></div>
       </div>
-    </section>
-
-    <!-- بخش ۳: راهنمای انتخاب ورق (کارت‌های بنتو + پنجره پیش‌نمایش توضیحات) -->
-    <section class="section guide" id="guide" aria-label="راهنمای انتخاب ورق">
-      <div class="container">
-        <div class="guide__head">
-          <div class="guide__head-copy">
-            <span class="guide__eyebrow">راهنمای سریع انتخاب متریال</span>
-            <h2 class="home-head__title">کدام ورق برای چه کاری؟</h2>
-            <p class="guide__lead">روی هر کارت کلیک کنید تا توضیحات کامل، ویژگی‌ها و نمونه کاربردهای آن را ببینید.</p>
-          </div>
-          <a class="home-head__link" href="pages/products/">
-            <span>مشاهده همه ورق‌ها</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
-          </a>
-        </div>
-
-        <div class="guide__bento" data-guide aria-label="کارت‌های معرفی ورق‌ها"></div>
-
-        <!-- نوار مشاوره پایین کارت‌ها -->
-        <div class="guide__consult">
-          <div class="guide__consult-copy">
-            <span class="guide__consult-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            </span>
-            <div>
-              <p class="guide__consult-title">هنوز بین دو ورق مردد هستید؟</p>
-              <p class="guide__consult-text">برای انتخاب دقیق‌تر، درخواست مشاوره یا استعلام قیمت بفرستید.</p>
-            </div>
-          </div>
-          <a class="guide__consult-link" href="pages/contact/">درخواست مشاوره</a>
-        </div>
-      </div>
-
-      <!-- پنجره پیش‌نمایش توضیحات و نمونه (dialog بومی) -->
-      <dialog class="sheet-modal" data-sheet-modal aria-labelledby="sheet-modal-title">
-        <div class="sheet-modal__banner" data-sheet-banner data-texture="mdf">
-          <span class="sheet-modal__scrim" aria-hidden="true"></span>
-          <div class="sheet-modal__top">
-            <span class="sheet-modal__thickness num" data-sheet-thickness></span>
-            <button class="sheet-modal__close" type="button" data-sheet-close aria-label="بستن">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-          </div>
-          <h3 class="sheet-modal__title" id="sheet-modal-title" data-sheet-title></h3>
-        </div>
-        <div class="sheet-modal__body">
-          <p class="sheet-modal__desc" data-sheet-desc></p>
-          <div>
-            <p class="sheet-modal__label">نمونه کاربردهای رایج:</p>
-            <div class="sheet-modal__samples" data-sheet-samples></div>
-          </div>
-          <div class="sheet-modal__stats">
-            <div class="sheet-stat">
-              <div class="sheet-stat__head"><span>مقاومت به رطوبت</span><span class="num" data-sheet-stat-val="water"></span></div>
-              <div class="sheet-stat__track"><div class="sheet-stat__bar sheet-stat__bar--water" data-sheet-stat-bar="water"></div></div>
-            </div>
-            <div class="sheet-stat">
-              <div class="sheet-stat__head"><span>مقاومت خط و خش</span><span class="num" data-sheet-stat-val="scratch"></span></div>
-              <div class="sheet-stat__track"><div class="sheet-stat__bar sheet-stat__bar--scratch" data-sheet-stat-bar="scratch"></div></div>
-            </div>
-            <div class="sheet-stat">
-              <div class="sheet-stat__head"><span>قابلیت ابزار و CNC</span><span class="num" data-sheet-stat-val="cnc"></span></div>
-              <div class="sheet-stat__track"><div class="sheet-stat__bar sheet-stat__bar--cnc" data-sheet-stat-bar="cnc"></div></div>
-            </div>
-          </div>
-          <div class="sheet-modal__actions">
-            <button class="btn btn--ghost" type="button" data-sheet-close>بستن</button>
-            <a class="btn btn--primary" href="pages/products/" data-sheet-link>
-              <span>مشاهده محصولات این دسته</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
-            </a>
-          </div>
-        </div>
-      </dialog>
     </section>
 
     <!-- بخش ۴: برندهای همکار -->
@@ -238,27 +149,6 @@
       </div>
     </section>
 
-    <!-- بخش ۵: نوار استعلام قیمت روز -->
-    <section class="home-cta" aria-label="استعلام قیمت روز">
-      <svg class="home-cta__rings" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
-        <circle cx="180" cy="180" r="150" stroke-width="1.5"/>
-        <circle cx="180" cy="180" r="118" stroke-width="1"/>
-      </svg>
-      <div class="container home-cta__inner">
-        <div class="home-cta__copy">
-          <h2 class="home-cta__title">قیمت روز ورق‌ها را استعلام کنید</h2>
-          <p class="home-cta__text">ورق‌های موردنیاز را به لیست استعلام اضافه کنید و درخواست خود را برای اعلام قیمت روز و هماهنگی تحویل بفرستید.</p>
-          <p class="home-cta__meta">استعلام قیمت روز · امکان برش ابعادی · تحویل از انبار خاوران</p>
-        </div>
-        <div class="home-cta__actions">
-          <a class="home-cta__btn home-cta__btn--primary" href="pages/contact/">
-            <span>ارسال درخواست استعلام</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
-          </a>
-          <a class="home-cta__btn home-cta__btn--ghost" href="pages/products/">مشاهده کاتالوگ ورق‌ها</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- فوتر مشترک: با assets/js/components/site-footer.js تزریق می‌شود -->

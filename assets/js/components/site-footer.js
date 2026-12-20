@@ -64,7 +64,6 @@
       '<li>' + ICON.clock + '<span>' + (contact.hours || 'شنبه تا پنجشنبه، ۸ تا ۱۸') + '</span></li>' +
       phoneItem +
       '</ul>' +
-      '<a class="btn btn--secondary btn--sm footer__cta" href="' + window.ChoobaraUrl('/pages/contact/') + '">ثبت استعلام قیمت</a>' +
       '</div>' +
       '</div>' +
       '</div>' +

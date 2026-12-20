@@ -15,10 +15,10 @@
   grid-template-columns: 1.6fr 1fr 1.2fr;
   gap: var(--space-scale-8);
   padding-bottom: var(--space-scale-8);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-footer-border);
 }
 
-/* لوگو روی زمینه کرم بدون کادر سفید می‌نشیند */
+/* لوگو روی زمینه تیره فوتر سفید یکدست می‌شود */
 .footer__logo-plate {
   display: inline-flex;
   align-items: center;
@@ -27,9 +27,6 @@
 .footer__logo-plate img {
   height: 2.1rem;
   width: auto;
-}
-
-[data-theme="dark"] .footer__logo-plate img {
   filter: brightness(0) invert(1);
   opacity: 0.94;
 }
@@ -73,13 +70,9 @@
 }
 
 .footer__list--contact .icon {
-  color: var(--color-brand);
+  color: var(--color-footer-muted);
   width: 1rem;
   height: 1rem;
-}
-
-.footer__cta {
-  margin-top: var(--space-scale-4);
 }
 
 .footer__pending {
@@ -87,10 +80,10 @@
   font-size: var(--type-size-label-sm);
 }
 
-/* نوار باریک کپی‌رایت — تنها بخش سبز تیره فوتر */
+/* نوار باریک کپی‌رایت — کمی تیره‌تر از بدنه فوتر */
 .footer__strip {
   margin-top: var(--space-scale-8);
-  background-color: var(--color-forest-deep);
+  background-color: var(--color-footer-strip-bg);
   color: var(--color-on-forest-muted);
 }
 
@@ -123,19 +116,53 @@
 
 @media (max-width: 560px) {
   .site-footer {
-    padding-block: var(--space-scale-8) 0;
+    padding-block: var(--space-scale-6) 0;
   }
 
   .footer__strip {
-    margin-top: var(--space-scale-6);
+    margin-top: var(--space-scale-5);
   }
 
+  /* گوشی: معرفی تمام‌عرض، دو ستون گروه‌ها و تماس کنار هم تا فوتر کوتاه شود */
   .footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-scale-5) var(--space-scale-3);
+    padding-bottom: var(--space-scale-5);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__logo-plate img {
+    height: 1.75rem;
+  }
+
+  .footer__about {
+    margin-top: var(--space-scale-2);
+    font-size: var(--type-size-label-sm);
+    line-height: var(--type-line-body);
+  }
+
+  .footer__title {
+    margin-bottom: var(--space-scale-2);
+    font-size: var(--type-size-label-md);
+  }
+
+  .footer__list {
+    gap: 0.35rem;
+  }
+
+  .footer__link,
+  .footer__list--contact li,
+  .footer__pending {
+    font-size: var(--type-size-label-sm);
   }
 
   .footer__bottom {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.15rem;
+    padding-block: var(--space-scale-2);
   }
 }
