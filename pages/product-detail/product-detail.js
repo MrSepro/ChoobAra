@@ -193,6 +193,7 @@
 
     renderThicknessOptions();
     renderFinishOptions();
+    renderReviews();
   }
 
   function renderGallery() {
@@ -282,6 +283,258 @@
         '</article>'
       );
     }).join('');
+  }
+
+  /* ---------- نظرات و تجربه خریداران (متصل به واریانت انتخابی) ---------- */
+  var REVIEWS_KEY = 'choobara-reviews:' + product.id;
+
+  function currentVariantMeta() {
+    if (!hasVariants) {
+      return {
+        key: 'base',
+        thickness: product.thickness,
+        thicknessLabel: toFa(product.thickness) + ' میل',
+        finishId: null,
+        finishLabel: ''
+      };
+    }
+    var option = thicknessOption(state.thickness);
+    var finish = detail.finishes.find(function (item) {
+      return item.id === state.finish;
+    });
+    return {
+      key: state.thickness + '-' + state.finish,
+      thickness: state.thickness,
+      thicknessLabel: option ? option.label + ' میل' : '',
+      finishId: state.finish,
+      finishLabel: finish ? finish.label : ''
+    };
+  }
+
+  function variantText(meta) {
+    return [meta.thicknessLabel, meta.finishLabel].filter(Boolean).join(' · ');
+  }
+
+  function loadReviews() {
+    try {
+      var stored = JSON.parse(window.localStorage.getItem(REVIEWS_KEY) || '[]');
+      if (Array.isArray(stored) && stored.length) return stored;
+    } catch (error) {
+      /* اگر localStorage در دسترس نبود، لیست خالی برگردانده می‌شود. */
+    }
+    return [];
+  }
+
+  function saveReviews(list) {
+    try {
+      window.localStorage.setItem(REVIEWS_KEY, JSON.stringify(list));
+    } catch (error) {
+      console.error('Could not save product review.');
+    }
+  }
+
+  function formatReviewDate(value) {
+    try {
+      return new Intl.DateTimeFormat('fa-IR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }).format(new Date(value));
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function starsText(rating) {
+    var full = Math.max(0, Math.min(5, Math.round(rating)));
+    return '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+  }
+
+  function renderReviewSummary(list) {
+    var container = document.querySelector('[data-detail-review-summary]');
+    if (!container) return;
+
+    if (!list.length) {
+      container.innerHTML =
+        '<p class="product-detail__review-summary-title">تجربه خریداران این محصول</p>' +
+        '<p class="product-detail__review-empty">هنوز نظری برای این ورق ثبت نشده است.</p>' +
+        '<p class="product-detail__review-empty-note">اولین تجربه خرید خود را ثبت کنید.</p>';
+      return;
+    }
+
+    var total = list.reduce(function (sum, item) {
+      return sum + item.rating;
+    }, 0);
+    var average = Math.round((total / list.length) * 10) / 10;
+    var bars = [5, 4, 3, 2, 1].map(function (score) {
+      var count = list.filter(function (item) {
+        return item.rating === score;
+      }).length;
+      var percent = Math.round((count / list.length) * 100);
+      return (
+        '<li class="product-detail__review-bar">' +
+        '<span class="product-detail__review-bar-score">' + toFa(score) + '</span>' +
+        '<span class="product-detail__review-bar-track"><span class="product-detail__review-bar-fill" style="width: ' +
+        percent + '%"></span></span>' +
+        '<span class="product-detail__review-bar-count">' + toFa(count) + '</span>' +
+        '</li>'
+      );
+    }).join('');
+
+    container.innerHTML =
+      '<p class="product-detail__review-summary-title">تجربه خریداران این محصول</p>' +
+      '<div class="product-detail__review-score">' +
+      '<strong class="product-detail__review-average">' + toFa(average.toFixed(1)) + '</strong>' +
+      '<div class="product-detail__review-score-meta">' +
+      '<span class="product-detail__review-stars" aria-label="میانگین ' + toFa(average) +
+      ' از ۵">' + starsText(average) + '</span>' +
+      '<span class="product-detail__review-score-label">میانگین امتیاز</span>' +
+      '<span class="product-detail__review-count">' + toFa(list.length) + ' نظر</span>' +
+      '</div>' +
+      '</div>' +
+      '<ul class="product-detail__review-bars">' + bars + '</ul>';
+  }
+
+  function renderReviewList(list) {
+    var container = document.querySelector('[data-detail-reviews-list]');
+    if (!container) return;
+
+    if (!list.length) {
+      container.innerHTML =
+        '<p class="product-detail__review-list-empty">هنوز نظری برای این مشخصات ثبت نشده است.</p>';
+      return;
+    }
+
+    container.innerHTML = list.slice().sort(function (a, b) {
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    }).map(function (item) {
+      var meta = [item.name];
+      if (item.thicknessLabel) meta.push(item.thicknessLabel);
+      if (item.finishLabel) meta.push(item.finishLabel);
+      if (item.usage) meta.push('کاربرد: ' + item.usage);
+      var date = formatReviewDate(item.createdAt);
+      return (
+        '<article class="product-detail__review-card">' +
+        '<div class="product-detail__review-card-head">' +
+        '<span class="product-detail__review-stars" aria-label="' + toFa(item.rating) +
+        ' از ۵">' + starsText(item.rating) + '</span>' +
+        (date ? '<time class="product-detail__review-date" datetime="' +
+          escapeHtml(item.createdAt) + '">' + escapeHtml(date) + '</time>' : '') +
+        '</div>' +
+        '<h4 class="product-detail__review-card-title">' + escapeHtml(item.title) + '</h4>' +
+        '<p class="product-detail__review-card-body">' + escapeHtml(item.body) + '</p>' +
+        '<p class="product-detail__review-card-meta">' + escapeHtml(meta.join(' · ')) + '</p>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function renderReviews() {
+    var section = document.querySelector('[data-detail-reviews]');
+    if (!section) return;
+    var meta = currentVariantMeta();
+    var variantEl = document.querySelector('[data-detail-reviews-variant]');
+    var formVariantEl = document.querySelector('[data-detail-review-variant]');
+    var text = variantText(meta);
+    if (variantEl) {
+      variantEl.textContent = text ? 'ورق ' + text : '';
+      variantEl.hidden = !text;
+    }
+    if (formVariantEl) {
+      formVariantEl.textContent = text || 'این محصول';
+    }
+    var list = loadReviews().filter(function (item) {
+      return item && item.variantKey === meta.key;
+    });
+    renderReviewSummary(list);
+    renderReviewList(list);
+  }
+
+  function bindReviewEvents() {
+    var formToggle = document.querySelector('[data-detail-review-form-toggle]');
+    var formPanel = document.querySelector('[data-detail-review-form-panel]');
+    if (formToggle && formPanel) {
+      formToggle.addEventListener('click', function () {
+        var expanded = formToggle.getAttribute('aria-expanded') === 'true';
+        formToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        formPanel.classList.toggle('is-open', !expanded);
+        if (expanded) formPanel.setAttribute('inert', '');
+        else formPanel.removeAttribute('inert');
+      });
+    }
+
+    var form = document.querySelector('[data-detail-review-form]');
+    if (!form) return;
+    var errorEl = form.querySelector('[data-detail-review-error]');
+    var successEl = form.querySelector('[data-detail-review-success]');
+    var noteEl = form.querySelector('[data-detail-star-note]');
+
+    form.addEventListener('change', function (event) {
+      if (event.target.name !== 'detail-review-rating' || !noteEl) return;
+      noteEl.textContent = 'امتیاز شما: ' + toFa(event.target.value) + ' از ۵';
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (errorEl) errorEl.hidden = true;
+      if (successEl) successEl.hidden = true;
+
+      var ratingInput = form.querySelector('input[name="detail-review-rating"]:checked');
+      var titleInput = form.querySelector('#review-title');
+      var bodyInput = form.querySelector('#review-body');
+      var nameInput = form.querySelector('#review-name');
+      var usageInput = form.querySelector('#review-usage');
+      var title = titleInput ? titleInput.value.trim() : '';
+      var body = bodyInput ? bodyInput.value.trim() : '';
+      var name = nameInput ? nameInput.value.trim() : '';
+      var message = '';
+      var invalidField = null;
+
+      if (!ratingInput) {
+        message = 'امتیاز را از ۱ تا ۵ انتخاب کنید.';
+      } else if (title.length < 3) {
+        message = 'عنوان نظر را بنویسید.';
+        invalidField = titleInput;
+      } else if (body.length < 10) {
+        message = 'متن تجربه استفاده را کامل‌تر بنویسید.';
+        invalidField = bodyInput;
+      } else if (!name) {
+        message = 'نام نمایشی را بنویسید.';
+        invalidField = nameInput;
+      }
+
+      if (message) {
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+        if (invalidField) invalidField.focus();
+        return;
+      }
+
+      var meta = currentVariantMeta();
+      var list = loadReviews();
+      list.push({
+        id: 'review-' + Date.now(),
+        productId: product.id,
+        variantKey: meta.key,
+        thickness: meta.thickness,
+        thicknessLabel: meta.thicknessLabel,
+        finishId: meta.finishId,
+        finishLabel: meta.finishLabel,
+        rating: Number(ratingInput.value),
+        title: title,
+        body: body,
+        usage: usageInput ? usageInput.value.trim() : '',
+        name: name,
+        createdAt: new Date().toISOString()
+      });
+      saveReviews(list);
+      form.reset();
+      if (noteEl) noteEl.textContent = 'برای ثبت امتیاز روی ستاره بزنید.';
+      if (successEl) successEl.hidden = false;
+      renderReviews();
+    });
   }
 
   function renderQuantity() {
@@ -427,4 +680,5 @@
   renderRelated();
   renderQuantity();
   bindEvents();
+  bindReviewEvents();
 })();

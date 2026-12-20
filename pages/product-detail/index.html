@@ -173,6 +173,105 @@
       </div>
     </section>
 
+    <section class="product-detail__reviews" aria-labelledby="product-detail-reviews-title" data-detail-reviews>
+      <div class="product-detail__reviews-head">
+        <h2 id="product-detail-reviews-title">نظرات و تجربه خریداران</h2>
+        <p class="product-detail__reviews-variant" data-detail-reviews-variant></p>
+      </div>
+
+      <div class="product-detail__reviews-layout">
+        <aside class="product-detail__review-summary" aria-label="میانگین امتیاز خریداران" data-detail-review-summary></aside>
+
+        <div class="product-detail__reviews-main">
+          <div class="product-detail__reviews-list-head">
+            <h3>نظر خریداران</h3>
+            <span>جدیدترین نظرات</span>
+          </div>
+          <div class="product-detail__reviews-list" data-detail-reviews-list></div>
+
+          <section class="product-detail__review-form-card" aria-labelledby="product-detail-review-form-title">
+            <button
+              class="product-detail__review-form-toggle"
+              type="button"
+              data-detail-review-form-toggle
+              aria-expanded="false"
+              aria-controls="product-detail-review-form-panel">
+              <span class="product-detail__review-form-title" id="product-detail-review-form-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>تجربه خرید خود را ثبت کنید</span>
+              </span>
+              <svg class="icon product-detail__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="product-detail__review-form-panel" id="product-detail-review-form-panel" data-detail-review-form-panel inert>
+              <div class="product-detail__review-form-panel-inner">
+                <div class="product-detail__review-form-body">
+                  <p class="product-detail__review-form-note">درباره کیفیت روکش، یکنواختی رنگ، ضخامت و تجربه استفاده از همین ورق بنویسید.</p>
+                  <form class="product-detail__review-form" data-detail-review-form novalidate>
+              <fieldset class="product-detail__review-field product-detail__review-field--rating">
+                <legend>امتیاز شما <span aria-hidden="true">*</span></legend>
+                <div class="product-detail__star-input" role="radiogroup" aria-label="امتیاز از ۱ تا ۵" data-detail-star-input>
+                  <input type="radio" id="review-star-1" name="detail-review-rating" value="1">
+                  <label for="review-star-1" data-star-label="1">★<span class="visually-hidden">۱ از ۵</span></label>
+                  <input type="radio" id="review-star-2" name="detail-review-rating" value="2">
+                  <label for="review-star-2" data-star-label="2">★<span class="visually-hidden">۲ از ۵</span></label>
+                  <input type="radio" id="review-star-3" name="detail-review-rating" value="3">
+                  <label for="review-star-3" data-star-label="3">★<span class="visually-hidden">۳ از ۵</span></label>
+                  <input type="radio" id="review-star-4" name="detail-review-rating" value="4">
+                  <label for="review-star-4" data-star-label="4">★<span class="visually-hidden">۴ از ۵</span></label>
+                  <input type="radio" id="review-star-5" name="detail-review-rating" value="5">
+                  <label for="review-star-5" data-star-label="5">★<span class="visually-hidden">۵ از ۵</span></label>
+                </div>
+                <p class="product-detail__review-stars-note" data-detail-star-note>برای ثبت امتیاز روی ستاره بزنید.</p>
+              </fieldset>
+
+              <div class="product-detail__review-field">
+                <label for="review-title">عنوان نظر <span aria-hidden="true">*</span></label>
+                <input id="review-title" name="detail-review-title" type="text" maxlength="80" required placeholder="مثلاً: کیفیت سطح و روکش مناسب بود">
+              </div>
+
+              <div class="product-detail__review-field">
+                <label for="review-body">متن تجربه استفاده <span aria-hidden="true">*</span></label>
+                <textarea id="review-body" name="detail-review-body" rows="4" maxlength="900" required placeholder="درباره کیفیت روکش، یکنواختی رنگ، ضخامت و کاربرد ورق بنویسید."></textarea>
+              </div>
+
+              <div class="product-detail__review-field product-detail__review-field--variant">
+                <span class="product-detail__review-field-label">مشخصات ورق خریداری‌شده</span>
+                <p class="product-detail__review-variant-value" data-detail-review-variant></p>
+                <p class="product-detail__review-hint">نظر شما برای همین ضخامت و روکش ثبت می‌شود.</p>
+              </div>
+
+              <div class="product-detail__review-field">
+                <label for="review-usage">کاربرد محصول <span class="product-detail__review-optional">(اختیاری)</span></label>
+                <select id="review-usage" name="detail-review-usage">
+                  <option value="">انتخاب کنید</option>
+                  <option value="کابینت و بدنه">کابینت و بدنه</option>
+                  <option value="دکوراسیون داخلی">دکوراسیون داخلی</option>
+                  <option value="قفسه و کتابخانه">قفسه و کتابخانه</option>
+                  <option value="میز و مبلمان">میز و مبلمان</option>
+                  <option value="سایر">سایر</option>
+                </select>
+              </div>
+
+              <div class="product-detail__review-field">
+                <label for="review-name">نام نمایشی <span aria-hidden="true">*</span></label>
+                <input id="review-name" name="detail-review-name" type="text" maxlength="40" required placeholder="مثلاً: علی ر.">
+              </div>
+
+              <p class="product-detail__review-error" data-detail-review-error role="alert" hidden></p>
+
+              <div class="product-detail__review-actions">
+                <button class="product-detail__review-submit" type="submit">ثبت نظر</button>
+                <p class="product-detail__review-success" data-detail-review-success role="status" hidden>نظر شما ثبت شد.</p>
+              </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
     <section class="product-detail__related" aria-labelledby="product-detail-related-title">
       <div class="product-detail__related-head">
         <h2 id="product-detail-related-title">ورق‌های مکمل پرکاربرد</h2>

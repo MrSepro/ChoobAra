@@ -83,11 +83,30 @@
   background-color: var(--color-success-text);
 }
 
-/* ---------- چیدمان ---------- */
+/* ---------- چیدمان ----------
+   در موبایل دو ستون دسکتاپ از هم باز می‌شوند (display: contents) و همان
+   ترتیب قبلی با order برگردانده می‌شود. در دسکتاپ هر ستون کارت‌هایش را
+   جدا و چسبیده به هم می‌چیند تا فاصله خالی بین کادرها نماند. */
 .contact__grid {
   display: flex;
   flex-direction: column;
   gap: var(--space-scale-4);
+}
+
+.contact__col {
+  display: contents;
+}
+
+.contact-warehouse {
+  order: -1;
+}
+
+.contact-delivery {
+  order: 1;
+}
+
+.contact-form {
+  order: 2;
 }
 
 /* ---------- راه‌های ارتباط مستقیم ---------- */
@@ -252,8 +271,6 @@
 
 /* ---------- تصویر انبار ---------- */
 .contact-warehouse {
-  /* در موبایل تصویر انبار پیش از راه‌های تماس می‌آید */
-  order: -1;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -501,6 +518,14 @@
   white-space: nowrap;
 }
 
+.contact-inquiry__list {
+  /* با زیاد شدن اقلام، لیست داخل خودش اسکرول می‌شود تا فرم کش نیاید */
+  max-height: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: var(--space-scale-1);
+}
+
 .contact-inquiry__qty {
   display: flex;
   align-items: center;
@@ -668,16 +693,24 @@
   .contact__grid {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "direct media"
-      "form delivery";
     align-items: start;
-    gap: var(--space-scale-6) var(--space-scale-8);
+    gap: var(--space-scale-8);
+  }
+
+  .contact__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-scale-6);
+    min-width: 0;
+  }
+
+  .contact-warehouse,
+  .contact-delivery,
+  .contact-form {
+    order: 0;
   }
 
   .contact-direct {
-    grid-area: direct;
     gap: var(--space-scale-4);
     padding: var(--space-scale-6);
     border: 1px solid var(--color-border);
@@ -709,7 +742,6 @@
   }
 
   .contact-warehouse {
-    grid-area: media;
     order: 0;
   }
 
@@ -726,7 +758,6 @@
   }
 
   .contact-delivery {
-    grid-area: delivery;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-scale-4);
   }
@@ -748,7 +779,6 @@
   }
 
   .contact-form {
-    grid-area: form;
     gap: var(--space-scale-4);
     padding: var(--space-scale-6);
   }

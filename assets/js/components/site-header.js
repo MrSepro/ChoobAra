@@ -171,100 +171,154 @@
     );
   }
 
-  /* مگامنوی دسته‌بندی: تب‌های گروه‌ها کنار، محصولات شاخص و کارت معرفی گروه
-     برای هر تب. همه تب‌ها یک‌جا رندر می‌شوند و main.js با data-cat-tab
-     و data-cat-panel بین آن‌ها جابه‌جا می‌شود. */
+  /* مگامنوی دسته‌بندی: تب‌های اصلی، فیلترهای سریع و کالکشن طرح‌ها.
+     ساختار برای دسته‌های آینده نیز جا دارد. */
   function megaMenu() {
+    var data = window.CHOOBARA_DATA || {};
     var cats = categories();
-    var MAX_CARDS = 3;
+    var brandProfiles = data.brandProfiles || [];
+    var primaryTabs = [
+      { id: 'mdf', title: 'ورق ام‌دی‌اف (MDF)', icon: 'mdf', group: 'mdf' },
+      { id: 'gloss', title: 'هایگلاس و پلی‌گلاس', icon: 'gloss', group: 'gloss' },
+      { id: 'edge-pvc', title: 'نوار لبه (PVC)', icon: 'pvc', group: 'pvc' },
+      { id: 'cabinet', title: 'صفحه کابینت', icon: 'chipboard', group: 'chipboard' }
+    ];
+    var futureTabs = [
+      { title: 'یراق‌آلات' },
+      { title: 'چسب و ملزومات' },
+      { title: 'خدمات برش' }
+    ];
 
-    var tabs = cats
-      .map(function (cat, index) {
-        var selected = index === 0;
+    var tabs = primaryTabs.map(function (tab, index) {
+      return (
+        '<button class="megamenu__tab" type="button" role="tab" id="megamenu-tab-' + tab.id +
+        '" data-cat-tab="' + tab.id + '" aria-controls="megamenu-panel-' + tab.id +
+        '" aria-selected="' + (index === 0 ? 'true' : 'false') + '" tabindex="' + (index === 0 ? '0' : '-1') + '">' +
+        '<span class="megamenu__tab-icon" aria-hidden="true">' + ICON[tab.icon] + '</span>' +
+        '<span class="megamenu__tab-title">' + tab.title + '</span>' +
+        '</button>'
+      );
+    }).concat(futureTabs.map(function (tab) {
+      return (
+        '<button class="megamenu__tab megamenu__tab--future" type="button" disabled>' +
+        '<span class="megamenu__tab-title">' + tab.title + '</span>' +
+        '<span class="megamenu__tab-soon">به‌زودی</span>' +
+        '</button>'
+      );
+    })).join('');
+
+    function brandFilterUrl(profile) {
+      var brand = profile.filter || profile.title;
+      return window.ChoobaraUrl('/pages/products/?brand=' + encodeURIComponent(brand));
+    }
+
+    var brandProfilesToShow = brandProfiles.length ? brandProfiles : data.brands || [];
+    var brandFilters = brandProfilesToShow.slice(0, 6).map(function (profile) {
+      if (typeof profile === 'string') {
+        return '<a class="megamenu__filter-link" href="' + window.ChoobaraUrl('/pages/products/?brand=' + encodeURIComponent(profile)) + '">' + profile + ICON.chevron + '</a>';
+      }
+      return '<a class="megamenu__filter-link" href="' + brandFilterUrl(profile) + '">' + profile.title + ICON.chevron + '</a>';
+    }).join('');
+
+    var thicknessFilters = [3, 8, 16, 25].map(function (thickness) {
+      return '<a class="megamenu__filter-chip num" href="' + window.ChoobaraUrl('/pages/products/?thickness=' + thickness) + '">' + fa(thickness) + ' میل</a>';
+    }).join('');
+
+    function filtersHtml(tab) {
+      var baseGroup = tab.group;
+      var applications = [
+        { title: 'ضد رطوبت', tone: 'water', url: window.ChoobaraUrl('/pages/products/?group=pvc') },
+        { title: 'خام', tone: 'raw', url: window.ChoobaraUrl('/pages/products/?group=mdf') },
+        { title: 'ملامینه', tone: 'melamine', url: window.ChoobaraUrl('/pages/products/?q=' + encodeURIComponent('ملامینه')) },
+        { title: 'روکش طبیعی', tone: 'natural', url: window.ChoobaraUrl('/pages/products/?group=fantoni') }
+      ];
+      var applicationFilters = applications.map(function (item) {
+        return '<a class="megamenu__application megamenu__application--' + item.tone + '" href="' + item.url + '">' +
+          '<span class="megamenu__application-dot" aria-hidden="true"></span>' + item.title +
+          '</a>';
+      }).join('');
+
+      var allUrl = window.ChoobaraUrl('/pages/products/?group=' + baseGroup);
+
+      return (
+        '<aside class="megamenu__filters" aria-label="فیلترهای سریع">' +
+        '<div class="megamenu__filter-section">' +
+        '<p class="megamenu__filter-title">بر اساس برند</p>' +
+        '<div class="megamenu__filter-list">' + brandFilters + '</div>' +
+        '</div>' +
+        '<div class="megamenu__filter-section">' +
+        '<p class="megamenu__filter-title">ضخامت و ابعاد</p>' +
+        '<div class="megamenu__filter-chips">' + thicknessFilters +
+        '<a class="megamenu__filter-chip" href="' + window.ChoobaraUrl('/pages/products/?q=' + encodeURIComponent('استاندارد')) + '">استاندارد</a>' +
+        '<a class="megamenu__filter-chip" href="' + window.ChoobaraUrl('/pages/products/?q=' + encodeURIComponent('جامبو')) + '">جامبو</a>' +
+        '</div>' +
+        '</div>' +
+        '<div class="megamenu__filter-section">' +
+        '<p class="megamenu__filter-title">بر اساس کاربرد</p>' +
+        '<div class="megamenu__applications">' + applicationFilters + '</div>' +
+        '</div>' +
+        '<a class="megamenu__all-link" href="' + allUrl + '">مشاهده همه این دسته ' + ICON.chevron + '</a>' +
+        '</aside>'
+      );
+    }
+
+    var visualItems = [
+      { title: 'طرح چوب', image: 'cat-mdf.jpg', group: 'mdf' },
+      { title: 'رنگ‌های ساده', image: 'gloss-white-18.jpg', group: 'gloss' },
+      { title: 'سوپرمات', image: 'gloss-supermat-18.jpg', group: 'gloss' },
+      { title: 'طرح بتن', image: 'fantoni-concrete-18.jpg', group: 'fantoni' },
+      { title: 'روکش بلوط', image: 'fantoni-oak-8.jpg', group: 'fantoni' },
+      { title: 'PVC ضدآب', image: 'pvc-foam-16.jpg', group: 'pvc' }
+    ];
+
+    function visualHtml() {
+      var tiles = visualItems.map(function (item) {
         return (
-          '<button class="megamenu__tab" type="button" role="tab" id="megamenu-tab-' + cat.id +
-          '" data-cat-tab="' + cat.id + '" aria-controls="megamenu-panel-' + cat.id +
-          '" aria-selected="' + (selected ? 'true' : 'false') + '" tabindex="' + (selected ? '0' : '-1') + '">' +
-          '<span class="megamenu__tab-icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
-          '<span class="megamenu__tab-title">' + cat.title + '</span>' +
-          '<span class="megamenu__tab-count num">' + fa(cat.count) + '</span>' +
-          '</button>'
+          '<a class="megamenu__design" href="' + window.ChoobaraUrl('/pages/products/?group=' + item.group) + '">' +
+          '<img src="' + window.ChoobaraUrl('/assets/img/' + item.image) + '" alt="' + item.title + '" loading="lazy" decoding="async">' +
+          '<span>' + item.title + '</span>' +
+          '</a>'
         );
-      })
-      .join('');
+      }).join('');
 
-    var panels = cats
-      .map(function (cat, index) {
-        var groupUrl = window.ChoobaraUrl('/pages/products/?group=' + cat.id);
-        var shown = cat.items.slice(0, MAX_CARDS);
-        var fill = MAX_CARDS - shown.length;
+      return (
+        '<div class="megamenu__visual">' +
+        '<div class="megamenu__visual-head">' +
+        '<p class="megamenu__visual-title">محبوب‌ترین طرح‌ها</p>' +
+        '<a href="' + window.ChoobaraUrl('/pages/products/') + '">مشاهده همه' + ICON.chevron + '</a>' +
+        '</div>' +
+        '<div class="megamenu__design-grid">' + tiles + '</div>' +
+        '<div class="megamenu__actions">' +
+        '<a class="megamenu__action megamenu__action--catalog" href="' + window.ChoobaraUrl('/pages/products/') + '">' +
+        '<span>کاتالوگ طرح‌ها</span><small>مشاهده و مقایسه نمونه‌ها</small>' +
+        '</a>' +
+        '<a class="megamenu__action megamenu__action--cut" href="' + window.ChoobaraUrl('/pages/contact/') + '">' +
+        '<span>استعلام برش</span><small>ارسال ابعاد پروژه</small>' +
+        '</a>' +
+        '</div>' +
+        '</div>'
+      );
+    }
 
-        var cards = shown
-          .map(function (product) {
-            var status = statusOf(product.status);
-            return (
-              '<a class="megamenu__card" href="' + detailUrl(product.id) + '">' +
-              '<span class="megamenu__card-media">' +
-              '<img src="' + product.image + '" alt="' + product.alt + '" width="1184" height="880" loading="lazy" decoding="async">' +
-              '<span class="megamenu__status megamenu__status--' + status.tone + '">' + status.short + '</span>' +
-              '</span>' +
-              '<span class="megamenu__card-title">' + product.title + '</span>' +
-              '<span class="megamenu__card-meta">' + product.brand + ' · ' + fa(product.thickness) + ' میل</span>' +
-              '<span class="megamenu__card-foot">' +
-              '<span class="megamenu__card-size num">' + product.size + '</span>' +
-              '<span class="megamenu__card-go" aria-hidden="true">' + ICON.chevron + '</span>' +
-              '</span>' +
-              '</a>'
-            );
-          })
-          .join('');
-
-        var filler = fill > 0
-          ? '<a class="megamenu__card megamenu__card--all" style="grid-column: span ' + fill + '" href="' + groupUrl + '">' +
-            '<span class="megamenu__card-all-icon" aria-hidden="true">' + ICON[cat.id] + '</span>' +
-            '<span class="megamenu__card-all-title">همه محصولات این گروه</span>' +
-            '<span class="megamenu__card-all-meta">' + fa(cat.count) + ' محصول' +
-            (cat.thicknessLabel ? ' · ' + cat.thicknessLabel : '') + '</span>' +
-            '<span class="megamenu__card-go" aria-hidden="true">' + ICON.chevron + '</span>' +
-            '</a>'
-          : '';
-
-        var selected = index === 0;
-
-        return (
-          '<div class="megamenu__panel" role="tabpanel" id="megamenu-panel-' + cat.id +
-          '" aria-labelledby="megamenu-tab-' + cat.id + '" data-cat-panel="' + cat.id + '"' +
-          (selected ? '' : ' hidden') + '>' +
-          '<div class="megamenu__main">' +
-          '<div class="megamenu__main-head">' +
-          '<p class="megamenu__main-title">محصولات شاخص این دسته</p>' +
-          '</div>' +
-          '<div class="megamenu__cards">' + cards + filler + '</div>' +
-          '</div>' +
-          '<a class="megamenu__promo" href="' + groupUrl + '">' +
-          (cat.image
-            ? '<img class="megamenu__promo-img" src="' + cat.image + '" alt="" loading="lazy" decoding="async">'
-            : '') +
-          '<span class="megamenu__promo-body">' +
-          '<span class="megamenu__promo-kicker">' + fa(cat.count) + ' محصول</span>' +
-          '<span class="megamenu__promo-title">' + cat.title + '</span>' +
-          '<span class="megamenu__promo-note">' + cat.note + '</span>' +
-          '<span class="megamenu__promo-cta">مشاهده تمام محصولات این گروه' + ICON.chevron + '</span>' +
-          '</span>' +
-          '</a>' +
-          '</div>'
-        );
-      })
-      .join('');
+    var panels = primaryTabs.map(function (tab, index) {
+      var selected = index === 0;
+      return (
+        '<div class="megamenu__panel" role="tabpanel" id="megamenu-panel-' + tab.id +
+        '" aria-labelledby="megamenu-tab-' + tab.id + '" data-cat-panel="' + tab.id + '"' +
+        (selected ? '' : ' hidden') + '>' +
+        filtersHtml(tab) +
+        visualHtml() +
+        '</div>'
+      );
+    }).join('');
 
     return (
-      '<div class="megamenu" data-cat-menu hidden>' +
+      '<div class="megamenu" id="megamenu-categories" data-cat-menu hidden>' +
       '<div class="megamenu__body">' +
       '<div class="megamenu__tabs">' +
       '<div class="megamenu__tablist" role="tablist" aria-label="گروه‌های ورق" aria-orientation="vertical">' +
       tabs +
       '</div>' +
-      '<a class="megamenu__tabs-all" href="' + window.ChoobaraUrl('/pages/products/') + '">همه ورق‌ها ' + ICON.chevron + '</a>' +
       '</div>' +
       '<div class="megamenu__panels">' + panels + '</div>' +
       '</div>' +
@@ -380,7 +434,7 @@
       '<nav class="header-nav" aria-label="ناوبری اصلی">' +
       '<div class="container header-nav__inner">' +
       '<div class="catnav" data-catnav>' +
-      '<button class="catnav__toggle" type="button" data-cat-toggle aria-expanded="false" aria-haspopup="true">' +
+      '<button class="catnav__toggle" type="button" data-cat-toggle aria-expanded="false" aria-haspopup="true" aria-controls="megamenu-categories">' +
       ICON.mdf +
       '<span>دسته‌بندی ورق‌ها</span>' +
       ICON.chevron +

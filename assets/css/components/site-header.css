@@ -147,8 +147,12 @@
   inset-inline: 0;
   top: calc(100% + var(--space-scale-2));
   z-index: 60;
-  max-height: 24rem;
+  /* ارتفاع پنل به اندازه ۵ نتیجه است؛ اگر صفحه کوتاه بود داخل خودش اسکرول می‌شود
+     و از پایین صفحه بیرون نمی‌زند. */
+  max-height: min(34rem, calc(100vh - 9rem));
+  max-height: min(34rem, calc(100dvh - 9rem));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--space-scale-2);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -484,7 +488,7 @@
 
 .megamenu__body {
   display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
+  grid-template-columns: 15.5rem minmax(0, 1fr);
 }
 
 /* ---- تب‌های گروه‌ها ---- */
@@ -573,29 +577,20 @@
   color: var(--color-on-brand);
 }
 
-.megamenu__tabs-all {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-scale-1);
-  margin-top: auto;
-  padding: var(--space-scale-2);
-  border-top: 1px solid var(--color-border);
+.megamenu__tab--future {
+  color: var(--color-muted);
+  opacity: 0.72;
+  cursor: default;
+}
+
+.megamenu__tab--future:hover {
+  background-color: transparent;
+}
+
+.megamenu__tab-soon {
+  flex: none;
   font-size: var(--type-size-label-sm);
-  font-weight: var(--type-weight-semibold);
-  color: var(--color-brand);
-}
-
-.megamenu__tabs-all:hover {
-  color: var(--color-accent);
-}
-
-.megamenu__tabs-all .icon,
-.megamenu__card-go .icon,
-.megamenu__promo-cta .icon {
-  width: 0.9rem;
-  height: 0.9rem;
-  transform: scaleX(-1);
+  color: var(--color-muted);
 }
 
 /* ---- پنل گروه فعال ---- */
@@ -605,16 +600,152 @@
 
 .megamenu__panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
   gap: var(--space-scale-4);
   padding: var(--space-scale-4);
 }
 
-.megamenu__main {
+.megamenu__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-scale-3);
+  min-width: 0;
+  padding-inline-end: var(--space-scale-4);
+  border-inline-end: 1px solid var(--color-border);
+}
+
+.megamenu__filter-section {
   min-width: 0;
 }
 
-.megamenu__main-head {
+.megamenu__filter-title,
+.megamenu__visual-title {
+  margin-bottom: var(--space-scale-2);
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-bold);
+  color: var(--color-text);
+}
+
+.megamenu__filter-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem var(--space-scale-2);
+}
+
+.megamenu__filter-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-scale-1);
+  min-width: 0;
+  padding: 0.28rem 0.15rem;
+  color: var(--color-text);
+  font-size: var(--type-size-label-sm);
+  white-space: nowrap;
+}
+
+.megamenu__filter-link:hover {
+  color: var(--color-brand);
+}
+
+.megamenu__filter-link .icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: scaleX(-1);
+  color: var(--color-muted);
+}
+
+.megamenu__filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-scale-1);
+}
+
+.megamenu__filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.85rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-scale-pill);
+  background-color: var(--color-surface-cream);
+  color: var(--color-text);
+  font-size: var(--type-size-label-sm);
+}
+
+.megamenu__filter-chip:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.megamenu__applications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.megamenu__application {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: var(--type-size-label-sm);
+  color: var(--color-text);
+}
+
+.megamenu__application:hover {
+  color: var(--color-brand);
+}
+
+.megamenu__application-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-brand);
+}
+
+.megamenu__application--water .megamenu__application-dot {
+  background-color: var(--color-success-text);
+}
+
+.megamenu__application--raw .megamenu__application-dot {
+  background-color: var(--color-accent);
+}
+
+.megamenu__application--melamine .megamenu__application-dot {
+  background-color: var(--color-brand);
+}
+
+.megamenu__application--natural .megamenu__application-dot {
+  background-color: var(--color-guide-chip-bg);
+  border: 1px solid var(--color-border-strong);
+}
+
+.megamenu__all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-scale-1);
+  margin-top: auto;
+  color: var(--color-brand);
+  font-size: var(--type-size-label-sm);
+  font-weight: var(--type-weight-semibold);
+}
+
+.megamenu__all-link .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  transform: scaleX(-1);
+}
+
+.megamenu__visual {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.megamenu__visual-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -622,267 +753,136 @@
   margin-bottom: var(--space-scale-3);
 }
 
-.megamenu__main-title {
-  font-size: var(--type-size-title-md);
-  font-weight: var(--type-weight-bold);
-  color: var(--color-text);
+.megamenu__visual-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-scale-1);
+  color: var(--color-brand);
+  font-size: var(--type-size-label-sm);
+  font-weight: var(--type-weight-semibold);
 }
 
-.megamenu__cards {
+.megamenu__visual-head a .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  transform: scaleX(-1);
+}
+
+.megamenu__visual-title {
+  margin: 0;
+  font-size: var(--type-size-title-md);
+}
+
+.megamenu__design-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-scale-3);
+  grid-auto-rows: 6.5rem;
+  gap: var(--space-scale-2);
 }
 
-/* ---- کارت محصول کوچک ---- */
-.megamenu__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-scale-1);
-  min-width: 0;
-  padding: 0.4rem 0.4rem 0.55rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-scale-lg);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
-    transform var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-.megamenu__card:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-md);
-  color: var(--color-text);
-  transform: translateY(-2px);
-}
-
-.megamenu__card-media {
+.megamenu__design {
   position: relative;
   display: block;
+  min-width: 0;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
   border-radius: var(--radius-scale-md);
   background-color: var(--color-media-bg);
 }
 
-.megamenu__card-media img {
+.megamenu__design img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
 }
 
-.megamenu__card:hover .megamenu__card-media img {
+.megamenu__design::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to top, var(--color-scrim-strong), transparent 70%);
+}
+
+.megamenu__design span {
+  position: absolute;
+  inset-inline: var(--space-scale-2);
+  bottom: var(--space-scale-2);
+  z-index: 1;
+  color: var(--color-guide-on);
+  font-size: var(--type-size-label-sm);
+  font-weight: var(--type-weight-bold);
+}
+
+.megamenu__design:hover img {
   transform: scale(1.05);
 }
 
-.megamenu__status {
-  position: absolute;
-  top: var(--space-scale-2);
-  inset-inline-start: var(--space-scale-2);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-scale-pill);
-  font-size: 0.6875rem;
-  font-weight: var(--type-weight-bold);
-  line-height: 1.5;
-}
-
-.megamenu__status--live {
-  background-color: var(--color-brand-darker);
-  color: var(--color-on-brand);
-}
-
-.megamenu__status--partner {
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent-dark);
-}
-
-.megamenu__status--gone {
-  background-color: var(--color-surface-alt);
-  color: var(--color-muted);
-}
-
-.megamenu__card-title {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  padding-inline: 0.2rem;
-  font-size: var(--type-size-label-md);
-  font-weight: var(--type-weight-semibold);
-  line-height: 1.5;
-}
-
-.megamenu__card-meta {
-  padding-inline: 0.2rem;
-  font-size: var(--type-size-label-sm);
-  color: var(--color-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.megamenu__card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-scale-2);
-  margin-top: auto;
-  padding: 0.35rem 0.2rem 0;
-}
-
-.megamenu__card-size {
-  font-size: var(--type-size-label-sm);
-  color: var(--color-muted);
-}
-
-.megamenu__card-go {
+.megamenu__actions {
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background-color: var(--color-surface);
-  color: var(--color-brand);
-  transition:
-    background-color var(--motion-duration-fast) var(--motion-easing-standard),
-    color var(--motion-duration-fast) var(--motion-easing-standard);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-scale-2);
+  margin-top: var(--space-scale-3);
 }
 
-.megamenu__card:hover .megamenu__card-go {
+.megamenu__action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.75rem;
+  padding: var(--space-scale-2) var(--space-scale-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-scale-md);
+  background-color: var(--color-surface-cream);
+  color: var(--color-text);
+}
+
+.megamenu__action span {
+  font-size: var(--type-size-label-md);
+  font-weight: var(--type-weight-bold);
+}
+
+.megamenu__action small {
+  margin-top: 0.1rem;
+  color: var(--color-muted);
+  font-size: var(--type-size-label-sm);
+}
+
+.megamenu__action:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.megamenu__action--cut {
   background-color: var(--color-brand);
   border-color: var(--color-brand);
   color: var(--color-on-brand);
 }
 
-/* ---- کارت «همه محصولات این گروه» وقتی گروه کمتر از سه محصول دارد ---- */
-.megamenu__card--all {
+.megamenu__action--cut small {
+  color: var(--color-on-brand);
+}
+
+.megamenu__action--cut:hover {
+  color: var(--color-on-brand);
+  background-color: var(--color-brand-dark);
+}
+
+/* ---- ردیف قدیمی حذف‌شده ---- */
+.megamenu__products,
+.megamenu__product {
+  display: none;
+}
+
+.megamenu__main-all,
+.megamenu__main-title,
+.megamenu__main-head,
+.megamenu__main {
+  display: none;
+}
+
+.megamenu__product-go {
+  display: none;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-scale-2);
-  padding: var(--space-scale-4);
-  border-style: dashed;
-  background-color: var(--color-surface-cream);
-  text-align: center;
-}
-
-.megamenu__card--all:hover {
-  background-color: var(--color-surface-alt);
-}
-
-.megamenu__card-all-icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background-color: var(--color-surface);
-  color: var(--color-brand);
-}
-
-.megamenu__card-all-icon .icon {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.megamenu__card-all-title {
-  font-size: var(--type-size-label-lg);
-  font-weight: var(--type-weight-bold);
-}
-
-.megamenu__card-all-meta {
-  font-size: var(--type-size-label-sm);
-  color: var(--color-muted);
-}
-
-.megamenu__card--all .megamenu__card-go {
-  margin-top: var(--space-scale-1);
-}
-
-/* ---- کارت معرفی گروه ---- */
-.megamenu__promo {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 18rem;
-  overflow: hidden;
-  border-radius: var(--radius-scale-lg);
-  background-color: var(--color-forest-deep);
-  color: var(--color-guide-on);
-}
-
-.megamenu__promo-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
-}
-
-.megamenu__promo:hover .megamenu__promo-img {
-  transform: scale(1.04);
-}
-
-.megamenu__promo-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-scale-1);
-  width: 100%;
-  padding: 3rem var(--space-scale-4) var(--space-scale-4);
-  background-image: linear-gradient(
-    to top,
-    var(--color-scrim-strong) 0%,
-    var(--color-scrim-soft) 55%,
-    var(--color-hero-shade-0) 100%
-  );
-}
-
-.megamenu__promo-kicker {
-  padding: 0.15rem 0.55rem;
-  border: 1px solid var(--color-guide-glass-border);
-  border-radius: var(--radius-scale-pill);
-  background-color: var(--color-guide-chip-bg);
-  font-size: var(--type-size-label-sm);
-  color: var(--color-guide-on-soft);
-}
-
-.megamenu__promo-title {
-  font-size: 1.25rem;
-  font-weight: var(--type-weight-bold);
-  line-height: 1.4;
-  color: var(--color-guide-on);
-}
-
-.megamenu__promo-note {
-  font-size: var(--type-size-label-md);
-  line-height: 1.7;
-  color: var(--color-guide-on-soft);
-}
-
-.megamenu__promo-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-scale-1);
-  margin-top: var(--space-scale-2);
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-scale-pill);
-  background-color: var(--color-panel-cta-bg);
-  color: var(--color-panel-cta-text);
-  font-size: var(--type-size-label-sm);
-  font-weight: var(--type-weight-semibold);
-  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-.megamenu__promo:hover .megamenu__promo-cta {
-  background-color: var(--color-panel-cta-bg-hover);
 }
 
 @media (max-width: 1240px) {
@@ -901,21 +901,9 @@
   }
 
   .megamenu__panel {
-    grid-template-columns: minmax(0, 1fr) 15rem;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
     gap: var(--space-scale-3);
     padding: var(--space-scale-3);
-  }
-
-  .megamenu__cards {
-    gap: var(--space-scale-2);
-  }
-
-  .megamenu__promo {
-    min-height: 16rem;
-  }
-
-  .megamenu__promo-title {
-    font-size: var(--type-size-title-lg);
   }
 }
 

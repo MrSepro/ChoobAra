@@ -64,6 +64,9 @@
 
       <div class="contact__grid">
 
+        <!-- ستون راست دسکتاپ: راه‌های ارتباط مستقیم + فرم -->
+        <div class="contact__col contact__col--main">
+
         <!-- راه‌های ارتباط مستقیم -->
         <section class="contact-direct" aria-labelledby="contact-direct-title">
           <h2 class="contact-direct__title" id="contact-direct-title">راه‌های ارتباط مستقیم</h2>
@@ -107,6 +110,51 @@
             </div>
           </div>
         </section>
+
+        <!-- فرم درخواست تماس سریع -->
+        <form class="contact-form" id="contact-callback-form">
+          <div class="contact-form__head">
+            <h2 class="contact-form__title">درخواست استعلام قیمت</h2>
+            <p class="contact-form__note">اطلاعات خود را وارد کنید تا متن درخواست همراه با لیست ورق‌ها آماده شود.</p>
+          </div>
+
+          <div class="contact-inquiry" data-contact-inquiry tabindex="-1"></div>
+
+          <label class="field">
+            <span class="field__label">نام یا نام کارگاه</span>
+            <input class="input" type="text" name="name" required placeholder="مثلاً: کارگاه دکوراسیون البرز">
+          </label>
+
+          <label class="field">
+            <span class="field__label">شماره تماس</span>
+            <input class="input input--num" type="tel" name="phone" dir="ltr" required placeholder="0912 000 0000">
+          </label>
+
+          <label class="field">
+            <span class="field__label">پیام یا نوع ورق مورد نیاز (اختیاری)</span>
+            <textarea class="textarea" name="message" rows="3" placeholder="مثلاً: استعلام قیمت ۳۰ ورق MDF خام ۱۸ میل پاک‌چوب..."></textarea>
+          </label>
+
+          <button class="contact-form__submit" type="submit">آماده‌سازی درخواست استعلام</button>
+
+          <div class="contact-form__result" data-contact-result hidden>
+            <p class="contact-form__result-title">متن درخواست آماده شد</p>
+            <p class="contact-form__result-note" data-contact-note>
+              ارسال آنلاین فرم هنوز فعال نیست. متن درخواست را کپی کنید و از راه‌های تماس برای ما بفرستید.
+            </p>
+            <textarea class="contact-form__preview" data-contact-preview rows="7" readonly aria-label="متن درخواست آماده‌شده"></textarea>
+            <div class="contact-form__actions">
+              <button class="contact-form__submit" type="button" data-contact-copy>کپی متن درخواست</button>
+              <a class="btn btn--secondary contact-form__whatsapp" data-contact-whatsapp-send target="_blank" rel="noopener" hidden>ارسال در واتساپ</a>
+            </div>
+            <p class="contact-form__feedback" data-contact-feedback role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        </div>
+
+        <!-- ستون چپ دسکتاپ: تصویر انبار + شرایط تحویل -->
+        <div class="contact__col contact__col--aside">
 
         <!-- تصویر انبار مرکزی خاوران -->
         <figure class="contact-warehouse">
@@ -157,45 +205,7 @@
           </div>
         </section>
 
-        <!-- فرم درخواست تماس سریع -->
-        <form class="contact-form" id="contact-callback-form">
-          <div class="contact-form__head">
-            <h2 class="contact-form__title">درخواست استعلام قیمت</h2>
-            <p class="contact-form__note">اطلاعات خود را وارد کنید تا متن درخواست همراه با لیست ورق‌ها آماده شود.</p>
-          </div>
-
-          <div class="contact-inquiry" data-contact-inquiry tabindex="-1"></div>
-
-          <label class="field">
-            <span class="field__label">نام یا نام کارگاه</span>
-            <input class="input" type="text" name="name" required placeholder="مثلاً: کارگاه دکوراسیون البرز">
-          </label>
-
-          <label class="field">
-            <span class="field__label">شماره تماس</span>
-            <input class="input input--num" type="tel" name="phone" dir="ltr" required placeholder="0912 000 0000">
-          </label>
-
-          <label class="field">
-            <span class="field__label">پیام یا نوع ورق مورد نیاز (اختیاری)</span>
-            <textarea class="textarea" name="message" rows="3" placeholder="مثلاً: استعلام قیمت ۳۰ ورق MDF خام ۱۸ میل پاک‌چوب..."></textarea>
-          </label>
-
-          <button class="contact-form__submit" type="submit">آماده‌سازی درخواست استعلام</button>
-
-          <div class="contact-form__result" data-contact-result hidden>
-            <p class="contact-form__result-title">متن درخواست آماده شد</p>
-            <p class="contact-form__result-note" data-contact-note>
-              ارسال آنلاین فرم هنوز فعال نیست. متن درخواست را کپی کنید و از راه‌های تماس برای ما بفرستید.
-            </p>
-            <textarea class="contact-form__preview" data-contact-preview rows="7" readonly aria-label="متن درخواست آماده‌شده"></textarea>
-            <div class="contact-form__actions">
-              <button class="contact-form__submit" type="button" data-contact-copy>کپی متن درخواست</button>
-              <a class="btn btn--secondary contact-form__whatsapp" data-contact-whatsapp-send target="_blank" rel="noopener" hidden>ارسال در واتساپ</a>
-            </div>
-            <p class="contact-form__feedback" data-contact-feedback role="status" aria-live="polite"></p>
-          </div>
-        </form>
+        </div>
 
       </div>
     </div>
